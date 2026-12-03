@@ -512,13 +512,13 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   const studioDeskA = place(studioDesk(2.7, led.SA, 'teamA', 'deskA'), -3.15, 0.65, 0.95);
   const studioDeskB = place(studioDesk(2.7, led.SB, 'teamB', 'deskB'), 3.15, 0.65, -0.95);
   const studioDeskC = place(studioDesk(2.4, led.SC, 'summary', 'lectern', { hex: true }), 0, -2.45, 0);
-  const scrA = place(studioScreen('A'), -4.75, -0.5, 0.85), scrB = place(studioScreen('B'), 4.75, -0.5, -0.85);
+  const scrA = place(studioScreen('A'), -4.75, -0.5, 0.92), scrB = place(studioScreen('B'), 4.75, -0.5, -0.92);
   only('studio',
     studioDeskA, studioDeskB, studioDeskC, scrA, scrB, detail(rig),
     place(trussTower(-1), -3.65, -3.45, 0.15), place(trussTower(1), 3.65, -3.45, -0.15),
     place(ledTube(1.5), -2.75, -3.75, 0), place(ledTube(1.5), 2.75, -3.75, 0), place(ledTube(1.9), -4.55, -2.2, 0), place(ledTube(1.9), 4.55, -2.2, 0),
     contact(2.7, 0.62, -3.15, 0.65, 0.95, 0.7), contact(2.7, 0.62, 3.15, 0.65, -0.95, 0.7), contact(2.4, 1.0, 0, -2.3, 0, 0.65),
-    contact(1.6, 0.6, -4.75, -0.6, 0.85, 0.5), contact(1.6, 0.6, 4.75, -0.6, -0.85, 0.5), contact(0.5, 0.5, -3.65, -3.45, 0.3, 0.6), contact(0.5, 0.5, 3.65, -3.45, -0.3, 0.6),
+    contact(1.6, 0.6, -4.75, -0.6, 0.92, 0.5), contact(1.6, 0.6, 4.75, -0.6, -0.92, 0.5), contact(0.5, 0.5, -3.65, -3.45, 0.3, 0.6), contact(0.5, 0.5, 3.65, -3.45, -0.3, 0.6),
   );
 
   /* ---------- Alimentation du plateau : lumières (room) et écrans (pw), animées pendant les transitions ---------- */
