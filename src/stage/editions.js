@@ -1,5 +1,6 @@
 /* Données par édition : DA des écrans du plateau + contenus des panneaux.
-   Les éditions 2025 et 2026 reprennent la DA réelle du plateau ; 2022 à 2024 sont provisoires.
+   Les éditions 2025 et 2026 reprennent la DA réelle du plateau ; 2022 à 2024 partagent le décor « studio »
+   (plateau de ces années-là), avec des visuels d'écran dessinés en code en attendant les visuels réels.
    Les intervenants (sauf 2026), résumés et teasers sont des contenus provisoires à remplacer. */
 
 const speakers = (n) => Array.from({ length: n }, (_, i) => ({
@@ -15,6 +16,7 @@ export const EDITIONS = {
     date: '2022', time: 'En replay',
     teamA: { label: 'Équipe', tag: '#1', color: '#9b7bff', speakers: speakers(3) },
     teamB: { label: 'Équipe', tag: '#2', color: '#ffc46b', speakers: speakers(3) },
+    set: 'studio', // plateau 2022-2024 : pupitres ouverts à télé en façade, grands écrans derrière les équipes
     teaser: '',
     summary: 'Résumé de l’édition 2022 à renseigner.',
   },
@@ -25,6 +27,7 @@ export const EDITIONS = {
     date: '2023', time: 'En replay',
     teamA: { label: 'Équipe', tag: '#1', color: '#8f7bff', speakers: speakers(3) },
     teamB: { label: 'Équipe', tag: '#2', color: '#ffb066', speakers: speakers(3) },
+    set: 'studio', // plateau 2022-2024 : pupitres ouverts à télé en façade, grands écrans derrière les équipes
     teaser: '',
     summary: 'Résumé de l’édition 2023 à renseigner.',
   },
@@ -35,6 +38,7 @@ export const EDITIONS = {
     date: '2024', time: 'En replay',
     teamA: { label: 'Équipe', tag: '#1', color: '#a78bfa', speakers: speakers(3) },
     teamB: { label: 'Équipe', tag: '#2', color: '#ff9958', speakers: speakers(3) },
+    set: 'studio', // plateau 2022-2024 : pupitres ouverts à télé en façade, grands écrans derrière les équipes
     teaser: '',
     summary: 'Résumé de l’édition 2024 à renseigner.',
   },

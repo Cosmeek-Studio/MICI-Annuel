@@ -5,8 +5,9 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { EDITIONS, DEFAULT_EDITION } from './stage/editions.js';
-import { loadAssets, loadArt, artImage, makeCanvas, paintWall, paintTeamTV, paintDeskPanel, paintDeskMonitor, paintLectern } from './stage/textures.js';
+import { loadAssets, loadArt, artImage, makeCanvas, paintWall, paintTeamTV, paintDeskPanel, paintDeskMonitor, paintLectern, paintStudioWall, paintStudioScreen, paintStudioDeskTV } from './stage/textures.js';
 
 /* ---------- Géométries utilitaires ---------- */
 function rrPath(p, w, h, r) {
@@ -58,6 +59,22 @@ function noiseTex(size, lo, hi, freq, seed, streaks = 0) {
     }
   }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+/* Poutre de truss carrée (4 membrures + diagonales), le long de l'axe y, base en 0 */
+function trussGeo(len, s = 0.29, r = 0.02) {
+  const parts = [], up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), m = new THREE.Matrix4();
+  const tube = (a, b, rr) => {
+    const d = new THREE.Vector3().subVectors(b, a), l = d.length(), g = new THREE.CylinderGeometry(rr, rr, l, 6, 1, true);
+    q.setFromUnitVectors(up, d.normalize()); m.compose(a.clone().lerp(b, 0.5), q, new THREE.Vector3(1, 1, 1)); g.applyMatrix4(m); parts.push(g);
+  };
+  const h = s / 2, C = [[-h, -h], [h, -h], [h, h], [-h, h]], n = Math.max(1, Math.round(len / s)), st = len / n;
+  for (const [x, z] of C) tube(new THREE.Vector3(x, 0, z), new THREE.Vector3(x, len, z), r);
+  for (let i = 0; i < n; i++) for (let f = 0; f < 4; f++) {
+    const [ax, az] = C[f], [bx, bz] = C[(f + 1) % 4], flip = (i + f) % 2;
+    tube(new THREE.Vector3(flip ? bx : ax, i * st, flip ? bz : az), new THREE.Vector3(flip ? ax : bx, (i + 1) * st, flip ? az : bz), r * 0.6);
+  }
+  for (const y of [0, len]) for (let f = 0; f < 4; f++) { const [ax, az] = C[f], [bx, bz] = C[(f + 1) % 4]; tube(new THREE.Vector3(ax, y, az), new THREE.Vector3(bx, y, bz), r * 0.6); }
+  return mergeGeometries(parts);
 }
 /* Rideau de scène : plan plissé */
 function curtainGeo(w, h) {
@@ -197,12 +214,14 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   cable([[3.2, 1.25], [3.9, 0.5], [4.7, 0.9], [6.2, 0.2], [7.6, 0.3]], 0.008);
   cable([[0.3, -2.5], [0.9, -3.1], [0.5, -3.6], [1.2, -3.95]], 0.009);
   // gril technique : tubes et projecteurs éteints
-  for (const z of [-2.6, 0.6, 3.6]) { const p = mesh(new THREE.CylinderGeometry(0.025, 0.025, 16, 8), M.black, 0, 4.75, z); p.rotation.z = Math.PI / 2; world.add(detail(p)); }
-  for (const x of [-5, -1.7, 1.7, 5]) { const p = mesh(new THREE.CylinderGeometry(0.025, 0.025, 10, 8), M.black, x, 4.8, 0.5); p.rotation.x = Math.PI / 2; world.add(detail(p)); }
+  const pipes = [];
+  for (const z of [-2.6, 0.6, 3.6]) { const p = mesh(new THREE.CylinderGeometry(0.025, 0.025, 16, 8), M.black, 0, 4.75, z); p.rotation.z = Math.PI / 2; world.add(detail(p)); pipes.push(p); }
+  for (const x of [-5, -1.7, 1.7, 5]) { const p = mesh(new THREE.CylinderGeometry(0.025, 0.025, 10, 8), M.black, x, 4.8, 0.5); p.rotation.x = Math.PI / 2; world.add(detail(p)); pipes.push(p); }
+  const spotLens = []; // optiques des projecteurs : allumées dans le décor « studio »
   for (const [x, z, ry] of [[-4.2, -2.6, 0.5], [-1.2, -2.6, 0.1], [1.4, -2.6, -0.1], [4.3, -2.6, -0.5], [-2.8, 0.6, 0.3], [2.6, 0.6, -0.3]]) {
     const g = new THREE.Group(); g.position.set(x, 4.5, z); g.rotation.set(0.9, ry, 0);
     g.add(mesh(new THREE.BoxGeometry(0.22, 0.26, 0.3), M.black), mesh(new THREE.BoxGeometry(0.3, 0.02, 0.02), M.black, 0, 0.16, 0));
-    const lens = mesh(new THREE.CircleGeometry(0.08, 20), new THREE.MeshStandardMaterial({ color: '#20232a', roughness: 0.1, metalness: 0.8 }), 0, 0, 0.151); g.add(lens);
+    const lens = mesh(new THREE.CircleGeometry(0.08, 20), new THREE.MeshStandardMaterial({ color: '#20232a', roughness: 0.1, metalness: 0.8, emissive: '#000' }), 0, 0, 0.151); g.add(lens); spotLens.push(lens.material);
     world.add(detail(g));
   }
 
@@ -218,8 +237,11 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   const pickables = [], actionMats = {}; // action -> matériaux à éclaircir au survol
   // grp : écran piloté par la transition d'édition (allumage / extinction) ; base : intensité nominale
   const register = (action, m, mat, grp = null, base = 1) => { m.userData.action = action; pickables.push(m); if (mat) (actionMats[action] ||= []).push({ mat, grp, base }); };
-  // décors propres à une édition : 'classic' (pupitres à moniteur, 2026) ou 'printed' (façades imprimées, 2025)
-  const sets = { classic: [], printed: [] };
+  // décors propres à une édition : 'classic' (pupitres à moniteur, 2026), 'printed' (façades imprimées, 2025)
+  // ou 'studio' (2022 à 2024 : pupitres ouverts à télé en façade, grands écrans derrière les équipes, truss)
+  // only('a b', …objets) : objets affichés uniquement dans ces décors ; le reste est commun à tous
+  const setObjs = [], NEW = 'classic printed';
+  const only = (names, ...objs) => { for (const o of objs) { o.userData.sets = names.split(' '); setObjs.push(o); } return objs[0]; };
 
   /* ---------- Mur LED + estrade ---------- */
   const WALL = { w: 5.9, h: 3.32, y: 2.0, z: -4.75 };
@@ -228,8 +250,10 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     const face = mesh(new THREE.PlaneGeometry(WALL.w, WALL.h), mat, 0, WALL.y, WALL.z); world.add(face); register('teaser', face, mat, 'wall');
     world.add(mesh(new THREE.BoxGeometry(WALL.w + 0.12, WALL.h + 0.12, 0.2), M.black, 0, WALL.y, WALL.z - 0.11));
     const wl = new THREE.RectAreaLight('#b9c6ff', 1.6, WALL.w, WALL.h); wl.position.set(0, WALL.y, WALL.z + 0.05); wl.rotation.y = Math.PI; world.add(wl); rectLights.push(wl);
-    world.add(shadow(mesh(new THREE.BoxGeometry(7.4, 0.32, 1.3), M.shell, 0, 0.16, WALL.z - 0.1)));
-    world.add(shadow(mesh(new THREE.BoxGeometry(7.9, 0.16, 1.7), M.shell, 0, 0.08, WALL.z)));
+    world.add(only(NEW, shadow(mesh(new THREE.BoxGeometry(7.4, 0.32, 1.3), M.shell, 0, 0.16, WALL.z - 0.1))));
+    world.add(only(NEW, shadow(mesh(new THREE.BoxGeometry(7.9, 0.16, 1.7), M.shell, 0, 0.08, WALL.z))));
+    // studio : mur posé sur un socle noir
+    world.add(only('studio', shadow(mesh(new THREE.BoxGeometry(WALL.w + 0.3, 0.34, 0.9), M.black, 0, 0.17, WALL.z - 0.05))));
   }
 
   /* ---------- Rampes LED au plafond ---------- */
@@ -238,7 +262,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     g.add(mesh(new THREE.BoxGeometry(len, 0.07, 0.16), M.ledWhite), mesh(new THREE.BoxGeometry(len + 0.04, 0.1, 0.2), M.black, 0, 0.085, 0));
     const l = new THREE.RectAreaLight('#f4f7ff', 11, len, 0.3); l.rotation.x = -Math.PI / 2; l.position.y = -0.04; g.add(l); rectLights.push(l);
     for (const dx of [-len * 0.35, len * 0.35]) g.add(detail(mesh(new THREE.CylinderGeometry(0.004, 0.004, 1.2, 4), M.black, dx, 0.7, 0)));
-    world.add(g);
+    world.add(only(NEW, g));
   };
   bar(6.0, 0, 4.0, -4.1);
   for (const s of [-1, 1]) bar(5.2, s * 3.25, 4.0, -0.9, s * (Math.PI / 2 - 0.1), 0);
@@ -253,7 +277,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
       g.add(mesh(geo, M.ledWhite, x, y, z), mesh(fill, M.frameFill, x, y, z));
       for (const dx of [-0.35, 0.35]) g.add(detail(mesh(new THREE.CylinderGeometry(0.004, 0.004, 3, 4), M.black, x + dx, y + H / 2 + 1.5, z)));
     });
-    world.add(g);
+    world.add(only(NEW, g));
   }
 
   /* ---------- Portiques LED latéraux ---------- */
@@ -266,13 +290,13 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   }
   const place = (o, x, z, ry, y = 0) => { o.position.set(x, y, z); o.rotation.y = ry; world.add(o); return o; };
   // gauche
-  place(portal(3.3, 1.55, led.L), -5.75, 1.9, 1.15);
-  place(portal(0.95, 2.5, led.L, { r: 0.2 }), -4.55, -1.35, 0.55);
-  place(portal(2.25, 1.45, led.coolL, { r: 0.22 }), -3.45, -2.85, 0.2);
+  only(NEW, place(portal(3.3, 1.55, led.L), -5.75, 1.9, 1.15));
+  only(NEW, place(portal(0.95, 2.5, led.L, { r: 0.2 }), -4.55, -1.35, 0.55));
+  only(NEW, place(portal(2.25, 1.45, led.coolL, { r: 0.22 }), -3.45, -2.85, 0.2));
   // droite (le portique vertical prend la couleur de l'équipe B)
-  place(portal(3.3, 1.55, led.R), 5.75, 1.9, -1.15);
-  place(portal(0.95, 2.5, led.RT, { r: 0.2 }), 4.55, -1.35, -0.55);
-  place(portal(2.25, 1.45, led.coolR, { r: 0.22 }), 3.45, -2.85, -0.2);
+  only(NEW, place(portal(3.3, 1.55, led.R), 5.75, 1.9, -1.15));
+  only(NEW, place(portal(0.95, 2.5, led.RT, { r: 0.2 }), 4.55, -1.35, -0.55));
+  only(NEW, place(portal(2.25, 1.45, led.coolR, { r: 0.22 }), 3.45, -2.85, -0.2));
 
   /* ---------- Caméras PTZ sur colonne ---------- */
   function ptz() {
@@ -287,7 +311,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     const g = new THREE.Group(); g.position.set(s * 3.05, 0, -3.55); g.rotation.y = -s * 0.25;
     g.add(shadow(mesh(new THREE.BoxGeometry(0.85, 1.62, 0.5), M.grey, 0, 0.81, 0)));
     for (const dx of [-0.2, 0.2]) { const c = ptz(); c.position.set(dx, 1.62, 0.02); c.rotation.y = -s * 0.2; g.add(detail(c)); }
-    world.add(g);
+    world.add(only(NEW, g));
   }
 
   /* ---------- Pupitres d'équipe ---------- */
@@ -320,11 +344,11 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     return g;
   }
   const deskA = place(teamDesk('A'), -2.85, 0.9, 1.05), deskB = place(teamDesk('B'), 2.85, 0.9, -1.05);
-  sets.classic.push(deskA, deskB, contact(3.5, 0.74, -2.85, 0.9, 1.05, 0.75), contact(3.5, 0.74, 2.85, 0.9, -1.05, 0.75), contact(1.86, 0.56, 0, -2.35, 0, 0.7));
-  contact(7.9, 1.7, 0, -4.75, 0, 0.5);
+  only('classic', deskA, deskB, contact(3.5, 0.74, -2.85, 0.9, 1.05, 0.75), contact(3.5, 0.74, 2.85, 0.9, -1.05, 0.75), contact(1.86, 0.56, 0, -2.35, 0, 0.7));
+  only(NEW, contact(7.9, 1.7, 0, -4.75, 0, 0.5)); only('studio', contact(WALL.w + 0.3, 0.9, 0, WALL.z - 0.05, 0, 0.55));
   for (const sd of [-1, 1]) {
-    contact(0.95, 0.62, sd * 4.15, 0.5, sd * -0.8, 0.55); contact(0.85, 0.5, sd * 3.05, -3.55, 0, 0.6);
-    contact(3.3, 0.24, sd * 5.75, 1.9, sd * -1.15, 0.6); contact(0.95, 0.24, sd * 4.55, -1.35, sd * -0.55, 0.6); contact(2.25, 0.24, sd * 3.45, -2.85, sd * -0.2, 0.6);
+    only(NEW, contact(0.95, 0.62, sd * 4.15, 0.5, sd * -0.8, 0.55), contact(0.85, 0.5, sd * 3.05, -3.55, 0, 0.6));
+    only(NEW, contact(3.3, 0.24, sd * 5.75, 1.9, sd * -1.15, 0.6), contact(0.95, 0.24, sd * 4.55, -1.35, sd * -0.55, 0.6), contact(2.25, 0.24, sd * 3.45, -2.85, sd * -0.2, 0.6));
   }
 
   /* ---------- Écrans d'équipe sur pied ---------- */
@@ -337,7 +361,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     register('team' + side, face, mat, 'tv' + side);
     return g;
   }
-  const tvA = place(teamTV('A'), -4.15, 0.55, 0.8), tvB = place(teamTV('B'), 4.15, 0.55, -0.8);
+  const tvA = only(NEW, place(teamTV('A'), -4.15, 0.55, 0.8)), tvB = only(NEW, place(teamTV('B'), 4.15, 0.55, -0.8));
 
   /* ---------- Pupitre central ---------- */
   const lectern = new THREE.Group();
@@ -351,7 +375,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     lectern.add(detail(mesh(new THREE.BoxGeometry(0.16, 0.022, 0.045), M.black, 0.05, 0.16 + H + 0.012, 0.05)));
     register('summary', face, mat, 'lectern');
     lectern.traverse((o) => { if (o.isMesh && !o.userData.action) register('summary', o); });
-    place(lectern, 0, -2.35, 0); sets.classic.push(lectern);
+    only('classic', place(lectern, 0, -2.35, 0));
   }
 
   /* ---------- Décor « façades imprimées » (édition 2025) ---------- */
@@ -377,20 +401,135 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     g.traverse((o) => { if (o.isMesh && !o.userData.action) register(action, o); });
     return g;
   }
-  sets.printed.push(
+  only('printed',
     place(printedDesk('deskA', 'teamA', 2.8, 1.01, 2.6, true), -2.85, 0.9, 1.05), place(printedDesk('deskB', 'teamB', 2.8, 1.01, 2.6, true), 2.85, 0.9, -1.05),
     place(printedDesk('lectern', 'summary', 1.44, 1.01, 1.1), 0, -2.35, 0),
     contact(2.8, 0.7, -2.85, 0.9, 1.05, 0.75), contact(2.8, 0.7, 2.85, 0.9, -1.05, 0.75), contact(1.44, 0.7, 0, -2.35, 0, 0.7),
   );
 
+  /* ---------- Décor « studio » (éditions 2022 à 2024) ---------- */
+  // pupitres gris ouverts (pieds latéraux, télé en façade, liserés LED), grands écrans derrière chaque équipe,
+  // tours de truss à lampe cuivrée, tubes LED sur pied, gril en truss aux projecteurs allumés, sol noir
+  only(NEW, ...pipes);
+  T.deskTV = mkTex(1024, 576);
+  Object.assign(M, {
+    desk: new THREE.MeshPhysicalMaterial({ color: '#b3b5bb', roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.3 }),
+    truss: new THREE.MeshStandardMaterial({ color: '#d2d4da', roughness: 0.3, metalness: 0.85 }),
+    chrome: new THREE.MeshStandardMaterial({ color: '#c8cacf', roughness: 0.18, metalness: 1 }),
+    seat: new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.6 }),
+  });
+  Object.assign(led, { SA: [acrylic(), acrylic()], SB: [acrylic(), acrylic()], SC: [acrylic(), acrylic()] });
+  const stool = (x, z) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    g.add(mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.02, 24), M.chrome, 0, 0.01, 0), mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.74, 10), M.chrome, 0, 0.38, 0));
+    const ring = mesh(new THREE.TorusGeometry(0.17, 0.01, 6, 28), M.chrome, 0, 0.3, 0); ring.rotation.x = Math.PI / 2; g.add(ring);
+    g.add(shadow(mesh(new THREE.CylinderGeometry(0.19, 0.17, 0.07, 24), M.seat, 0, 0.78, 0)));
+    return detail(g);
+  };
+  /* Pupitre ouvert : socle lumineux, deux pieds pleins, plateau à chant LED, télé en façade */
+  function studioDesk(L, ledPair, action, grp, { hex = false } = {}) {
+    const g = new THREE.Group(), H = 1.06, D = 0.62, legT = 0.09, topT = 0.06, plH = 0.05, tvW = 1.22, tvH = tvW * 9 / 16;
+    // socle au sol, liseré LED sur son pourtour
+    const PW = L + 0.3, PD = D + (hex ? 0.75 : 0.32), pz = hex ? 0.2 : 0.04;
+    const outline = hex ? (p) => octPath(p, PW, PD, 0.34) : (p) => rrPath(p, PW, PD, 0.05);
+    const plinth = new THREE.ExtrudeGeometry(outline(new THREE.Shape()), { depth: plH, bevelEnabled: false }); plinth.rotateX(-Math.PI / 2);
+    g.add(shadow(mesh(plinth, M.black, 0, 0, pz)));
+    const edge = mesh(ringGeo(outline, hex ? (p) => octPath(p, PW - 0.05, PD - 0.05, 0.32) : (p) => rrPath(p, PW - 0.05, PD - 0.05, 0.03), 0.022, 0.004), ledPair, 0, plH + 0.006, pz);
+    edge.rotation.x = -Math.PI / 2; g.add(edge);
+    // pieds, traverses, plateau
+    for (const sx of [-1, 1]) g.add(shadow(mesh(new THREE.BoxGeometry(legT, H - plH - topT, D * 0.86), M.desk, sx * (L / 2 - legT / 2), plH + (H - plH - topT) / 2, -0.01)));
+    g.add(shadow(mesh(new THREE.BoxGeometry(L - 2 * legT, 0.09, 0.05), M.desk, 0, H - topT - 0.045, D / 2 - 0.06)));
+    g.add(shadow(mesh(new THREE.BoxGeometry(L - 2 * legT, 0.06, 0.05), M.desk, 0, plH + 0.12, D / 2 - 0.06)));
+    g.add(shadow(mesh(new THREE.BoxGeometry(L, topT, D), M.desk, 0, H - topT / 2, 0)));
+    g.add(mesh(new THREE.BoxGeometry(L - 0.02, topT * 0.8, 0.012), ledPair, 0, H - topT / 2, D / 2 + 0.006)); // chant lumineux
+    // télé en façade, sans visuel autour : on voit le dessous du pupitre
+    const ty = plH + 0.2 + tvH / 2, tz = D / 2 - 0.08;
+    g.add(mesh(new THREE.BoxGeometry(tvW + 0.035, tvH + 0.035, 0.05), M.bezel, 0, ty, tz));
+    g.add(mesh(new THREE.BoxGeometry(0.06, ty - plH, 0.04), M.black, 0, plH + (ty - plH) / 2, tz - 0.05));
+    const monMat = glass(T.deskTV.t), mon = mesh(new THREE.PlaneGeometry(tvW, tvH), monMat, 0, ty, tz + 0.026); g.add(mon);
+    // sur le plateau : feuilles, tablette
+    g.add(detail(mesh(new THREE.BoxGeometry(0.3, 0.004, 0.21), M.paper, L * 0.18, H + 0.003, 0.05)), detail(mesh(new THREE.BoxGeometry(0.24, 0.008, 0.17), M.bezel, -L * 0.2, H + 0.005, 0.04)));
+    // tabourets hauts derrière le pupitre
+    for (const k of [-1, 0, 1]) g.add(stool(k * L * 0.3, -D / 2 - 0.28));
+    register(action, mon, monMat, grp);
+    g.traverse((o) => { if (o.isMesh && !o.userData.action) register(action, o); });
+    return g;
+  }
+  /* Grand écran sur pied, derrière l'équipe */
+  function studioScreen(side) {
+    const g = new THREE.Group(), w = 2.4, h = w * 9 / 16, y = 2.05;
+    for (const sx of [-1, 1]) {
+      g.add(shadow(mesh(new THREE.BoxGeometry(0.06, y + h / 2 - 0.1, 0.06), M.black, sx * 0.8, (y + h / 2 - 0.1) / 2, -0.09)));
+      g.add(shadow(mesh(new THREE.BoxGeometry(0.1, 0.04, 0.7), M.black, sx * 0.8, 0.02, -0.09)));
+    }
+    g.add(shadow(mesh(new THREE.BoxGeometry(w + 0.05, h + 0.05, 0.07), M.bezel, 0, y, 0)));
+    const mat = glass(T['tv' + side].t, 0.32), face = mesh(new THREE.PlaneGeometry(w, h), mat, 0, y, 0.036); g.add(face);
+    register('team' + side, face, mat, 'tv' + side);
+    return g;
+  }
+  /* Lampe cuivrée : coupelle feuille d'or, œil noir, croisillon */
+  const copperTex = (() => {
+    const c = makeCanvas(512, 256), x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#ffe7a0'); g.addColorStop(0.3, '#ffb347'); g.addColorStop(0.75, '#e07a22'); g.addColorStop(1, '#7a3410');
+    x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+    for (let i = 0; i < 900; i++) { // feuille d'or martelée
+      const r = (k) => { const n = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return n - Math.floor(n); };
+      x.fillStyle = `rgba(${r(1) > 0.5 ? '255,240,190' : '120,50,10'},${0.05 + r(2) * 0.12})`; x.fillRect(r(3) * 512, r(4) * 256, 3 + r(5) * 14, 2 + r(6) * 6);
+    }
+    x.fillStyle = 'rgba(70,25,5,.45)'; for (const u of [0, 128, 256, 384]) x.fillRect(u - 1, 0, 2, 256); // croisillon
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })();
+  const lampMat = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffffff', emissiveMap: copperTex, emissiveIntensity: 0.85, roughness: 0.4, metalness: 0.3, side: THREE.DoubleSide });
+  const lampGlows = [];
+  function trussTower(sd) {
+    const g = new THREE.Group(), Ht = 2.75, R = 0.43;
+    g.add(shadow(mesh(trussGeo(Ht), M.truss)), shadow(mesh(new THREE.BoxGeometry(0.5, 0.02, 0.5), M.black, 0, 0.01, 0)));
+    g.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, Ht - 0.1, 8), M.ledWhite, 0, Ht / 2, 0)); // tube LED dans le truss
+    const lamp = new THREE.Group(); lamp.position.set(0, 2.38, 0.2);
+    const prof = []; for (let i = 0; i <= 16; i++) { const t = i / 16; prof.push(new THREE.Vector2(0.15 + t * (R - 0.15), t * t * 0.07)); }
+    const dish = mesh(new THREE.LatheGeometry(prof, 48), lampMat); dish.rotation.x = Math.PI / 2; dish.position.z = -0.07; lamp.add(dish);
+    const back = mesh(new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p.x + 0.004, p.y - 0.012)), 48), M.black); back.rotation.x = Math.PI / 2; back.position.z = -0.07; lamp.add(back);
+    const eye = mesh(new THREE.SphereGeometry(0.155, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.black); eye.rotation.x = Math.PI / 2; eye.scale.set(1, 0.5, 1); eye.position.z = -0.07; lamp.add(eye);
+    const rim = mesh(new THREE.TorusGeometry(R + 0.006, 0.012, 8, 48), M.black, 0, 0, 0); lamp.add(rim);
+    lamp.add(mesh(new THREE.BoxGeometry(0.05, 0.05, 0.3), M.black, 0, 0, -0.25));
+    g.add(lamp);
+    const pl = new THREE.PointLight('#ff9a3c', 2.2, 3.2, 2); pl.position.set(0, 2.38, 0.6); g.add(pl); lampGlows.push(pl);
+    return g;
+  }
+  const ledTube = (h) => {
+    const g = new THREE.Group();
+    g.add(shadow(mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.03, 16), M.black, 0, 0.015, 0)), mesh(new THREE.CylinderGeometry(0.028, 0.028, h, 10), M.ledWhite, 0, 0.03 + h / 2, 0));
+    g.add(mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.06, 10), M.black, 0, 0.03 + h, 0));
+    return g;
+  };
+  // gril en truss au-dessus du plateau (porte les projecteurs)
+  const rig = new THREE.Group();
+  for (const z of [-2.6, 0.6]) { const b = mesh(trussGeo(12.5, 0.29, 0.018), M.truss, -6.25, 4.92, z); b.rotation.z = -Math.PI / 2; rig.add(b); }
+  for (const x of [-4.6, 4.6]) { const b = mesh(trussGeo(6.5, 0.29, 0.018), M.truss, x, 4.92, -3.6); b.rotation.x = Math.PI / 2; rig.add(b); }
+  // lumière violette du gril (hors calque DETAIL : même nombre de lumières pour la caméra et le reflet du sol)
+  const purple = new THREE.PointLight('#8f5cff', 7, 7, 2); purple.position.set(0, 4.3, -0.9); world.add(only('studio', purple));
+  const studioDeskA = place(studioDesk(2.7, led.SA, 'teamA', 'deskA'), -3.15, 0.65, 0.95);
+  const studioDeskB = place(studioDesk(2.7, led.SB, 'teamB', 'deskB'), 3.15, 0.65, -0.95);
+  const studioDeskC = place(studioDesk(2.4, led.SC, 'summary', 'lectern', { hex: true }), 0, -2.45, 0);
+  const scrA = place(studioScreen('A'), -4.75, -0.5, 0.85), scrB = place(studioScreen('B'), 4.75, -0.5, -0.85);
+  only('studio',
+    studioDeskA, studioDeskB, studioDeskC, scrA, scrB, detail(rig),
+    place(trussTower(-1), -3.65, -3.45, 0.15), place(trussTower(1), 3.65, -3.45, -0.15),
+    place(ledTube(1.5), -2.75, -3.75, 0), place(ledTube(1.5), 2.75, -3.75, 0), place(ledTube(1.9), -4.55, -2.2, 0), place(ledTube(1.9), 4.55, -2.2, 0),
+    contact(2.7, 0.62, -3.15, 0.65, 0.95, 0.7), contact(2.7, 0.62, 3.15, 0.65, -0.95, 0.7), contact(2.4, 1.0, 0, -2.3, 0, 0.65),
+    contact(1.6, 0.6, -4.75, -0.6, 0.85, 0.5), contact(1.6, 0.6, 4.75, -0.6, -0.85, 0.5), contact(0.5, 0.5, -3.65, -3.45, 0.3, 0.6), contact(0.5, 0.5, 3.65, -3.45, -0.3, 0.6),
+  );
+
   /* ---------- Alimentation du plateau : lumières (room) et écrans (pw), animées pendant les transitions ---------- */
   let room = 1;
   const pw = { wall: 1, lectern: 1, tvA: 1, tvB: 1, deskA: 1, deskB: 1 }, hl = {}; // hl : intensité de survol lissée par action
-  const dimmable = [hemi, key, ...Object.values(glow), ...rectLights].map((l) => ({ l, base: l.intensity }));
+  const dimmable = [hemi, key, ...Object.values(glow), ...rectLights, ...lampGlows, purple].map((l) => ({ l, base: l.intensity }));
   const ledMats = Object.values(led).flat(), ledWhiteBase = M.ledWhite.color.clone();
   function applyPower() {
     for (const d of dimmable) d.l.intensity = d.base * room;
     for (const m of ledMats) m.emissiveIntensity = room;
+    lampMat.emissiveIntensity = 0.85 * room;
     M.ledWhite.color.copy(ledWhiteBase).multiplyScalar(0.03 + 0.97 * room);
     if (bakedEnv) scene.environmentIntensity = 0.1 + 0.9 * room;
     for (const k in actionMats) for (const { mat, grp, base } of actionMats[k]) {
@@ -426,11 +565,16 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     const ed = EDITIONS[edition];
     const setName = ed.set || 'classic';
     // seuls les écrans du décor affiché sont repeints et renvoyés au GPU
-    const painted = ['wall', 'tvA', 'tvB', 'monitor'];
-    paintWall(T.wall.c, ed); paintTeamTV(T.tvA.c, ed, 'A'); paintTeamTV(T.tvB.c, ed, 'B'); paintDeskMonitor(T.monitor.c, ed);
+    const painted = ['wall', 'tvA', 'tvB'], studio = setName === 'studio';
+    if (studio) { paintStudioWall(T.wall.c, ed); paintStudioScreen(T.tvA.c, ed, 'A'); paintStudioScreen(T.tvB.c, ed, 'B'); paintStudioDeskTV(T.deskTV.c, ed); painted.push('deskTV'); }
+    else { paintWall(T.wall.c, ed); paintTeamTV(T.tvA.c, ed, 'A'); paintTeamTV(T.tvB.c, ed, 'B'); paintDeskMonitor(T.monitor.c, ed); painted.push('monitor'); }
     if (setName === 'classic') { paintDeskPanel(T.deskA.c, ed, 'A'); paintDeskPanel(T.deskB.c, ed, 'B'); paintLectern(T.lectern.c, ed); painted.push('deskA', 'deskB', 'lectern'); }
     for (const k of painted) T[k].t.needsUpdate = true;
-    for (const k in sets) for (const o of sets[k]) o.visible = k === setName;
+    for (const o of setObjs) o.visible = o.userData.sets.includes(setName);
+    // studio : sol noir brillant, projecteurs du gril allumés
+    M.floor.color.set(studio ? '#2a292e' : '#cbc6bd');
+    for (const m of spotLens) m.emissive.setScalar(studio ? 2.2 : 0);
+    HS = studio ? HS_STUDIO : HS_NEW; VIEWS = studio ? { ...VIEWS_NEW, ...VIEWS_STUDIO } : VIEWS_NEW;
     if (ed.art) for (const k of ['deskA', 'deskB', 'lectern']) { const im = artImage(ed.art[k]); if (im) { art(k).image = im; art(k).needsUpdate = true; } }
     const tint = (pair, hex, wFace, wSide, k) => {
       pair[0].emissive.set(hex).lerp(col.set('#ffffff'), wFace).multiplyScalar(k);
@@ -440,7 +584,10 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     const right = ed.leds?.right === 'B' ? ed.teamB.color : ed.teamA.color;
     tint(led.L, ed.teamA.color, 0.42, 0.06, 0.9); tint(led.R, right, 0.42, 0.06, 0.9); tint(led.RT, ed.teamB.color, 0.32, 0.03, 0.95);
     tint(led.coolL, ed.teamA.color, 0.78, 0.45, 0.85); tint(led.coolR, right, 0.78, 0.45, 0.85);
+    // liserés des pupitres studio : presque blancs, à peine teintés
+    tint(led.SA, ed.teamA.color, 0.8, 0.6, 1.05); tint(led.SB, ed.teamB.color, 0.8, 0.6, 1.05); tint(led.SC, ed.accent || '#a78bfa', 0.75, 0.5, 1.05);
     glow.A1.color.set(ed.teamA.color); glow.A2.color.set(right); glow.B1.color.set(ed.teamB.color);
+    if (studio) for (const l of [glow.A1, glow.A2, glow.B1]) l.color.set(ed.accent || '#a78bfa').lerp(col.set('#ffffff'), 0.35); // studio : ambiance violette
     // l'environnement de reflets se capture plateau allumé
     renderer.shadowMap.needsUpdate = true;
     const keep = [room, { ...pw }]; room = 1; for (const k in pw) pw[k] = 1; applyPower(); bakeEnv();
@@ -500,13 +647,19 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
 
   /* ---------- Vues (focus sur un élément) ---------- */
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const VIEWS = {
+  const VIEWS_NEW = {
     home: HOME,
     teaser: { pos: V(0, 1.85, 3.4), target: V(0, 1.95, WALL.z) },
     teamA: { pos: V(-0.2, 1.55, 5.0), target: V(-3.4, 1.15, 0.7) },
     teamB: { pos: V(0.2, 1.55, 5.0), target: V(3.4, 1.15, 0.7) },
     summary: { pos: V(0, 1.25, 1.9), target: V(0, 0.85, -2.35) },
   };
+  // studio : les vues d'équipe englobent le pupitre et le grand écran derrière lui
+  const VIEWS_STUDIO = {
+    teamA: { pos: V(0.3, 1.75, 5.0), target: V(-3.7, 1.35, -0.1) },
+    teamB: { pos: V(-0.3, 1.75, 5.0), target: V(3.7, 1.35, -0.1) },
+  };
+  let VIEWS = VIEWS_NEW;
   let fly = null, focus = 'home';
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   function view(name, ms = 1300) {
@@ -545,12 +698,14 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   let extHover = null;
 
   /* ---------- Hotspots HTML projetés ---------- */
-  tvA.updateMatrixWorld(); tvB.updateMatrixWorld();
-  const HS = {
+  for (const o of [tvA, tvB, scrA, scrB]) o.updateMatrixWorld();
+  const HS_NEW = {
     teaser: V(0, WALL.y + 0.98, WALL.z + 0.05),
     teamA: tvA.localToWorld(V(0, 1.55, 0.05)), teamB: tvB.localToWorld(V(0, 1.55, 0.05)),
     summary: V(0, 0.06, -1.75),
   };
+  const HS_STUDIO = { ...HS_NEW, teamA: scrA.localToWorld(V(0, 1.2, 0.05)), teamB: scrB.localToWorld(V(0, 1.2, 0.05)), summary: V(0, 0.06, -1.6) };
+  let HS = HS_NEW;
   const v3 = new THREE.Vector3();
   function projectHotspots() {
     const w = canvas.clientWidth, h = canvas.clientHeight, out = {};
