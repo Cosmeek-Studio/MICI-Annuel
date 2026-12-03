@@ -1,7 +1,3 @@
-import '@fontsource/barlow-condensed/700.css';
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/600.css';
-import '@fontsource/space-grotesk/700.css';
 import { EDITIONS, DEFAULT_EDITION } from './stage/editions.js';
 import { initSliders } from './slider.js';
 import { mountPlayer } from './player.js';

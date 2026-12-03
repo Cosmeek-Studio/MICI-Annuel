@@ -338,29 +338,6 @@ html { scroll-padding-top: 46px; }
 .loc { display: flex; align-items: center; gap: 4px; padding: 6px 0; font-size: 14px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink-60); }
 .loc::before { content: ""; flex: none; width: 12px; height: 12px; background: url("/assets/95e01.svg") center / 12px 12px no-repeat; }
 
-/* Vignette MICI26 : rendu Figma du visuel (les modes de fusion des calques ne se recomposent pas à l'identique dans le navigateur), logo vectoriel par-dessus */
-.thumb26 { background: #7a55c8; }
-.thumb26__logo { position: absolute; inset: 0; }
-.thumb26__logo img { position: absolute; max-width: none; height: auto; }
-.thumb26__mici { left: 17.22%; top: 34.6%; width: 69.28%; }
-.thumb26__chal { left: 16.99%; top: 57.42%; width: 68.01%; }
-.thumb26__s1 { left: 13.5%; top: 31.5%; width: 7.445%; }
-.thumb26__s2 { left: 69.34%; top: 50.63%; width: 5.79%; }
-/* Vignette 2024 */
-.thumb24 { background: #181818; }
-.thumb24 img { position: absolute; max-width: none; }
-.thumb24__bg { left: 0; top: -5.98%; width: 159.27%; height: 112.05%; object-fit: cover; }
-.thumb24__logo { left: 40.51%; top: 85.47%; width: 24.04%; height: auto; }
-.thumb24__ribbons { left: -1.14%; top: -10.31%; width: 28.75%; height: 111.98%; object-fit: cover; }
-/* Vignette 2022 */
-.thumb22 { background: #442994; container-type: inline-size; }
-.thumb22 > img { position: absolute; max-width: none; }
-.thumb22__a { left: -29.48%; top: -41.24%; width: 150.88%; height: 209.26%; }
-.thumb22__b { left: -16.64%; top: -35.43%; width: 133.39%; height: 170.45%; }
-.thumb22__t { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 1.42cqw; color: #302846; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 11.5cqw; line-height: .8; letter-spacing: -0.02em; white-space: nowrap; }
-.thumb22__t b { font-weight: 700; }
-.thumb22__t b:first-child { text-align: right; }
-.thumb22__t img { width: 5.61cqw; height: auto; }
 .dots { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 12px; background: rgba(247, 246, 243, .1); border-radius: 9999px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 .dots i, .dots button { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--neutral-50); opacity: .4; }
 .dots i.bar, .dots button.bar { width: 16px; border-radius: 9999px; opacity: 1; }

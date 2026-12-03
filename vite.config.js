@@ -9,6 +9,8 @@ export default defineConfig({
   plugins: [sanityContent()],
   server: { host: true },
   build: {
+    chunkSizeWarningLimit: 900, // three.js (scène 3D), chargé à part après la page
+    assetsDir: '_app', // fichiers à empreinte (JS, CSS, polices) : cache immuable, voir vercel.json
     rollupOptions: {
       input: {
         main: page('index.html'),
