@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import sanityContent from './content/vite-plugin.js';
 
 const page = (p) => resolve(import.meta.dirname, p);
 
 export default defineConfig({
   base: './',
+  plugins: [sanityContent()],
   server: { host: true },
   build: {
     rollupOptions: {

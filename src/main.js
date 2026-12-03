@@ -13,7 +13,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /* ---------- Bandeau / nav ---------- */
 const ticker = $('#ticker');
 // bandeau fermé : la nav et la page remontent d'autant
-$('#tickerClose').addEventListener('click', () => { ticker.classList.add('is-hidden'); document.documentElement.classList.add('no-ticker'); });
+$('#tickerClose')?.addEventListener('click', () => { ticker.classList.add('is-hidden'); document.documentElement.classList.add('no-ticker'); });
 $('#navLogo').addEventListener('click', (e) => { e.preventDefault(); scrollToTop(); closeAll(); });
 
 /* ---------- Hero 3D ---------- */
@@ -50,13 +50,18 @@ import('./stage3d.js').then(({ createStage }) => {
 });
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ASSETS = import.meta.env.BASE_URL + 'assets/';
 function teamHTML(ed, team) {
-  // Avec portraits (2026) : vignettes de la maquette, légende encadrée ; sinon liste à initiales.
+  if (!team.speakers.length) {
+    return `<span class="pill" style="background:${team.color}">${esc(team.label)} ${esc(team.tag)}</span>
+    <h3>Les intervenants</h3>
+    <p class="body">MICI Challenge ${ed.year} — ${esc(ed.theme)}</p>
+    <p class="body">La composition de cette équipe sera bientôt en ligne.</p>`;
+  }
+  // Avec portraits : vignettes de la maquette, légende encadrée ; sinon liste à initiales.
   if (team.speakers.every((s) => s.photo)) {
     return `<h3 class="team__title">L’équipe <span style="color:${team.color}">${esc(team.tag || team.label)}</span></h3>
     <p class="body">MICI Challenge ${ed.year} — ${esc(ed.theme)}</p>
-    <ul class="team">${team.speakers.map((s) => `<li><img src="${ASSETS + esc(s.photo)}" alt="" width="400" height="400" /><div><b>${esc(s.name)}</b><span>${esc(s.role)}</span>${s.city ? `<small>${esc(s.city)}</small>` : ''}</div></li>`).join('')}</ul>`;
+    <ul class="team">${team.speakers.map((s) => `<li><img src="${esc(s.photo)}" alt="" width="400" height="400" loading="lazy" decoding="async" /><div><b>${esc(s.name)}</b><span>${esc(s.role)}</span>${s.city ? `<small>${esc(s.city)}</small>` : ''}</div></li>`).join('')}</ul>`;
   }
   return `<span class="pill" style="background:${team.color}">${esc(team.label)} ${esc(team.tag)}</span>
     <h3>Les intervenants</h3>
@@ -72,7 +77,7 @@ function summaryHTML(ed) {
   return `<span class="pill pill--orange">Édition ${ed.year}</span>
     <h3>${esc(ed.theme)}</h3>
     <p class="body stage-panel__meta">${esc(ed.date)} · ${esc(ed.time)}</p>
-    <p class="body">${esc(ed.summary)}</p>${debatesHTML(ed.debates)}
+    ${ed.summary.split(/\n\s*\n/).filter((t) => t.trim()).map((t) => `<p class="body">${esc(t.trim())}</p>`).join('')}${debatesHTML(ed.debates)}
     <a class="chip chip--lime" href="#archive">VOIR LES ARCHIVES <i>↗</i></a>`;
 }
 function teaserHTML(ed) {
@@ -95,7 +100,7 @@ function act(name) {
   panel.dataset.side = name === 'teamB' ? 'left' : 'right';
   const team = name === 'teamA' ? ed.teamA : name === 'teamB' ? ed.teamB : null;
   panel.classList.toggle('stage-panel--wide', name === 'summary' && !!ed.debates?.length);
-  panel.classList.toggle('stage-panel--team', !!team?.speakers.every((s) => s.photo));
+  panel.classList.toggle('stage-panel--team', !!team?.speakers.length && team.speakers.every((s) => s.photo));
   panel.hidden = false; requestAnimationFrame(() => panel.classList.add('is-open'));
 }
 function closeAll(goHome = true) {
@@ -139,9 +144,9 @@ document.fonts?.ready.then(() => setEdition(year));
 setEdition(year);
 
 /* ---------- Galerie : filtres + colonnes rééquilibrées ---------- */
-// Aucun filtre actif : tout est affiché, dans la disposition de la maquette.
-// Un ou plusieurs filtres actifs : seules les cartes correspondantes restent,
-// redistribuées dans les colonnes (la plus courte d'abord) pour ne pas laisser de trous.
+// Ordre des cartes : celui du Studio (Page d'accueil → Galerie), réparti ligne par ligne au build.
+// Les cartes affichées (toutes, ou celles des filtres actifs) sont redistribuées dans les colonnes,
+// la plus courte d'abord, pour ne pas laisser de trous.
 const grid = $('#archiveGrid');
 initSliders(grid); // cartes à plusieurs images : le carrousel reste attaché à sa carte quand elle change de colonne
 const cols = $$('.col', grid);
@@ -158,7 +163,7 @@ const colCount = () => {
   const t = getComputedStyle(grid).gridTemplateColumns;
   return /^[\d.]+px( [\d.]+px)*$/.test(t) ? t.split(' ').length : null;
 };
-let lastCols = cols.length; // le HTML arrive déjà réparti sur toutes les colonnes
+let lastCols = 0; // première mise en page dès que la grille est mesurable
 
 function layoutGallery(animate) {
   const on = filters.filter((f) => f.classList.contains('is-on')).map((f) => f.dataset.filter);
@@ -166,19 +171,17 @@ function layoutGallery(animate) {
   lastCols = n;
   const shown = reading.filter((c) => !on.length || c.dataset.type.split(' ').some((t) => on.includes(t)));
   cards.forEach((c) => { c.classList.toggle('is-hidden', !shown.includes(c)); c.classList.remove('is-entering'); });
-  if (!on.length && n === cols.length) {
-    [...cards].sort((a, b) => a._col - b._col || a._row - b._row).forEach((c) => cols[c._col].appendChild(c));
-  } else {
-    cols.forEach((col) => col.replaceChildren());
-    const gap = parseFloat(getComputedStyle(cols[0]).rowGap) || 0;
-    const h = Array(n).fill(0);
-    shown.forEach((c) => {
-      const i = h.indexOf(Math.min(...h));
-      cols[i].appendChild(c);
-      h[i] += c.offsetHeight + gap;
-    });
-    cards.filter((c) => !shown.includes(c)).forEach((c) => cols[0].appendChild(c));
-  }
+  cols.forEach((col) => col.replaceChildren());
+  const gap = parseFloat(getComputedStyle(cols[0]).rowGap) || 0;
+  const h = Array(n).fill(0);
+  // hauteurs mesurées avant redistribution (les cartes gardent leur largeur de colonne)
+  const heights = new Map(shown.map((c) => [c, c.offsetHeight]));
+  shown.forEach((c) => {
+    const i = h.indexOf(Math.min(...h));
+    cols[i].appendChild(c);
+    h[i] += (heights.get(c) || c.offsetHeight) + gap;
+  });
+  cards.filter((c) => !shown.includes(c)).forEach((c) => cols[0].appendChild(c));
   if (animate && !reduced) {
     shown.forEach((c, i) => { c.style.setProperty('--d', Math.min(i, 8) * 45 + 'ms'); void c.offsetWidth; c.classList.add('is-entering'); });
   }
@@ -200,6 +203,7 @@ addEventListener('resize', syncCols);
 addEventListener('load', syncCols);
 addEventListener('pageshow', syncCols);
 syncCols();
+document.fonts?.ready.then(() => lastCols && layoutGallery(false)); // hauteurs de texte définitives
 
 /* ---------- FAQ ---------- */
 const items = $$('.acc__item');
@@ -219,7 +223,7 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
   email.classList.toggle('is-error', !ok);
-  msg.textContent = ok ? 'Merci ! Vous serez averti du lancement de la prochaine édition.' : 'Merci de saisir une adresse mail valide.';
+  msg.textContent = ok ? form.dataset.success : 'Merci de saisir une adresse mail valide.';
   if (ok) form.reset();
 });
 

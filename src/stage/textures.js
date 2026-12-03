@@ -7,7 +7,9 @@ const BLACK = '#0c0c0e';
 const assets = { art: {} }, artJobs = {};
 function loadImg(file) {
   // décodage hors du fil principal, pour ne pas saccader au premier dessin
-  return new Promise((res) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => res(i)); i.onerror = () => res(null); i.src = BASE + file; });
+  return new Promise((res) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => res(i)); i.onerror = () => res(null);
+    // visuels Sanity (CDN, autre origine) : chargés en CORS pour pouvoir servir de textures WebGL
+    if (/^https?:/.test(file)) { i.crossOrigin = 'anonymous'; i.src = file; } else i.src = BASE + file; });
 }
 /* Logos exportés de Figma, forcés en blanc */
 function whiten(img) {
