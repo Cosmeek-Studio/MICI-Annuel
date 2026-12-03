@@ -1,57 +1,114 @@
 # MICI Annuel
 
-Maquette web du MICI Challenge (Figma « MICI Annuelle », page de référence : nœud `2148:2`).
-Le hero est un **rendu 3D interactif du plateau** (three.js, scène procédurale inspirée du rendu de référence).
+Site du MICI Challenge (Figma « MICI Annuelle », page de référence : nœud `2148:2`).
+Site statique Vite. Les contenus sont gérés dans **Sanity** et injectés dans le HTML **au build**. Le site est hébergé sur **Vercel**.
+Le hero est un **rendu 3D interactif du plateau** (three.js, scène procédurale).
 
 ## Lancer
 
 ```bash
 npm install
-npm run dev     # développement
-npm run build   # production -> dist/
+npm run dev            # développement : contenus lus en direct dans Sanity (repli sur l'instantané)
+npm run build          # production -> dist/
+npm run preview        # sert dist/ sur http://localhost:4173
+npm run content:pull   # met à jour content/snapshot.json depuis Sanity
+npm run studio         # Studio Sanity en local (http://localhost:3333)
 ```
+
+## Contenus : Sanity
+
+- **Projet** `1lwqjv2v`, dataset `production` (lecture publique, aucun jeton nécessaire pour lire).
+- **Studio** : dossier `studio/` (Sanity v6, interface en français).
+  - Le déployer sur `https://mici-challenge.sanity.studio` avec `cd studio && npm install && npm run deploy`.
+  - Il contient :
+    - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
+    - **Éditions** : thème, date, équipes, résumé, rappel des débats, best-of et visuels du plateau.
+    - **Intervenants**.
+    - **Cartes de galerie**.
+    - **Réglages** : bandeau, référencement, pied de page.
+- **Au build**, `content/vite-plugin.js` interroge Sanity (`content/query.js`, une seule requête GROQ) et remplace les marqueurs `<!--@…-->` de `index.html` par le HTML généré (`content/render.js`).
+  - Les images sont servies par le CDN Sanity, recadrées selon le point d'intérêt choisi dans le Studio.
+  - Elles sont déclinées en `srcset` au format WebP/AVIF automatique.
+  - Les données de la scène 3D (éditions, équipes, visuels) sont injectées dans `<script id="stage-data">`.
+- **Repli** : si Sanity ne répond pas, le build utilise `content/snapshot.json`.
+  - Sur Vercel, `SANITY_STRICT=1` fait échouer le build plutôt que de publier un contenu périmé.
+  - Penser à `npm run content:pull` de temps en temps pour garder l'instantané à jour.
+- Variables facultatives : `SANITY_PROJECT_ID`, `SANITY_DATASET`.
+
+### Republier à chaque publication dans le Studio (à faire une fois)
+1. **Vercel**, projet `mici-annuel` : Settings → Git → Deploy Hooks → créer un hook sur la branche de production, puis copier l'URL.
+2. **Sanity** : sanity.io/manage → projet → API → Webhooks → *Create webhook*, avec les réglages suivants :
+   - URL : celle du hook Vercel
+   - Dataset : `production`
+   - Déclencheurs : Create, Update, Delete
+   - Filtre : `_type in ["home","settings","edition","speaker","galleryItem"]`
+   - Méthode : POST
+   - « Drafts » décoché
+3. **Domaine définitif** : l'ajouter aux origines CORS du projet Sanity (sanity.io/manage → API → CORS origins, sans « Allow credentials »).
+   - C'est nécessaire, sinon les visuels du plateau 3D (textures WebGL) ne se chargent pas.
+   - Origines déjà autorisées : `localhost:3333/4173/5173` et `https://*.vercel.app`.
+
+## Hébergement : Vercel
+`vercel.json` contient les réglages suivants :
+- **Build** : `npm run vercel-build`.
+- **Cache** : 1 an pour `/_app/*` (fichiers versionnés), 30 jours pour `/assets/*`.
+- **En-têtes de sécurité** et `cleanUrls`.
+
+> **Avant la mise en ligne :** retirer le `noindex`, à trois endroits :
+> - la balise `robots` dans `content/render.js` et `legal/*.html` ;
+> - l'en-tête `X-Robots-Tag` dans `vercel.json` ;
+> - `public/robots.txt`.
 
 ## Hero 3D
-Reproduction du plateau réel (mur LED, pupitres d'équipe, pupitre central, écrans sur pied, portiques et cadres LED, caméras PTZ), entièrement procédurale en three.js : aucun fichier 3D à charger.
-- La caméra suit légèrement le curseur (pas d'orbite).
-- Éléments cliquables (décor ou étiquettes) : **mur LED** → best-of (« VOIR LE BEST-OF »), **écrans / pupitres d'équipe** → intervenants, **pupitre central** → résumé de l'édition. `Échap` pour fermer.
-- Onglets **EDITION 2022 → 2026** : le plateau s'éteint, change de décor dans le noir, puis les écrans et les lumières se rallument en cascade.
-- Deux décors : `classic` (2026, pupitres à moniteur encastré, écrans dessinés en code) et `printed` (2025, façades imprimées sur socle, visuels fournis dans `public/assets/editions/<année>/`).
-- Repli automatique sur le rendu statique si WebGL est indisponible.
-- Performances : three.js est chargé dans un fichier séparé, après la page. Le plateau n'est redessiné que lorsqu'il change (caméra, survol, transition) ; au repos, rien n'est redessiné. Les ombres sont calculées une fois par décor, et les visuels d'une édition ne sont téléchargés qu'à son affichage (préchargés au survol de son onglet). Visuels d'écran : inutile de dépasser 1024 × 576 px pour les télés et moniteurs, 2048 px de large pour le mur et les façades.
-
-### Contenus à renseigner
-`src/stage/editions.js` : par édition, thème, date, couleurs et intitulés des équipes, intervenants, résumé, `debates` (facultatif : liste `{ q, a }` affichée sous le résumé en « Rappel des débats », question et conclusion) et `teaser` (vidéo du best-of : URL `.mp4`/`.webm`, lien de partage Dropbox avec `raw=1` à la place de `dl=0`, ou lien d'intégration YouTube/Vimeo), plus `set`, `art` (visuels) et `leds` pour le décor. Les éditions 2025 et 2026 reprennent la DA réelle ; 2022 à 2024 sont provisoires.
-
-Intervenants : `{ name, role, city?, photo? }`. Quand tous les intervenants d’une équipe ont un `photo` (chemin sous `public/assets/`), le panneau affiche les portraits légendés de la maquette (4 de front sur desktop, 2 sur mobile) ; sinon, une liste à initiales. L’édition 2026 a ses équipes réelles (#1.1 : Vuitton, Laharie, Boschetti, Buisson ; #2.2 : Bouhnik, Roblin, Fumery, Nachury), portraits dans `public/assets/editions/2026/speakers/` (nœud Figma `2151:1218`).
+Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, caméras PTZ), entièrement procédurale en three.js.
+- La caméra suit légèrement le curseur.
+- Éléments cliquables :
+  - **mur LED** → best-of ;
+  - **écrans / pupitres d'équipe** → intervenants ;
+  - **pupitre central** → résumé de l'édition.
+- Onglets **EDITION 2022 → 2026** : le plateau s'éteint, change de décor, puis se rallume en cascade.
+- Deux décors :
+  - `classic` : écrans dessinés en code ;
+  - `printed` : façades imprimées, visuels saisis dans l'édition, champs « Visuels du plateau ».
+- Repli sur le rendu statique si WebGL est indisponible.
+- Performances :
+  - three.js est chargé à part, après la page ;
+  - rendu à la demande, arrêté hors écran ;
+  - ombres calculées une fois par décor ;
+  - visuels d'une édition téléchargés à son affichage.
+  - Taille utile des visuels : 1024 × 576 px pour télés et moniteurs, 2048 px de large pour mur et façades.
 
 ## Structure
-- `index.html` : sections (hero, concept, cover 2026, expérience, Celltrion, prochaine édition / liste d’envoi `#inscription`, archives filtrables, FAQ, footer)
-- `src/stage3d.js` : scène three.js (géométrie, lumières, caméra, interactions)
-- `src/stage/textures.js` : contenu des écrans dessiné sur canvas (trames, logos, textes)
-- `src/stage/editions.js` : données par édition
-- `src/slider.js` : carrousel des cartes de la galerie (voir ci-dessous)
-- `legal/*.html` : pages légales (mentions légales, politique de confidentialité, politique des cookies), reliées depuis le footer ; textes repris des pages Celltrion de « Controverses en Rétine ». Mise en page Figma : pages « Page légale — … » de la page MAQUETTES. Script : `src/legal.js` (bandeau, sommaire qui suit la lecture)
-- `src/smooth.js` : défilement doux léger (Lenis, `lerp` 0,12) sur toutes les pages, liens `#ancre` animés (respectent `scroll-margin` / `scroll-padding`) ; coupé si « réduire les animations », tactile natif. Zones à défilement propre : attribut `data-lenis-prevent`
-- `src/style.css` : tokens Figma (couleurs, rayons, typo TT Fors → fallback sans-serif)
-- `public/assets/` : images/SVG exportés de Figma
+- `index.html` : gabarit (nav et hero fixes ; le reste vient des marqueurs `<!--@…-->`)
+- `content/` : requête, rendu HTML, plugin Vite, instantané des contenus
+- `studio/` : Studio Sanity (schémas dans `studio/schemaTypes/`)
+- `src/stage3d.js`, `src/stage/` : scène three.js, textures d'écran, lecture des données d'édition
+- `src/slider.js` : carrousels de la galerie
+- `src/smooth.js` : défilement doux (Lenis), coupé si « réduire les animations »
+- `legal/*.html` : pages légales (texte statique, à faire valider par Celltrion)
+- `public/assets/` : pictos SVG et fond pré-composé de la section 2026
+- `design/` : sources hors site (fond 2026 en calques, police complète)
+- `scripts/` :
+  - `content-pull.mjs` ;
+  - `bake-cover.mjs` : recompose `cover-2026-*.webp` à partir de `design/cover-2026/` (Playwright + ffmpeg) ;
+  - `subset-font.sh` : sous-ensemble latin de la police.
 
 ## Galerie
-Filtres par `data-type` (`edition`, `speaker`, `photo`, combinables), cartes redistribuées dans les colonnes au filtrage (`src/main.js`, section « Galerie »).
-Carte à plusieurs images : remplacer l'image du `.media` par un carrousel, l'indicateur `.dots` est généré automatiquement.
+- Les cartes sont choisies et ordonnées dans « Page d'accueil » → Galerie.
+- Les filtres `edition` / `speaker` / `photo` dépendent du type de carte.
+- Les cartes sont réparties en colonnes, en remplissant d'abord la plus courte.
 
-```html
-<figure class="media media--sq slider" data-slider aria-label="Photos de l’édition 2025">
-  <div class="slider__track">
-    <img src="/assets/xxx.webp" alt="" loading="lazy" />
-    <img src="/assets/yyy.webp" alt="" loading="lazy" />
-  </div>
-</figure>
-```
-Glisser (doigt ou souris), flèches ←/→ et Début/Fin au clavier, clic sur un point ; transition coupée si `prefers-reduced-motion`.
+### Carrousels
+Une carte qui contient plusieurs images devient un carrousel.
+- Il défile tout seul, en boucle. Le point actif se remplit pendant l'affichage, puis l'image suivante glisse.
+- Durée : 4,5 s, à régler avec `data-interval`.
+- Le défilement se met en pause :
+  - au survol ou au focus ;
+  - pendant un glisser ;
+  - quand la carte sort de l'écran.
+- Il est coupé si « réduire les animations » est activé.
+- Navigation : glisser, flèches ←/→, clic sur un point.
 
-Carrousels en place : « Retour en image sur le MICI Challenge 2023 » (`retour-2023-1…4.webp`, nœud Figma `2151:1180`) et « Retour en image sur l’édition 2025 » (`retour-2025-1…6.webp`, nœud `2151:1188`).
-
-Formats d’image des cartes : `.media--sm` (340 × 272), `.media--mid` (340 × 249), `.media--wide` (340 × 191), `.media--sq`, `.media--tall` (340 × 425).
-
-> Police « TT Fors VF Trial » non incluse : à ajouter via `@font-face` (fallback Figtree/Helvetica).
+## Police
+« TT Fors » est encore la **version d'essai** : `design/fonts/TTForsVariableTrial.woff2`, sous-ensemble dans `src/fonts/`.
+À remplacer par la version sous licence, puis relancer `scripts/subset-font.sh`.
