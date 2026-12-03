@@ -55,7 +55,7 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
 - **En-têtes de sécurité** et `cleanUrls`.
 
 > **Avant la mise en ligne :** retirer le `noindex`, à trois endroits :
-> - la balise `robots` dans `content/render.js` et `legal/*.html` ;
+> - la balise `robots` dans `index.html` et `legal/*.html` ;
 > - l'en-tête `X-Robots-Tag` dans `vercel.json` ;
 > - `public/robots.txt`.
 
