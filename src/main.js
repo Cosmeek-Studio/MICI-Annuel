@@ -265,10 +265,3 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 }); // pas de marge basse : la dernière ligne du footer doit pouvoir entrer dans la zone observée
 $$('.reveal, [data-anim]').forEach((el) => io.observe(el));
-
-/* ---------- Parallaxe de la carte « édition 2026 » ---------- */
-const coverBg = $('.cover__bg');
-addEventListener('scroll', () => {
-  const r = coverBg.parentElement.getBoundingClientRect();
-  if (r.bottom > 0 && r.top < innerHeight) coverBg.style.transform = `translateY(${(r.top / innerHeight) * -24}px)`;
-}, { passive: true });
