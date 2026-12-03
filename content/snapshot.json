@@ -1,0 +1,1748 @@
+{
+  "editions": [
+    {
+      "date": "2022",
+      "debates": null,
+      "deskA": null,
+      "deskB": null,
+      "lectern": [
+        "Le",
+        "lancement"
+      ],
+      "lecternArt": null,
+      "ledsRight": "A",
+      "monitor": null,
+      "set": "studio",
+      "summary": "Résumé de l’édition 2022 à renseigner.",
+      "teamA": {
+        "color": "#9b7bff",
+        "label": "Équipe",
+        "speakers": [],
+        "tag": "#1"
+      },
+      "teamB": {
+        "color": "#ffc46b",
+        "label": "Équipe",
+        "speakers": [],
+        "tag": "#2"
+      },
+      "teaserFile": null,
+      "teaserUrl": null,
+      "theme": "Le lancement du MICI Challenge",
+      "time": "En replay",
+      "tvA": null,
+      "tvB": null,
+      "wall": null,
+      "year": 2022
+    },
+    {
+      "date": "2023",
+      "debates": null,
+      "deskA": null,
+      "deskB": null,
+      "lectern": [
+        "Le premier",
+        "débat"
+      ],
+      "lecternArt": null,
+      "ledsRight": "A",
+      "monitor": null,
+      "set": "studio",
+      "summary": "Résumé de l’édition 2023 à renseigner.",
+      "teamA": {
+        "color": "#8f7bff",
+        "label": "Équipe",
+        "speakers": [],
+        "tag": "#1"
+      },
+      "teamB": {
+        "color": "#ffb066",
+        "label": "Équipe",
+        "speakers": [],
+        "tag": "#2"
+      },
+      "teaserFile": null,
+      "teaserUrl": null,
+      "theme": "Le premier débat",
+      "time": "En replay",
+      "tvA": null,
+      "tvB": null,
+      "wall": null,
+      "year": 2023
+    },
+    {
+      "date": "2024",
+      "debates": null,
+      "deskA": null,
+      "deskB": null,
+      "lectern": [
+        "L’édition",
+        "sportive"
+      ],
+      "lecternArt": null,
+      "ledsRight": "A",
+      "monitor": null,
+      "set": "studio",
+      "summary": "Résumé de l’édition 2024 à renseigner.",
+      "teamA": {
+        "color": "#a78bfa",
+        "label": "Équipe",
+        "speakers": [],
+        "tag": "#1"
+      },
+      "teamB": {
+        "color": "#ff9958",
+        "label": "Équipe",
+        "speakers": [],
+        "tag": "#2"
+      },
+      "teaserFile": null,
+      "teaserUrl": null,
+      "theme": "L’édition sportive",
+      "time": "En replay",
+      "tvA": null,
+      "tvB": null,
+      "wall": null,
+      "year": 2024
+    },
+    {
+      "date": "2025",
+      "debates": null,
+      "deskA": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-47d86913172a364187c92027d7ab1ae841c41009-1870x641-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 641,
+              "width": 1870
+            },
+            "palette": {
+              "dominant": {
+                "background": "#e87c74"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/47d86913172a364187c92027d7ab1ae841c41009-1870x641.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "deskB": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-2ecf015b6bd9e0dabf0d0059e55e2c92decbf335-1870x641-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 641,
+              "width": 1870
+            },
+            "palette": {
+              "dominant": {
+                "background": "#293656"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/2ecf015b6bd9e0dabf0d0059e55e2c92decbf335-1870x641.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "lectern": [
+        "Tradition",
+        "× modernité"
+      ],
+      "lecternArt": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-ae343115f42e3eb154b20606968a6b6c2c16cc7f-960x658-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 658,
+              "width": 960
+            },
+            "palette": {
+              "dominant": {
+                "background": "#c1cbd6"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/ae343115f42e3eb154b20606968a6b6c2c16cc7f-960x658.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "ledsRight": "B",
+      "monitor": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-243e771e1619dcfcba29b1426412767386dba4ee-1024x576-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 576,
+              "width": 1024
+            },
+            "palette": {
+              "dominant": {
+                "background": "#040b2a"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/243e771e1619dcfcba29b1426412767386dba4ee-1024x576.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "set": "printed",
+      "summary": "Résumé de l’édition 2025 à renseigner.",
+      "teamA": {
+        "color": "#ff8066",
+        "label": "Tradition",
+        "speakers": [],
+        "tag": ""
+      },
+      "teamB": {
+        "color": "#58c5e3",
+        "label": "Modernité",
+        "speakers": [],
+        "tag": ""
+      },
+      "teaserFile": null,
+      "teaserUrl": null,
+      "theme": "Quand la tradition croise la modernité",
+      "time": "En replay",
+      "tvA": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-a9e8648545549cfb34da252bbc5902087d26c31e-1024x576-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 576,
+              "width": 1024
+            },
+            "palette": {
+              "dominant": {
+                "background": "#603442"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a9e8648545549cfb34da252bbc5902087d26c31e-1024x576.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "tvB": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-508a9597d8170bf5e68290f6ae56fa0fbcf5f439-1024x576-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 576,
+              "width": 1024
+            },
+            "palette": {
+              "dominant": {
+                "background": "#90a9c2"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/508a9597d8170bf5e68290f6ae56fa0fbcf5f439-1024x576.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "wall": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-7c3877c42b4b82ad3b6da32260ae38b55e85542d-1920x1080-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#2e305b"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7c3877c42b4b82ad3b6da32260ae38b55e85542d-1920x1080.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "year": 2025
+    },
+    {
+      "date": "30 juin 2026",
+      "debates": [
+        {
+          "conclusion": "Consensus sur son intérêt pour croiser biologie, imagerie et données remontées par les patients, et repérer plus tôt une rechute. « Incontournable » reste à démontrer : les outils doivent encore faire leurs preuves en vie réelle.",
+          "question": "L’IA, est-ce un partenaire incontournable du diagnostic et du suivi des patients ?"
+        },
+        {
+          "conclusion": "Les scores automatisés d’activité séduisent par leur reproductibilité d’un centre à l’autre. La salle retient une confiance sous conditions : des algorithmes validés et explicables, et un compte rendu toujours signé par un médecin.",
+          "question": "Peut-on faire confiance à l’IA pour guider le diagnostic endoscopique et histologique ?"
+        },
+        {
+          "conclusion": "Synthèse des dossiers, préparation des consultations, rédaction des comptes rendus : l’argument du temps rendu au patient a porté. Restent l’intégration aux logiciels existants, la formation des équipes et la protection des données de santé.",
+          "question": "L’IA, est-ce un assistant indispensable dans la pratique quotidienne du gastroentérologue ?"
+        },
+        {
+          "conclusion": "Verdict quasi unanime pour le complément. L’IA peut aider à anticiper la réponse à un traitement, mais la décision se construit avec le patient, en tenant compte de son histoire, de ses priorités et de sa qualité de vie.",
+          "question": "IA et choix thérapeutique : complément ou concurrence au médecin ?"
+        }
+      ],
+      "deskA": null,
+      "deskB": null,
+      "lectern": [
+        "Quand l’IA",
+        "fait débat"
+      ],
+      "lecternArt": null,
+      "ledsRight": "A",
+      "monitor": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-c400451f3f491bf6e7acbe9174c14d78bc2a2b91-1024x576-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 576,
+              "width": 1024
+            },
+            "palette": {
+              "dominant": {
+                "background": "#d1c7c7"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c400451f3f491bf6e7acbe9174c14d78bc2a2b91-1024x576.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "set": "classic",
+      "summary": "Diagnostic, suivi, décision thérapeutique : l’intelligence artificielle s’invite dans la prise en charge des MICI. Deux équipes d’experts ont confronté leurs arguments en plateau sur quatre questions, pendant que les professionnels de santé votaient en ligne et interpellaient les intervenants. Fil rouge de la soirée : l’IA ne remplace pas le gastroentérologue, elle change sa façon de travailler.",
+      "teamA": {
+        "color": "#4fb9ea",
+        "label": "Équipe",
+        "speakers": [
+          {
+            "city": "Besançon",
+            "name": "Pr. Vuitton",
+            "portrait": {
+              "_type": "figure",
+              "alt": "Pr. Vuitton",
+              "asset": {
+                "_id": "image-8cbb527650340002f4adc2e3480f562874146bcb-400x400-webp",
+                "metadata": {
+                  "dimensions": {
+                    "height": 400,
+                    "width": 400
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#cfa190"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/8cbb527650340002f4adc2e3480f562874146bcb-400x400.webp"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Bordeaux",
+            "name": "Pr. Laharie",
+            "portrait": {
+              "_type": "figure",
+              "alt": "Pr. Laharie",
+              "asset": {
+                "_id": "image-be4a71196abf2243d2c7aff459884120a903a86e-400x400-webp",
+                "metadata": {
+                  "dimensions": {
+                    "height": 400,
+                    "width": 400
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#3a464d"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/be4a71196abf2243d2c7aff459884120a903a86e-400x400.webp"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Lyon",
+            "name": "Pr. Boschetti",
+            "portrait": {
+              "_type": "figure",
+              "alt": "Pr. Boschetti",
+              "asset": {
+                "_id": "image-8e0ec0ef9833f8714a1406ca8fb1df7c43695d65-400x400-webp",
+                "metadata": {
+                  "dimensions": {
+                    "height": 400,
+                    "width": 400
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#58bbf4"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/8e0ec0ef9833f8714a1406ca8fb1df7c43695d65-400x400.webp"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Clermont-Ferrand",
+            "name": "Pr. Buisson",
+            "portrait": {
+              "_type": "figure",
+              "alt": "Pr. Buisson",
+              "asset": {
+                "_id": "image-f42d3485bb7cf57b94089f5e0fbec81015a5ac22-400x400-webp",
+                "metadata": {
+                  "dimensions": {
+                    "height": 400,
+                    "width": 400
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#58bbf4"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/f42d3485bb7cf57b94089f5e0fbec81015a5ac22-400x400.webp"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          }
+        ],
+        "tag": "#1.1"
+      },
+      "teamB": {
+        "color": "#f4573b",
+        "label": "Équipe",
+        "speakers": [
+          {
+            "city": "Neuilly-sur-Seine",
+            "name": "Pr. Bouhnik",
+            "portrait": {
+              "_type": "figure",
+              "alt": "Pr. Bouhnik",
+              "asset": {
+                "_id": "image-48d01da880307e98084e495698ffba9aa39006eb-400x400-webp",
+                "metadata": {
+                  "dimensions": {
+                    "height": 400,
+                    "width": 400
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#c3988a"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/48d01da880307e98084e495698ffba9aa39006eb-400x400.webp"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Saint-Etienne",
+            "name": "Pr. Roblin",
+            "portrait": {
+              "_type": "figure",
+              "alt": "Pr. Roblin",
+              "asset": {
+                "_id": "image-266b8e9f8d0114970c1cc1c5d184ad6a51f8350b-400x400-webp",
+                "metadata": {
+                  "dimensions": {
+                    "height": 400,
+                    "width": 400
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#a77e69"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/266b8e9f8d0114970c1cc1c5d184ad6a51f8350b-400x400.webp"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Amiens",
+            "name": "Pr. Fumery",
+            "portrait": {
+              "_type": "figure",
+              "alt": "Pr. Fumery",
+              "asset": {
+                "_id": "image-fae6358f1414f9e71a0f45ca9eeb2ffad58016d7-400x400-webp",
+                "metadata": {
+                  "dimensions": {
+                    "height": 400,
+                    "width": 400
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#8c675b"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/fae6358f1414f9e71a0f45ca9eeb2ffad58016d7-400x400.webp"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Lille",
+            "name": "Dr. Nachury",
+            "portrait": {
+              "_type": "figure",
+              "alt": "Dr. Nachury",
+              "asset": {
+                "_id": "image-fb7aa9464efe73ef625a7070479061b0e00d7937-400x400-webp",
+                "metadata": {
+                  "dimensions": {
+                    "height": 400,
+                    "width": 400
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#422e29"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/fb7aa9464efe73ef625a7070479061b0e00d7937-400x400.webp"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          }
+        ],
+        "tag": "#2.2"
+      },
+      "teaserFile": null,
+      "teaserUrl": "https://www.dropbox.com/scl/fi/skhoyck59uz3uod2y0dl9/5.3CELLTRION-_-BEST-OF-MICI26_1080p.mp4?rlkey=59ei7ub1t30xpjd8vhw6qpolj&raw=1",
+      "theme": "L’IA au cœur des débats",
+      "time": "18h30 – 21h00",
+      "tvA": null,
+      "tvB": null,
+      "wall": null,
+      "year": 2026
+    }
+  ],
+  "home": {
+    "celltrion": {
+      "cta": {
+        "_type": "cta",
+        "href": "#footer",
+        "label": "En savoir plus sur Celltrion"
+      },
+      "image": {
+        "_type": "figure",
+        "alt": null,
+        "asset": {
+          "_id": "image-cf78f9c8481ff380c854bce7c2dd15cd8fdf992c-1440x1800-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1800,
+              "width": 1440
+            },
+            "palette": {
+              "dominant": {
+                "background": "#acf43b"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/cf78f9c8481ff380c854bce7c2dd15cd8fdf992c-1440x1800.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "pill": "L’initiative Celltrion",
+      "text": "Le MICI Challenge est organisé par l’équipe médicale de Celltrion Healthcare France. À travers cet événement national non promotionnel, elle réunit des experts français en hépato-gastroentérologie et une audience de professionnels de santé autour de thématiques liées aux MICI.\n\nLe rendez-vous associe débats en plateau et interactions à distance, pour permettre aux professionnels de toute la France de prendre part à la discussion.",
+      "title": "Derrière le rendez-vous, une équipe qui fait place aux échanges."
+    },
+    "concept": {
+      "photo": {
+        "_type": "figure",
+        "alt": "Experts réunis sur le plateau",
+        "asset": {
+          "_id": "image-a1fff3ed0ee9dd2c154e8e1214e23dbed596dd2f-1800x1200-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1200,
+              "width": 1800
+            },
+            "palette": {
+              "dominant": {
+                "background": "#8666ad"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a1fff3ed0ee9dd2c154e8e1214e23dbed596dd2f-1800x1200.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "pill": "Le concept et sa raison d’être",
+      "sideImage": {
+        "_type": "figure",
+        "alt": null,
+        "asset": {
+          "_id": "image-dbdf07726a08d0bef5e6901033ee7b439a1b02af-1800x1800-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1800,
+              "width": 1800
+            },
+            "palette": {
+              "dominant": {
+                "background": "#f48337"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/dbdf07726a08d0bef5e6901033ee7b439a1b02af-1800x1800.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "sidePill": "Arguments & discussions",
+      "sideText": "Sur un même plateau, des experts français en hépato-gastroentérologie confrontent leurs arguments et mettent leurs expériences en perspective. À distance, les professionnels de santé prennent part aux échanges et adressent leurs questions aux intervenants.",
+      "text": "Les pratiques évoluent, de nouvelles approches émergent et les questions se multiplient.\n\nPour les explorer, le MICI Challenge fait place à la discussion.",
+      "title": "Une question mérite bien plus d’un point de vue."
+    },
+    "cover": {
+      "cta": {
+        "_type": "cta",
+        "href": "#faq",
+        "label": "Consulter la prochaine édition"
+      },
+      "pill": "L’édition 2026",
+      "text": "Ultricies morbi tempus 4 thèmes vitae condimentum. Elementum aliquet enim massa senectus condimentum montes lorem. Elit dis ut non leo lorem sem libero habitant adipiscing. Mauris id egestas ultrices amet elementum.\n\nQuis elit at consequat pretium vestibulum consectetur bibendum quis commodo. Lobortis magna vel urna volutpat habitasse aliquet. At.",
+      "title": "L’IA au coeur des débats. L’édition 2026 du MICI Challenge débute bientôt."
+    },
+    "currentEdition": 2026,
+    "experience": {
+      "items": [
+        {
+          "_key": "k0011",
+          "image": {
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-526e9e5fc95e91279d27dee130c22455f55e47be-1800x1200-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1200,
+                  "width": 1800
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#4e342e"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/526e9e5fc95e91279d27dee130c22455f55e47be-1800x1200.webp"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0,
+              "left": 0.0409,
+              "right": 0.4257,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 1,
+              "width": 0.5333999999999999,
+              "x": 0.30759999999999993,
+              "y": 0.5
+            }
+          },
+          "label": "Écouter des regards différents",
+          "text": "Des experts réunis autour de questions communes, avec des expériences et des approches à mettre en perspective."
+        },
+        {
+          "_key": "k0012",
+          "image": {
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-7a986ea7610e59ae90dced6c2669b79b7718e466-1280x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1280
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#3af2ab"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7a986ea7610e59ae90dced6c2669b79b7718e466-1280x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          "label": "Suivre la confrontation des idées",
+          "text": "Des équipes, des échanges rythmés et une mise en scène renouvelée pour donner à chaque débat sa dynamique."
+        },
+        {
+          "_key": "k0013",
+          "image": {
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-bfcbbd99b1d301454a6e98be1d26668064e42f91-1800x1200-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1200,
+                  "width": 1800
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#37343e"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/bfcbbd99b1d301454a6e98be1d26668064e42f91-1800x1200.webp"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.0488,
+              "left": 0.1078,
+              "right": 0.4568,
+              "top": 0.1349
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.8163,
+              "width": 0.4354,
+              "x": 0.3255,
+              "y": 0.54305
+            }
+          },
+          "label": "Prendre part aux échanges",
+          "text": "À distance, posez vos questions aux intervenants et participez aux interactions proposées au fil de l’émission. Chaque édition change les règles du jeu. Le débat reste au centre."
+        }
+      ],
+      "pill": "L’expérience du débat",
+      "text": "Le MICI Challenge se vit en direct. Les arguments se répondent, les questions relancent les échanges et le public contribue à faire avancer la discussion.",
+      "title": "Un plateau. Des convictions.\nEt vous, impliqué dans la discussion."
+    },
+    "faq": {
+      "image": {
+        "_type": "figure",
+        "alt": null,
+        "asset": {
+          "_id": "image-f792605d54c59b37f45d65f5133600b0f04d49f0-1600x1280-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1280,
+              "width": 1600
+            },
+            "palette": {
+              "dominant": {
+                "background": "#fa4c93"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/f792605d54c59b37f45d65f5133600b0f04d49f0-1600x1280.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "items": [
+        {
+          "_key": "k001k",
+          "answer": "Le MICI Challenge est exclusivement réservé aux professionnels de santé. Ses débats portent sur des thématiques liées aux maladies inflammatoires chroniques de l’intestin.",
+          "question": "À qui s’adresse le MICI Challenge ?"
+        },
+        {
+          "_key": "k001l",
+          "answer": "Des experts français en hépato-gastroentérologie débattent en direct sur un plateau, tandis que les professionnels de santé suivent et interagissent à distance.",
+          "question": "Comment se déroule l’événement ?"
+        },
+        {
+          "_key": "k001m",
+          "answer": "Oui. À distance, vous pouvez adresser vos questions aux intervenants et participer aux interactions proposées au fil de l’émission.",
+          "question": "Peut-on poser des questions aux experts ?"
+        },
+        {
+          "_key": "k001n",
+          "answer": "La prochaine édition est annoncée sur ce site et par la liste d’envoi : inscrivez-vous à la liste d’envoi pour être averti.",
+          "question": "Comment connaître la prochaine date ?"
+        },
+        {
+          "_key": "k001o",
+          "answer": "Non. La liste d’envoi vous informe du lancement de l’édition ; l’inscription à l’émission reste une démarche distincte.",
+          "question": "Recevoir les annonces m’inscrit-il à la prochaine émission ?"
+        }
+      ],
+      "pill": "Foire aux questions"
+    },
+    "gallery": [
+      {
+        "_id": "7kdtQWFwP7sPXXesp09Jbe",
+        "categories": [
+          "edition"
+        ],
+        "cta": null,
+        "format": "sm",
+        "images": [
+          {
+            "_key": "k000d",
+            "_type": "figure",
+            "alt": "MICI26 Challenge",
+            "asset": {
+              "_id": "image-b2f64523ba48b9f9e07c637eb8142794503561d5-1020x819-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 819,
+                  "width": 1020
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#7795b4"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b2f64523ba48b9f9e07c637eb8142794503561d5-1020x819.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.\n\nNullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
+        "title": "Clôture de notre plus grande édition : Retour sur le MICI Challenge 2026."
+      },
+      {
+        "_id": "yQU7zAUEP7rMWOsLc0XoH9",
+        "categories": [
+          "edition",
+          "photo"
+        ],
+        "cta": null,
+        "format": "sq",
+        "images": [
+          {
+            "_key": "k000e",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-00548724a3e18e83ad45c0a07fd7d22ab0a6e087-1200x668-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 668,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#cba195"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/00548724a3e18e83ad45c0a07fd7d22ab0a6e087-1200x668.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          {
+            "_key": "k000f",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-dacb70d14467c873c65cdc4b85ffefadf66d98ee-1200x680-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 680,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#c7b596"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/dacb70d14467c873c65cdc4b85ffefadf66d98ee-1200x680.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          {
+            "_key": "k000g",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-e292690aa13d74778c5c798f5c8f64524b86704f-1200x674-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 674,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#6ba8e1"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/e292690aa13d74778c5c798f5c8f64524b86704f-1200x674.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          {
+            "_key": "k000h",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-8bcc52de685d6d2cbf7a32c5938db92f8ea1d32c-1200x653-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 653,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#333070"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/8bcc52de685d6d2cbf7a32c5938db92f8ea1d32c-1200x653.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus non gravida libero, vel venenatis justo.",
+        "title": "Retour en image sur le MICI Challenge 2023"
+      },
+      {
+        "_id": "7kdtQWFwP7sPXXesp09KTk",
+        "categories": [
+          "photo"
+        ],
+        "cta": null,
+        "format": "mid",
+        "images": [
+          {
+            "_key": "k000i",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-ba419edfe93760462e438d52fa678bb2c917b9fa-1200x798-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 798,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#564139"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/ba419edfe93760462e438d52fa678bb2c917b9fa-1200x798.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": null,
+        "title": "L’équipe Celltrion derrière le MICI Challenge"
+      },
+      {
+        "_id": "dJOlVhT5XRq6b4kiRicD1r",
+        "categories": [
+          "edition"
+        ],
+        "cta": null,
+        "format": "sm",
+        "images": [
+          {
+            "_key": "k000j",
+            "_type": "figure",
+            "alt": "MICI Challenge #BioBetter",
+            "asset": {
+              "_id": "image-fa4de67605641e1173232480d5107b600a5daf46-1020x819-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 819,
+                  "width": 1020
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#3a354e"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/fa4de67605641e1173232480d5107b600a5daf46-1020x819.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.\n\nNullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
+        "title": "Le lancement de l’initiative “MICI Challenge” en 2022."
+      },
+      {
+        "_id": "7kdtQWFwP7sPXXesp09Kun",
+        "categories": [
+          "speaker"
+        ],
+        "cta": null,
+        "format": "tall",
+        "images": [
+          {
+            "_key": "k000k",
+            "_type": "figure",
+            "alt": "Pr. Peyrin-Biroulet",
+            "asset": {
+              "_id": "image-bfcbbd99b1d301454a6e98be1d26668064e42f91-1800x1200-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1200,
+                  "width": 1800
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#37343e"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/bfcbbd99b1d301454a6e98be1d26668064e42f91-1800x1200.webp"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.2977,
+              "left": 0.3343,
+              "right": 0.425,
+              "top": 0.2512
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.4511,
+              "width": 0.24069999999999997,
+              "x": 0.45465,
+              "y": 0.47675
+            }
+          }
+        ],
+        "speaker": {
+          "city": "Nancy",
+          "name": "Pr. Peyrin-Biroulet",
+          "portrait": null,
+          "role": "Gastro-entérologue et hépatologue"
+        },
+        "text": null,
+        "title": null
+      },
+      {
+        "_id": "7kdtQWFwP7sPXXesp09LNv",
+        "categories": [
+          "edition"
+        ],
+        "cta": {
+          "_type": "cta",
+          "href": "#edition-2026",
+          "label": "Revoir les meilleurs moments"
+        },
+        "format": "sm",
+        "images": [
+          {
+            "_key": "k000l",
+            "_type": "figure",
+            "alt": "MICI Challenge 2024",
+            "asset": {
+              "_id": "image-34533bcf2712b17241f107d1b0ef190b152068fa-1020x819-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 819,
+                  "width": 1020
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#ae7f6d"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/34533bcf2712b17241f107d1b0ef190b152068fa-1020x819.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.\n\nNullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
+        "title": "L’édition sportive du MICI Challenge 2024."
+      },
+      {
+        "_id": "yQU7zAUEP7rMWOsLc0XoeN",
+        "categories": [
+          "speaker"
+        ],
+        "cta": null,
+        "format": "tall",
+        "images": [
+          {
+            "_key": "k000m",
+            "_type": "figure",
+            "alt": "Pr. Vuitton",
+            "asset": {
+              "_id": "image-bfcbbd99b1d301454a6e98be1d26668064e42f91-1800x1200-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1200,
+                  "width": 1800
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#37343e"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/bfcbbd99b1d301454a6e98be1d26668064e42f91-1800x1200.webp"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.229,
+              "left": 0.0817,
+              "right": 0.6293,
+              "top": 0.2291
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.5419,
+              "width": 0.28900000000000003,
+              "x": 0.2262,
+              "y": 0.50005
+            }
+          }
+        ],
+        "speaker": {
+          "city": "Besançon",
+          "name": "Pr. Vuitton",
+          "portrait": {
+            "_type": "figure",
+            "alt": "Pr. Vuitton",
+            "asset": {
+              "_id": "image-8cbb527650340002f4adc2e3480f562874146bcb-400x400-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 400,
+                  "width": 400
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#cfa190"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/8cbb527650340002f4adc2e3480f562874146bcb-400x400.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          "role": "Gastro-entérologue"
+        },
+        "text": null,
+        "title": null
+      },
+      {
+        "_id": "dJOlVhT5XRq6b4kiRicEwC",
+        "categories": [
+          "edition"
+        ],
+        "cta": null,
+        "format": "wide",
+        "images": [
+          {
+            "_key": "k000n",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-a7438cd59a7545e477ca5f3c82277b4e02ebfc95-1200x666-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 666,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#2e2c48"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a7438cd59a7545e477ca5f3c82277b4e02ebfc95-1200x666.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": "Nullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
+        "title": "Retour sur la direction artistique de l’édition 2026"
+      },
+      {
+        "_id": "yQU7zAUEP7rMWOsLc0Xooh",
+        "categories": [
+          "edition"
+        ],
+        "cta": null,
+        "format": "wide",
+        "images": [
+          {
+            "_key": "k000o",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-a1229cf84de69f639147ae1cdf08cf62e428bccd-1200x666-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 666,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#170546"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a1229cf84de69f639147ae1cdf08cf62e428bccd-1200x666.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.",
+        "title": "Le lancement de l’initiative “MICI Challenge” en 2024."
+      },
+      {
+        "_id": "7kdtQWFwP7sPXXesp09MnJ",
+        "categories": [
+          "photo"
+        ],
+        "cta": null,
+        "format": "mid",
+        "images": [
+          {
+            "_key": "k000p",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-8423240d22f8c89d3533010d0a14676c2f467a3c-1024x768-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 768,
+                  "width": 1024
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#bab0a6"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/8423240d22f8c89d3533010d0a14676c2f467a3c-1024x768.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": null,
+        "title": "Backstage du tournage des JFHOD"
+      },
+      {
+        "_id": "7kdtQWFwP7sPXXesp09NIW",
+        "categories": [
+          "speaker"
+        ],
+        "cta": null,
+        "format": "tall",
+        "images": [
+          {
+            "_key": "k000q",
+            "_type": "figure",
+            "alt": "Pr. Roblin",
+            "asset": {
+              "_id": "image-25ec70957fac05e0d08f4a5baee87c90b1131bae-546x683-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 683,
+                  "width": 546
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#d69d8a"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/25ec70957fac05e0d08f4a5baee87c90b1131bae-546x683.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": {
+          "city": "Saint-Etienne",
+          "name": "Pr. Roblin",
+          "portrait": {
+            "_type": "figure",
+            "alt": "Pr. Roblin",
+            "asset": {
+              "_id": "image-266b8e9f8d0114970c1cc1c5d184ad6a51f8350b-400x400-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 400,
+                  "width": 400
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#a77e69"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/266b8e9f8d0114970c1cc1c5d184ad6a51f8350b-400x400.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          "role": "Gastro-entérologue"
+        },
+        "text": null,
+        "title": null
+      },
+      {
+        "_id": "dJOlVhT5XRq6b4kiRicHpk",
+        "categories": [
+          "speaker"
+        ],
+        "cta": null,
+        "format": "tall",
+        "images": [
+          {
+            "_key": "k000r",
+            "_type": "figure",
+            "alt": "Pr. Laharie",
+            "asset": {
+              "_id": "image-5622e07c4be23dd5189d40f167739ac5226fe1ef-546x683-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 683,
+                  "width": 546
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#debdb3"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/5622e07c4be23dd5189d40f167739ac5226fe1ef-546x683.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": {
+          "city": "Bordeaux",
+          "name": "Pr. Laharie",
+          "portrait": {
+            "_type": "figure",
+            "alt": "Pr. Laharie",
+            "asset": {
+              "_id": "image-be4a71196abf2243d2c7aff459884120a903a86e-400x400-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 400,
+                  "width": 400
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#3a464d"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/be4a71196abf2243d2c7aff459884120a903a86e-400x400.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          "role": "Gastro-entérologue"
+        },
+        "text": null,
+        "title": null
+      },
+      {
+        "_id": "dJOlVhT5XRq6b4kiRicKKo",
+        "categories": [
+          "edition",
+          "photo"
+        ],
+        "cta": null,
+        "format": "sq",
+        "images": [
+          {
+            "_key": "k000s",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-52329fd255e53d249fa77fd1cd9037e52266a805-1200x674-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 674,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#c2cdde"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/52329fd255e53d249fa77fd1cd9037e52266a805-1200x674.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          {
+            "_key": "k000t",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-7d2c39ae9642f82c903f677fa916db2d1e55e73f-1200x673-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 673,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#3f5d86"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7d2c39ae9642f82c903f677fa916db2d1e55e73f-1200x673.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          {
+            "_key": "k000x",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-11f655362ec0ac9494bc5b9ee03cd88f85976b39-1200x672-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 672,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#64c4e8"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/11f655362ec0ac9494bc5b9ee03cd88f85976b39-1200x672.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          {
+            "_key": "k000w",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-1367a22bb81572bb8f8223501990e2bfbc9facc2-873x864-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 864,
+                  "width": 873
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#b17851"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/1367a22bb81572bb8f8223501990e2bfbc9facc2-873x864.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          {
+            "_key": "k000u",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-c9008d494021a9447166e03832c582f6a4e87b29-1200x675-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 675,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#040c2c"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c9008d494021a9447166e03832c582f6a4e87b29-1200x675.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          {
+            "_key": "k000v",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-662604ac75b10091d40f5bce9d69b7301e0552c9-1200x670-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 670,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#483a58"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/662604ac75b10091d40f5bce9d69b7301e0552c9-1200x670.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus non gravida libero, vel venenatis justo.",
+        "title": "Retour en image sur l’édition 2025"
+      },
+      {
+        "_id": "dJOlVhT5XRq6b4kiRicKfD",
+        "categories": [
+          "speaker"
+        ],
+        "cta": null,
+        "format": "tall",
+        "images": [
+          {
+            "_key": "k000y",
+            "_type": "figure",
+            "alt": "Pr. Buisson",
+            "asset": {
+              "_id": "image-62d0caa400efbd4eb49fb18ae2f61b4488d2ccbf-1024x683-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 683,
+                  "width": 1024
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#34434d"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/62d0caa400efbd4eb49fb18ae2f61b4488d2ccbf-1024x683.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": {
+          "city": "Clermont-Ferrand",
+          "name": "Pr. Buisson",
+          "portrait": {
+            "_type": "figure",
+            "alt": "Pr. Buisson",
+            "asset": {
+              "_id": "image-f42d3485bb7cf57b94089f5e0fbec81015a5ac22-400x400-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 400,
+                  "width": 400
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#58bbf4"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/f42d3485bb7cf57b94089f5e0fbec81015a5ac22-400x400.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          },
+          "role": "Gastro-entérologue"
+        },
+        "text": null,
+        "title": null
+      },
+      {
+        "_id": "7kdtQWFwP7sPXXesp09PRg",
+        "categories": [
+          "edition"
+        ],
+        "cta": null,
+        "format": "wide",
+        "images": [
+          {
+            "_key": "k000z",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-8d11270def5989715cd0d950409c4add63b78f25-1200x666-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 666,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#393a60"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/8d11270def5989715cd0d950409c4add63b78f25-1200x666.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.\n\nNullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
+        "title": "Le lancement de l’initiative “MICI Challenge” en 2025."
+      },
+      {
+        "_id": "7kdtQWFwP7sPXXesp09Q13",
+        "categories": [
+          "photo"
+        ],
+        "cta": null,
+        "format": "sm",
+        "images": [
+          {
+            "_key": "k0010",
+            "_type": "figure",
+            "alt": null,
+            "asset": {
+              "_id": "image-e5da6cad30c877d840cfb3e9f54f426212ed3fad-1200x675-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 675,
+                  "width": 1200
+                },
+                "palette": {
+                  "dominant": {
+                    "background": "#907c76"
+                  }
+                }
+              },
+              "url": "https://cdn.sanity.io/images/1lwqjv2v/production/e5da6cad30c877d840cfb3e9f54f426212ed3fad-1200x675.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        ],
+        "speaker": null,
+        "text": null,
+        "title": "Backstage du tournage du teaser 2023"
+      }
+    ],
+    "intro": {
+      "pill": "Qu’est ce que le MICI Challenge ?",
+      "text": "Le rendez-vous des professionnels de santé pour explorer les questions qui animent la prise en charge des MICI. Des experts en plateau, des débats en direct et, à chaque édition, un nouvel univers à découvrir.",
+      "title": "Les idées se rencontrent.\nLes points de vue se challengent."
+    },
+    "signup": {
+      "button": "S’inscrire à la liste d’envoi",
+      "image": {
+        "_type": "figure",
+        "alt": null,
+        "asset": {
+          "_id": "image-f7aecf896b1207c2d28d156198b2a16f5036f526-1024x683-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 683,
+              "width": 1024
+            },
+            "palette": {
+              "dominant": {
+                "background": "#7061a8"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/f7aecf896b1207c2d28d156198b2a16f5036f526-1024x683.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "pill": "Prochaine édition",
+      "placeholder": "Insérez votre adresse mail",
+      "success": "Merci ! Vous serez averti du lancement de la prochaine édition.",
+      "text": "Le MICI Challenge est organisé tous les ans, et la prochaine édition est déjà en cours de préparation. Afin d’être sûr de ne pas la manquer, inscrivez vous à notre liste d’envoi afin d’être averti du lancement du prochain MICI Challenge.",
+      "title": "Ne manquez pas la prochaine édition du MICI Challenge."
+    }
+  },
+  "settings": {
+    "address": "9-15 Rue Rouget De Lisle 92130 Issy Les Moulineaux",
+    "company": "Celltrion Healthcare France SAS",
+    "description": "Le rendez-vous des professionnels de santé pour explorer les questions qui animent la prise en charge des MICI.",
+    "facebook": null,
+    "legalCode": "FR--25-00009",
+    "linkedin": null,
+    "phone": "+33 (0)1 71 25 27 00",
+    "shareImage": null,
+    "ticker": {
+      "cta": {
+        "_type": "cta",
+        "href": "#edition-2026",
+        "label": "Consulter l’édition"
+      },
+      "dim": "“LE TOUR DES MICI”",
+      "enabled": true,
+      "lead": "L’ÉDITION 2027 DU MICI CHALLENGE",
+      "tail": "SE TIENDRA LE 18 JUILLET"
+    },
+    "title": "MICI Challenge — Les idées se rencontrent. Les points de vue se challengent."
+  }
+}

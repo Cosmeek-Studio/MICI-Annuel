@@ -1,0 +1,23 @@
+{
+  "name": "mici-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.0",
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.1.15",
+    "@sanity/vision": "^6.27.0",
+    "@sanity/locale-fr-fr": "^1.2.37"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
