@@ -415,18 +415,19 @@ html { scroll-padding-top: 46px; }
 .reveal.is-in { opacity: 1; transform: none; }
 html:not(.js) .reveal { opacity: 1; transform: none; }
 
-/* Texte : titres révélés mot à mot derrière un masque, le reste en fondu montant */
+/* Texte : en fondu montant */
 .js [data-anim="up"] { opacity: 0; }
 .js [data-anim="up"].is-in { opacity: 1; animation: txt-up .8s var(--ease) var(--d, 0ms) backwards; }
 @keyframes txt-up { from { opacity: 0; transform: translateY(14px); } }
-.js [data-anim="words"] .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .06em .18em; margin: -.12em -.06em -.18em; }
-.js [data-anim="words"] .w > span { display: inline-block; transform: translateY(115%); }
-.js [data-anim="words"].is-in .w > span { transform: none; animation: txt-word .9s var(--ease) calc(var(--d, 0ms) + var(--i) * 45ms) backwards; }
-@keyframes txt-word { from { transform: translateY(115%); } }
+/* Grands titres : la lettre française reste dans le flux, invisible, sous une syllabe coréenne (src/scramble.js) */
+.sc { position: relative; }
+.sc.is-k { -webkit-text-fill-color: transparent; }
+.sc__k { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: .54em; line-height: 1; letter-spacing: 0;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", var(--font); font-weight: 600; -webkit-text-fill-color: currentColor; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .js [data-anim="up"], .js [data-anim="words"] .w > span { opacity: 1; transform: none; transition: none; animation: none !important; }
+  .reveal, .js [data-anim="up"] { opacity: 1; transform: none; transition: none; animation: none !important; }
   .card.is-entering { animation: none; }
   .archive__grid { transition: none; }
   .slider__track, .dots button { transition: none; }

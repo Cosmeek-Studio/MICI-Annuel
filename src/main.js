@@ -2,6 +2,7 @@ import { EDITIONS, DEFAULT_EDITION } from './stage/editions.js';
 import { initSliders } from './slider.js';
 import { mountPlayer } from './player.js';
 import { scrollToTop } from './smooth.js';
+import { prepareScramble } from './scramble.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -224,30 +225,9 @@ form.addEventListener('submit', (e) => {
 });
 
 /* ---------- Apparitions au scroll ---------- */
-// Titres : découpés en mots, chacun glisse derrière un masque. Le reste du texte monte en fondu.
-function splitWords(el) {
-  let i = 0;
-  const walk = (node) => {
-    [...node.childNodes].forEach((ch) => {
-      if (ch.nodeType === 1) { walk(ch); return; }
-      if (ch.nodeType !== 3 || !ch.textContent.trim()) return;
-      const frag = document.createDocumentFragment();
-      ch.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.append(' '); return; }
-        const w = document.createElement('span'), inner = document.createElement('span');
-        w.className = 'w';
-        inner.textContent = part;
-        inner.style.setProperty('--i', i++);
-        w.append(inner);
-        frag.append(w);
-      });
-      ch.replaceWith(frag);
-    });
-  };
-  walk(el);
-}
-$$('main h2').forEach((el) => { el.dataset.anim = 'words'; splitWords(el); });
+// Grands titres : syllabes coréennes qui défilent puis laissent place au français (src/scramble.js).
+// Le reste du texte monte en fondu.
+if (!reduced) $$('main h2').forEach((el) => { el.dataset.anim = 'scramble'; el._play = prepareScramble(el); });
 $$('main .pill:not(.pill--filter), main .body, main .card h3, main .loc, main a.chip, .newsletter, .archive__filters, .acc__item, .footer__card, .footer__legal')
   .filter((el) => !el.closest('.acc__a'))
   .forEach((el) => { el.dataset.anim = 'up'; });
@@ -259,7 +239,9 @@ const io = new IntersectionObserver((entries) => {
   let i = 0;
   seen.forEach((e) => {
     const el = e.target;
-    if (el.dataset.anim) el.style.setProperty('--d', Math.min(i++, 7) * 70 + 'ms');
+    const d = Math.min(i++, 7) * 70;
+    if (el.dataset.anim) el.style.setProperty('--d', d + 'ms');
+    el._play?.(d);
     el.classList.add('is-in');
     io.unobserve(el);
   });
