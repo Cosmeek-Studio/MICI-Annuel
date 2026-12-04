@@ -2,12 +2,15 @@
 
 const BASE = import.meta.env.BASE_URL + 'assets/';
 const FONT = '"Space Grotesk", "Helvetica Neue", Arial, sans-serif';
+const COND = '"Barlow Condensed", "Arial Narrow", sans-serif';
 const BLACK = '#0c0c0e';
 
 const assets = { art: {} }, artJobs = {};
 function loadImg(file) {
   // décodage hors du fil principal, pour ne pas saccader au premier dessin
-  return new Promise((res) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => res(i)); i.onerror = () => res(null); i.src = BASE + file; });
+  return new Promise((res) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => res(i)); i.onerror = () => res(null);
+    // visuels Sanity (CDN, autre origine) : chargés en CORS pour pouvoir servir de textures WebGL
+    if (/^https?:/.test(file)) { i.crossOrigin = 'anonymous'; i.src = file; } else i.src = BASE + file; });
 }
 /* Logos exportés de Figma, forcés en blanc */
 function whiten(img) {
@@ -29,7 +32,7 @@ export function loadArt(files = []) {
 }
 export async function loadAssets(artFiles = []) {
   const logos = Promise.all(['65192.svg', '0c29f.svg', '0954c.svg'].map(loadImg));
-  const fonts = Promise.all([`500 40px ${FONT}`, `700 40px ${FONT}`].map((f) => document.fonts?.load(f).catch(() => {})));
+  const fonts = Promise.all([`500 40px ${FONT}`, `700 40px ${FONT}`, `700 40px ${COND}`].map((f) => document.fonts?.load(f).catch(() => {})));
   const [[mici26, challenge, celltrion]] = await Promise.all([logos, loadArt(artFiles), fonts]);
   assets.mici26 ||= whiten(mici26); assets.challenge ||= whiten(challenge); assets.celltrion ||= whiten(celltrion);
 }
@@ -203,4 +206,90 @@ export function paintLectern(c, ed) {
   drawLogo(x, W * 0.41, H * 0.875, W * 0.085, ed);
   x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = H * 0.003; cross(x, W * 0.5, H * 0.875, H * 0.009);
   drawCelltrion(x, W * 0.59, H * 0.875, W * 0.1);
+}
+
+/* ---------- Décor « studio » (éditions 2022 à 2024) ---------- */
+// générateur pseudo-aléatoire reproductible : le visuel est identique à chaque affichage
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const ABY = ['#4b5fd8', '#5a52d0', '#7350d2', '#8f58d8', '#a45cd6', '#c46ad8'];
+/* Visuel « anticorps » : fond violet à bokeh, molécule en Y faite de petites sphères bleues et violettes.
+   Dessin coûteux (plusieurs milliers de sphères) : mis en cache par format et réglages. */
+const abCache = {};
+function antibody(x, W, H, opts) {
+  const id = `${W}x${H}:${JSON.stringify(opts)}`;
+  if (!abCache[id]) { const c = makeCanvas(W, H); drawAntibody(c.getContext('2d'), W, H, opts); abCache[id] = c; }
+  x.drawImage(abCache[id], 0, 0);
+}
+function drawAntibody(x, W, H, { seed = 1, cx = 0.5, cy = 0.5, size = 0.36, rot = 0 } = {}) {
+  const r = rng(seed), u = W / 2048;
+  const g = x.createLinearGradient(0, H, W, 0);
+  g.addColorStop(0, '#2c1a5c'); g.addColorStop(0.35, '#6a48b8'); g.addColorStop(0.7, '#b79ee8'); g.addColorStop(1, '#8a6ccc');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const halo = x.createRadialGradient(W * 0.6, H * 0.38, 0, W * 0.6, H * 0.38, W * 0.55);
+  halo.addColorStop(0, 'rgba(236,222,255,.55)'); halo.addColorStop(1, 'rgba(236,222,255,0)');
+  x.fillStyle = halo; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 46; i++) { // bokeh
+    const bx = r() * W, by = r() * H, br = (8 + r() * 70) * u, a = 0.06 + r() * 0.2;
+    const b = x.createRadialGradient(bx, by, 0, bx, by, br);
+    b.addColorStop(0, `rgba(255,226,255,${a})`); b.addColorStop(0.75, `rgba(255,226,255,${a * 0.7})`); b.addColorStop(1, 'rgba(255,226,255,0)');
+    x.fillStyle = b; x.beginPath(); x.arc(bx, by, br, 0, Math.PI * 2); x.fill();
+  }
+  // bras (fragments Fab) et tige (fragment Fc) : segments [x0, y0, x1, y1, largeur], deux domaines (lobes) par segment
+  const S = Math.min(W, H) * size;
+  const segs = [[0, 0, -0.62, -0.62, 0.38], [-0.62, -0.62, -1.08, -1.2, 0.44], [0, 0, 0.62, -0.62, 0.38], [0.62, -0.62, 1.08, -1.2, 0.44], [0, 0.04, 0, 0.62, 0.36], [0, 0.62, 0.04, 1.18, 0.4]];
+  const lobes = [], pts = [];
+  for (const [x0, y0, x1, y1, w] of segs) {
+    const len = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / len, uy = (y1 - y0) / len;
+    for (const t of [0.27, 0.73]) {
+      const lx = x0 + (x1 - x0) * t + (r() - 0.5) * 0.04, ly = y0 + (y1 - y0) * t + (r() - 0.5) * 0.04, A = len * 0.34, B = w * 0.5;
+      lobes.push([lx, ly, A, B, Math.atan2(uy, ux)]);
+      for (let i = 0, n = Math.round(A * B * 9000); i < n; i++) {
+        const p = r() * 2 - 1, q = r() * 2 - 1, d = p * p + q * q; if (d > 1) continue;
+        pts.push([lx + ux * p * A - uy * q * B, ly + uy * p * A + ux * q * B, (0.008 + r() * 0.018) * (1.15 - 0.4 * d), ABY[Math.floor(r() * ABY.length)]]);
+      }
+    }
+  }
+  x.save(); x.translate(W * cx, H * cy); x.rotate(rot); x.scale(S, S);
+  // ombre portée douce sous les lobes
+  x.shadowColor = 'rgba(30,8,80,.6)'; x.shadowBlur = 50 * u; x.fillStyle = 'rgba(60,40,150,.6)';
+  for (const [lx, ly, A, B, a] of lobes) { x.beginPath(); x.ellipse(lx, ly, A * 0.95, B * 0.9, a, 0, Math.PI * 2); x.fill(); }
+  x.shadowBlur = 0;
+  for (const [px, py, pr, c] of pts) {
+    const gr = x.createRadialGradient(px - pr * 0.35, py - pr * 0.4, pr * 0.05, px, py, pr);
+    gr.addColorStop(0, '#eadcff'); gr.addColorStop(0.4, c); gr.addColorStop(1, '#1d1550');
+    x.fillStyle = gr; x.beginPath(); x.arc(px, py, pr, 0, Math.PI * 2); x.fill();
+  }
+  x.restore();
+}
+/* Mur LED : visuel fourni (art.wall) ou anticorps */
+export function paintStudioWall(c, ed) {
+  const x = c.getContext('2d'), W = c.width, H = c.height;
+  const im = artImage(ed.art?.wall); if (im) cover(c, im); else antibody(x, W, H, { seed: 7, cx: 0.48, cy: 0.56, size: 0.34, rot: -0.1 });
+  ledSeams(x, W, H, W / 2048);
+}
+/* Grands écrans derrière chaque équipe : visuel fourni (art.tvA / art.tvB) ou anticorps recadré */
+export function paintStudioScreen(c, ed, side) {
+  const im = artImage(ed.art?.['tv' + side]); if (im) { cover(c, im); return; }
+  const A = side === 'A';
+  antibody(c.getContext('2d'), c.width, c.height, { seed: A ? 13 : 29, cx: A ? 0.4 : 0.6, cy: 0.6, size: 0.46, rot: A ? -0.5 : 0.45 });
+}
+/* Télés en façade des pupitres : « #MICI CHALLENGE / Celltrion » sur fond bleu */
+export function paintStudioDeskTV(c, ed) {
+  const im = artImage(ed.art?.deskTV); if (im) { cover(c, im); return; }
+  const x = c.getContext('2d'), W = c.width, H = c.height, u = W / 1024;
+  const g = x.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, '#2a45d0'); g.addColorStop(0.55, '#1631ad'); g.addColorStop(1, '#0d1f80');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(190,205,255,.55)'; x.lineWidth = 3 * u; x.strokeRect(26 * u, 26 * u, W - 52 * u, H - 52 * u);
+  x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  const fs = 118 * u; x.font = `700 ${fs}px ${COND}`;
+  const l1 = '#MICI', l2 = 'CHALLENGE', bw = Math.max(x.measureText(l1).width, x.measureText(l2).width);
+  const lw = 230 * u, gap = 46 * u, total = bw + gap * 2 + lw, bx = (W - total) / 2, cy = H / 2;
+  x.fillText(l1, bx, cy - 4 * u); x.fillText(l2, bx, cy + fs * 0.8);
+  // séparateur oblique
+  const sx = bx + bw + gap; x.strokeStyle = '#fff'; x.lineWidth = 4 * u;
+  x.beginPath(); x.moveTo(sx - 12 * u, cy + 70 * u); x.lineTo(sx + 12 * u, cy - 70 * u); x.stroke();
+  // Celltrion Healthcare
+  const lx = sx + gap;
+  x.font = `600 ${20 * u}px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText('HEALTHCARE', lx + lw * 0.32, cy - 18 * u);
+  drawCelltrion(x, lx + lw / 2, cy + 22 * u, lw);
 }
