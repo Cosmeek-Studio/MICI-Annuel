@@ -419,11 +419,17 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .js [data-anim="up"] { opacity: 0; }
 .js [data-anim="up"].is-in { opacity: 1; animation: txt-up .8s var(--ease) var(--d, 0ms) backwards; }
 @keyframes txt-up { from { opacity: 0; transform: translateY(14px); } }
-/* Grands titres : la lettre française reste dans le flux, invisible, sous une syllabe coréenne (src/scramble.js) */
+/* Grands titres (src/scramble.js) : d'abord la traduction coréenne, posée sur le titre ; puis chaque lettre
+   française, restée dans le flux mais invisible, est cachée par un caractère coréen qui défile avant qu'elle n'apparaisse.
+   Coréen en gras : à taille réduite, c'est ce qui le rapproche de la graisse du titre. */
+.is-scramble { position: relative; --ko-font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", var(--font); }
 .sc { position: relative; }
 .sc.is-k { -webkit-text-fill-color: transparent; }
 .sc__k { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: .54em; line-height: 1; letter-spacing: 0;
-  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", var(--font); font-weight: 600; -webkit-text-fill-color: currentColor; pointer-events: none; }
+  font-family: var(--ko-font); font-weight: 700; -webkit-text-fill-color: currentColor; pointer-events: none; }
+.is-ko { -webkit-text-fill-color: transparent; } /* tant que le coréen est affiché, rien du français (ponctuation comprise) */
+.is-ko .sc__k { visibility: hidden; }
+.sc-ko { position: absolute; inset: 0 0 auto; -webkit-text-fill-color: currentColor; font-family: var(--ko-font); font-weight: 600; font-size: .8em; line-height: 1.19; letter-spacing: -.01em; word-break: keep-all; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -8,11 +8,11 @@ export const QUERY = /* groq */ `{
   "home": *[_id == "home"][0]{
     "currentEdition": currentEdition->year,
     intro,
-    concept{ pill, title, text, sidePill, sideText, photo{${IMG}}, sideImage{${IMG}} },
+    concept{ pill, title, titleKo, text, sidePill, sideText, photo{${IMG}}, sideImage{${IMG}} },
     cover,
-    experience{ pill, title, text, items[]{ _key, label, text, image{${IMG}} } },
-    celltrion{ pill, title, text, cta, image{${IMG}} },
-    signup{ pill, title, text, placeholder, button, success, image{${IMG}} },
+    experience{ pill, title, titleKo, text, items[]{ _key, label, text, image{${IMG}} } },
+    celltrion{ pill, title, titleKo, text, cta, image{${IMG}} },
+    signup{ pill, title, titleKo, text, placeholder, button, success, image{${IMG}} },
     gallery[]->{ _id, categories, title, text, format, cta, images[]{ _key, ${IMG} }, speaker->{${SPEAKER}} },
     faq{ pill, items[]{ _key, question, answer }, image{${IMG}} }
   },

@@ -22,6 +22,7 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Le déployer sur `https://mici-challenge.sanity.studio` avec `cd studio && npm install && npm run deploy`.
   - Il contient :
     - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
+      - « Titre en coréen » : traduction affichée avant le titre français, qui se pose ensuite lettre à lettre (`src/scramble.js`). Laissé vide : caractères coréens au hasard.
     - **Éditions** : thème, date, équipes, résumé, rappel des débats, best-of et visuels du plateau.
     - **Intervenants**.
     - **Cartes de galerie**.
