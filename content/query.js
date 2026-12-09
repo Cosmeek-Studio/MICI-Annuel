@@ -1,7 +1,8 @@
 // Requête GROQ unique : tout le contenu de la page d'accueil en un aller-retour.
 const IMG = `_type, alt, crop, hotspot, asset->{_id, url, metadata{dimensions{width, height}, palette{dominant{background}}}}`;
 const SPEAKER = `name, role, city, portrait{${IMG}}`;
-const TEAM = `label, tag, color, speakers[]->{${SPEAKER}}`;
+// Portraits par édition : le bon est choisi au rendu (content/render.js), selon l'année de l'édition.
+const TEAM = `label, tag, color, speakers[]->{${SPEAKER}, portraits[]{ "year": edition->year, image{${IMG}} }}`;
 
 export const QUERY = /* groq */ `{
   "settings": *[_id == "settings"][0]{ ticker, title, description, "shareImage": shareImage.asset->url, company, address, phone, facebook, linkedin, legalCode },

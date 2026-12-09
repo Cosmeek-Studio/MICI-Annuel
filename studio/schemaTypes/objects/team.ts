@@ -21,7 +21,7 @@ export const team = defineType({
       title: 'Intervenants',
       type: 'array',
       of: [defineArrayMember({type: 'reference', to: [{type: 'speaker'}]})],
-      description: 'Avec un portrait pour chacun, le panneau affiche les vignettes ; sinon une liste à initiales.',
+      description: 'Le panneau affiche le portrait de l’intervenant pour cette édition (fiche intervenant → « Portraits par édition »), à défaut son portrait par défaut, sinon ses initiales.',
     }),
   ],
 })

@@ -48,22 +48,16 @@ import('./stage3d.js').then(({ createStage }) => {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function teamHTML(ed, team) {
-  if (!team.speakers.length) {
-    return `<span class="pill" style="background:${team.color}">${esc(team.label)} ${esc(team.tag)}</span>
+  const head = `<span class="pill" style="background:${team.color}">${esc(team.label)} ${esc(team.tag)}</span>
     <h3>Les intervenants</h3>
-    <p class="body">MICI Challenge ${ed.year} — ${esc(ed.theme)}</p>
-    <p class="body">La composition de cette équipe sera bientôt en ligne.</p>`;
-  }
-  // Avec portraits : vignettes de la maquette, légende encadrée ; sinon liste à initiales.
-  if (team.speakers.every((s) => s.photo)) {
-    return `<h3 class="team__title">L’équipe <span style="color:${team.color}">${esc(team.tag || team.label)}</span></h3>
-    <p class="body">MICI Challenge ${ed.year} — ${esc(ed.theme)}</p>
-    <ul class="team">${team.speakers.map((s) => `<li><img src="${esc(s.photo)}" alt="" width="400" height="400" loading="lazy" decoding="async" /><div><b>${esc(s.name)}</b><span>${esc(s.role)}</span>${s.city ? `<small>${esc(s.city)}</small>` : ''}</div></li>`).join('')}</ul>`;
-  }
-  return `<span class="pill" style="background:${team.color}">${esc(team.label)} ${esc(team.tag)}</span>
-    <h3>Les intervenants</h3>
-    <p class="body">MICI Challenge ${ed.year} — ${esc(ed.theme)}</p>
-    <ul class="speakers">${team.speakers.map((s) => `<li><span class="speakers__avatar" style="background:${team.color}">${esc(s.name.split(' ').map((w) => w[0]).slice(0, 2).join(''))}</span><div><b>${esc(s.name)}</b><small>${esc(s.role)}</small></div></li>`).join('')}</ul>`;
+    <p class="body">MICI Challenge ${ed.year} — ${esc(ed.theme)}</p>`;
+  if (!team.speakers.length) return `${head}<p class="body">La composition de cette équipe sera bientôt en ligne.</p>`;
+  // Une ligne par intervenant : vignette carrée (portrait aux couleurs de l'édition, à défaut initiales), nom, spécialité, ville.
+  const thumb = (s) => s.photo
+    ? `<img class="speakers__photo" src="${esc(s.photo)}" alt="${esc(s.alt || '')}" width="86" height="86" loading="lazy" decoding="async" />`
+    : `<span class="speakers__photo speakers__photo--initials" style="background:${team.color}" aria-hidden="true">${esc(s.name.replace(/^(Pr|Dr)\.?\s+/i, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span>`;
+  return `${head}
+    <ul class="speakers">${team.speakers.map((s) => `<li>${thumb(s)}<div><b>${esc(s.name)}</b>${s.role ? `<span>${esc(s.role)}</span>` : ''}${s.city ? `<small>${esc(s.city)}</small>` : ''}</div></li>`).join('')}</ul>`;
 }
 function debatesHTML(list) {
   if (!list?.length) return '';
@@ -95,9 +89,7 @@ function act(name) {
     teaser.hidden = false; requestAnimationFrame(() => teaser.classList.add('is-open')); $('#teaserClose').focus(); return; }
   panelBody.innerHTML = name === 'summary' ? summaryHTML(ed) : teamHTML(ed, name === 'teamA' ? ed.teamA : ed.teamB);
   panel.dataset.side = name === 'teamB' ? 'left' : 'right';
-  const team = name === 'teamA' ? ed.teamA : name === 'teamB' ? ed.teamB : null;
   panel.classList.toggle('stage-panel--wide', name === 'summary' && !!ed.debates?.length);
-  panel.classList.toggle('stage-panel--team', !!team?.speakers.length && team.speakers.every((s) => s.photo));
   panel.hidden = false; requestAnimationFrame(() => panel.classList.add('is-open'));
 }
 function closeAll(goHome = true) {
