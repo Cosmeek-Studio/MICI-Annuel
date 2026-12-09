@@ -331,11 +331,15 @@ function footer(s = {}) {
 /* ---------- Données du plateau 3D (lues par src/stage/editions.js) ---------- */
 const ART = { wall: 2048, tvA: 1024, tvB: 1024, monitor: 1024, deskA: 2048, deskB: 2048, lecternArt: 1536, deskTV: 1024 };
 function stageData(content) {
-  const team = (t = {}) => ({
+  // Portrait de l'édition (direction artistique de l'année), à défaut le portrait par défaut ; vignette carrée 86 px (×2 écrans denses).
+  const photo = (s, year) => {
+    const img = (s.portraits || []).find((p) => p?.year === year && p.image?.asset)?.image || s.portrait;
+    return img?.asset ? { photo: imgUrl(img, 192, 1), ...(img.alt ? { alt: img.alt } : {}) } : {};
+  };
+  const team = (t = {}, year) => ({
     label: t.label || 'Équipe', tag: t.tag || '', color: t.color || '#9b7bff',
     speakers: (t.speakers || []).filter(Boolean).map((s) => ({
-      name: s.name, role: s.role || '', city: s.city || '',
-      ...(s.portrait?.asset ? { photo: imgUrl(s.portrait, 400, 1) } : {}),
+      name: s.name, role: s.role || '', city: s.city || '', ...photo(s, year),
     })),
   });
   const editions = {};
@@ -344,7 +348,7 @@ function stageData(content) {
     for (const [k, w] of Object.entries(ART)) if (e[k]?.asset) art[k === 'lecternArt' ? 'lectern' : k] = imgUrl(e[k], Math.min(w, e[k].asset.metadata?.dimensions?.width || w));
     editions[e.year] = {
       year: e.year, theme: e.theme || '', lectern: e.lectern?.length ? e.lectern : [e.theme || ''], date: e.date || String(e.year), time: e.time || '',
-      teamA: team(e.teamA), teamB: team(e.teamB), teaser: e.teaserFile || e.teaserUrl || '', summary: e.summary || '',
+      teamA: team(e.teamA, e.year), teamB: team(e.teamB, e.year), teaser: e.teaserFile || e.teaserUrl || '', summary: e.summary || '',
       debates: (e.debates || []).map((d) => ({ q: d.question, a: d.conclusion || '' })),
       set: e.set || 'classic', leds: { right: e.ledsRight || 'A' }, art,
     };

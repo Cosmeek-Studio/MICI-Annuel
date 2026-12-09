@@ -24,7 +24,8 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
     - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
       - « Titre en coréen » : traduction affichée avant le titre français, qui se pose ensuite lettre à lettre (`src/scramble.js`). Laissé vide : caractères coréens au hasard.
     - **Éditions** : thème, date, équipes, résumé, rappel des débats, best-of et visuels du plateau.
-    - **Intervenants**.
+    - **Intervenants** : nom, spécialité, ville, portrait par défaut (galerie) et **portraits par édition**.
+      - Le portrait change d'une édition à l'autre pour suivre sa direction artistique. Le panneau « Les intervenants » d'une édition affiche celui de l'année, à défaut le portrait par défaut, sinon les initiales sur la couleur de l'équipe.
     - **Cartes de galerie**.
     - **Réglages** : bandeau, référencement, pied de page.
 - **Au build**, `content/vite-plugin.js` interroge Sanity (`content/query.js`, une seule requête GROQ) et remplace les marqueurs `<!--@…-->` de `index.html` par le HTML généré (`content/render.js`).
