@@ -207,13 +207,39 @@ items.forEach((it) => {
 });
 
 /* ---------- Newsletter ---------- */
-const form = $('#newsletter'), email = $('#email'), msg = $('#nlMsg');
-form.addEventListener('submit', (e) => {
+// Envoi à api/subscribe.js (enregistrement dans Sanity + notification). Champ piège « website » et délai de saisie : anti-spam.
+const form = $('#newsletter'), email = $('#email'), msg = $('#nlMsg'), sendBtn = $('button', form);
+const formShown = performance.now();
+const NL_ERRORS = {
+  email: 'Merci de saisir une adresse mail valide.',
+  rate: 'Trop d’essais : merci de réessayer dans quelques minutes.',
+  default: 'L’inscription n’a pas pu être enregistrée. Merci de réessayer.',
+};
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-  email.classList.toggle('is-error', !ok);
-  msg.textContent = ok ? form.dataset.success : 'Merci de saisir une adresse mail valide.';
-  if (ok) form.reset();
+  if (form.classList.contains('is-sending')) return;
+  const value = email.value.trim();
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  email.classList.toggle('is-error', !valid);
+  if (!valid) { msg.textContent = NL_ERRORS.email; email.focus(); return; }
+  form.classList.add('is-sending'); sendBtn.disabled = true; form.setAttribute('aria-busy', 'true');
+  msg.textContent = 'Envoi…';
+  try {
+    const res = await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: value, website: form.elements.website.value, t: Math.round(performance.now() - formShown) }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(), { code: data.error });
+    msg.textContent = form.dataset.success;
+    form.reset();
+  } catch (err) {
+    email.classList.toggle('is-error', err.code === 'email');
+    msg.textContent = NL_ERRORS[err.code] || NL_ERRORS.default;
+  } finally {
+    form.classList.remove('is-sending'); sendBtn.disabled = false; form.removeAttribute('aria-busy');
+  }
 });
 
 /* ---------- Apparitions au scroll ---------- */

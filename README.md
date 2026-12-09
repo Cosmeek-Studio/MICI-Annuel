@@ -28,6 +28,8 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
       - Le portrait change d'une édition à l'autre pour suivre sa direction artistique. Le panneau « Les intervenants » d'une édition affiche celui de l'année, à défaut le portrait par défaut, sinon les initiales sur la couleur de l'équipe.
     - **Cartes de galerie**.
     - **Réglages** : bandeau, référencement, pied de page.
+    - **Inscriptions** : adresses laissées dans le formulaire « Inscription » (lecture seule ; suppression possible pour une demande d'effacement).
+    - **Formulaire d'inscription** : adresses à prévenir à chaque nouvelle inscription.
 - **Au build**, `content/vite-plugin.js` interroge Sanity (`content/query.js`, une seule requête GROQ) et remplace les marqueurs `<!--@…-->` de `index.html` par le HTML généré (`content/render.js`).
   - Les images sont servies par le CDN Sanity, recadrées selon le point d'intérêt choisi dans le Studio.
   - Elles sont déclinées en `srcset` au format WebP/AVIF automatique.
@@ -43,12 +45,22 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
    - URL : celle du hook Vercel
    - Dataset : `production`
    - Déclencheurs : Create, Update, Delete
-   - Filtre : `_type in ["home","settings","edition","speaker","galleryItem"]`
+   - Filtre : `_type in ["home","settings","edition","speaker","galleryItem"]` (pas les inscriptions : une inscription ne doit pas republier le site)
    - Méthode : POST
    - « Drafts » décoché
 3. **Domaine définitif** : l'ajouter aux origines CORS du projet Sanity (sanity.io/manage → API → CORS origins, sans « Allow credentials »).
    - C'est nécessaire, sinon les visuels du plateau 3D (textures WebGL) ne se chargent pas.
    - Origines déjà autorisées : `localhost:3333/4173/5173` et `https://*.vercel.app`.
+
+## Formulaire d'inscription
+`api/subscribe.js` est une fonction Vercel (`POST /api/subscribe`).
+- Elle enregistre l'adresse dans Sanity (document `subscription`), puis prévient les destinataires saisis dans le Studio.
+- **Données personnelles** : le dataset est en lecture publique. Les inscriptions et les réglages du formulaire ont donc un identifiant à point (`inscription.<uuid>`, `private.formSettings`) : Sanity ne les sert qu'avec un jeton.
+- **Anti-spam** : champ piège invisible, délai minimal de saisie (2 s), 5 envois par adresse IP toutes les 10 minutes, doublons ignorés. Un robot reçoit une réponse « OK » sans que rien soit enregistré.
+- **Variables d'environnement** (Vercel → Settings → Environment Variables ; en local, `.env.local`) :
+  - `SANITY_WRITE_TOKEN` (obligatoire) : jeton Sanity « Editor » (sanity.io/manage → API → Tokens). Sans lui, le formulaire affiche une erreur.
+  - `RESEND_API_KEY` et `MAIL_FROM` (facultatifs) : envoi des notifications par Resend, depuis une adresse d'un domaine vérifié chez Resend.
+- En local, `npm run dev` sert aussi `/api/subscribe` (même fonction) ; `npm run preview` ne le sert pas.
 
 ## Hébergement : Vercel
 `vercel.json` contient les réglages suivants :
@@ -85,6 +97,7 @@ Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, c
 - `index.html` : gabarit (nav et hero fixes ; le reste vient des marqueurs `<!--@…-->`)
 - `content/` : requête, rendu HTML, plugin Vite, instantané des contenus
 - `studio/` : Studio Sanity (schémas dans `studio/schemaTypes/`)
+- `api/subscribe.js` : fonction Vercel du formulaire d'inscription
 - `src/stage3d.js`, `src/stage/` : scène three.js, textures d'écran, lecture des données d'édition
 - `src/slider.js` : carrousels de la galerie
 - `src/smooth.js` : défilement doux (Lenis), coupé si « réduire les animations »

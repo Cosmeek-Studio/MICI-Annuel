@@ -384,6 +384,8 @@ html { scroll-padding-top: 46px; }
 .newsletter input::placeholder { color: var(--ink-40); opacity: 1; }
 .newsletter input:focus { border-color: var(--orange-300); }
 .newsletter input.is-error { border-color: #d94a3a; }
+.newsletter__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; } /* champ piège anti-robots, invisible */
+.newsletter.is-sending .chip { opacity: .6; cursor: progress; }
 .newsletter__msg { position: absolute; left: 0; top: calc(100% + 10px); font-size: 14px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink-60); }
 
 /* ---------- Footer ---------- */

@@ -215,7 +215,8 @@ function signup(s = {}) {
             </div>
             <div class="next__form">
               <form class="newsletter" id="newsletter" novalidate data-success="${esc(s.success || 'Merci !')}">
-                <input type="email" id="email" name="email" autocomplete="email" placeholder="${esc(s.placeholder || 'Votre adresse mail')}" aria-label="Adresse mail" required />
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="${esc(s.placeholder || 'Votre adresse mail')}" aria-label="Adresse mail" required />
+                <input class="newsletter__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <button type="submit" class="chip chip--brown">${esc(s.button || 'S’inscrire')}</button>
               </form>
               <p class="newsletter__msg" id="nlMsg" role="status"></p>
