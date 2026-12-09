@@ -1,3 +1,4 @@
+import {createLinkField} from '../primitives/link'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {HomeIcon} from '@sanity/icons/Home'
 import {heading, PARAGRAPHS} from '../shared'
@@ -39,23 +40,23 @@ export const home = defineType({
     ]),
     section('cover', 'Édition à venir', [
       ...heading({lede: true}),
-      defineField({name: 'cta', title: 'Bouton', type: 'cta'}),
+      createLinkField(),
     ]),
     section('experience', 'L’expérience du débat', [
       ...heading({lede: true}),
-      defineField({name: 'items', title: 'Temps forts', type: 'array', of: [defineArrayMember({type: 'experienceItem'})], validation: (rule) => rule.max(3)}),
+      defineField({name: 'items', title: 'Temps forts', type: 'array', of: [defineArrayMember({type: 'experienceItem'})], validation: (rule) => rule.required().length(3).error('La maquette prévoit 3 temps forts')}),
     ]),
     section('celltrion', 'L’initiative Celltrion', [
       ...heading({lede: true}),
-      defineField({name: 'image', type: 'figure'}),
-      defineField({name: 'cta', title: 'Bouton', type: 'cta'}),
+      defineField({name: 'image', type: 'figure', validation: (rule) => rule.required()}),
+      createLinkField(),
     ]),
     section('signup', 'Prochaine édition / liste d’envoi', [
       ...heading({lede: true}),
       defineField({name: 'image', type: 'figure'}),
-      defineField({name: 'placeholder', title: 'Texte du champ e-mail', type: 'string'}),
-      defineField({name: 'button', title: 'Libellé du bouton', type: 'string'}),
-      defineField({name: 'success', title: 'Message de confirmation', type: 'string'}),
+      defineField({name: 'placeholder', title: 'Texte du champ e-mail', type: 'string', validation: (rule) => rule.max(40)}),
+      defineField({name: 'button', title: 'Libellé du bouton', type: 'string', validation: (rule) => rule.required().max(40)}),
+      defineField({name: 'success', title: 'Message de confirmation', type: 'string', validation: (rule) => rule.required().max(120)}),
     ]),
     defineField({
       name: 'gallery',
@@ -64,10 +65,11 @@ export const home = defineType({
       group: 'gallery',
       of: [defineArrayMember({type: 'reference', to: [{type: 'galleryItem'}]})],
       description: 'Glisser-déposer pour réordonner : les cartes se répartissent dans les colonnes dans cet ordre, ligne par ligne.',
+      validation: (rule) => rule.required().min(4).max(40).unique(),
     }),
     section('faq', 'Foire aux questions', [
       defineField({name: 'pill', title: 'Étiquette', type: 'string'}),
-      defineField({name: 'items', title: 'Questions', type: 'array', of: [defineArrayMember({type: 'faqItem'})]}),
+      defineField({name: 'items', title: 'Questions', type: 'array', of: [defineArrayMember({type: 'faqItem'})], validation: (rule) => rule.required().min(1).max(12)}),
       defineField({name: 'image', type: 'figure'}),
     ]),
   ],

@@ -19,7 +19,35 @@ function text(s, { cls = '', center = false, wrap = 'prose' } = {}) {
 }
 /** Traduction coréenne du titre, affichée avant le français (src/scramble.js) */
 const ko = (s) => (s?.titleKo?.trim() ? ` data-ko="${esc(s.titleKo.trim())}"` : '');
-const cta = (c, cls) => (c?.label && c?.href ? `<a class="chip ${cls}" href="${esc(c.href)}">${esc(c.label)} <i>↗</i></a>` : '');
+/* ---------- Liens ---------- */
+// Résolveur unique des boutons (lien typé du Studio). Une édition ouvre le plateau sur son année (#edition-AAAA, src/main.js).
+const LEGAL_PAGES = [['mentions-legales', 'Mentions légales'], ['politique-de-confidentialite', 'Politique de confidentialité'], ['politique-des-cookies', 'Politique des cookies']];
+const LEGACY_ANCHORS = { '#edition-2026': '#edition-a-venir' }; // anciens liens texte, jusqu'à la migration « typed-links »
+export function linkHref(l) {
+  switch (l?.kind) {
+    case 'section': return l.section ? `#${l.section}` : '';
+    case 'edition': return l.editionYear ? `#edition-${l.editionYear}` : '';
+    case 'legal': return l.legal ? `legal/${l.legal}.html` : '';
+    case 'url': return l.url || '';
+    case 'email': return l.email ? `mailto:${l.email}` : '';
+    default: return l?.href ? LEGACY_ANCHORS[l.href] || l.href : '';
+  }
+}
+/* Page en cours de rendu : l'accueil, ou une page légale (legal/<slug>.html) qui consomme le même bandeau et le même pied de page. */
+let PAGE = { legal: null, notFound: false };
+/** Adresse vue depuis la page en cours : depuis une page légale, les ancres visent l'accueil et les pages légales sont voisines. */
+const local = (href) => {
+  if (PAGE.notFound) return href.startsWith('#') ? `/${href}` : href.replace(/^legal\//, '/legal/');
+  if (!PAGE.legal) return href;
+  if (href.startsWith('#')) return `../index.html${href}`;
+  return href.replace(/^legal\//, '');
+};
+/** Attributs d'un lien : adresse, et ouverture dans un nouvel onglet pour un site externe */
+const linkAttrs = (l) => {
+  const href = local(linkHref(l));
+  return href ? `href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}` : '';
+};
+const cta = (c, cls) => (c?.label && linkHref(c) ? `<a class="chip ${cls}" ${linkAttrs(c)}>${esc(c.label)} <i>↗</i></a>` : '');
 
 /* ---------- Images ---------- */
 const WIDTHS = [320, 480, 640, 800, 1080, 1280, 1600, 1920, 2400];
@@ -62,16 +90,78 @@ const SZ = {
 const RATIO = { sm: 340 / 272, mid: 340 / 249, wide: 340 / 191, sq: 1, tall: 340 / 425 };
 
 /* ---------- Sections ---------- */
+/* ---------- En-tête, navigation (communs à toutes les pages) ---------- */
+/** Adresse publique du site : Réglages → Adresse du site, sinon l'adresse de production Vercel (au build). */
+export function siteUrl(settings = {}) {
+  const v = settings.siteUrl || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
+  return v.replace(/\/$/, '');
+}
+/** Chemin public de la page en cours (cleanUrls Vercel : sans .html) */
+const pagePath = () => (PAGE.legal ? `/legal/${PAGE.legal}` : '/');
+/** Balises communes : indexation (Réglages → Référencement), lien canonique, icônes, classes de départ. */
+function seo(settings = {}) {
+  const site = siteUrl(settings);
+  const icon = (url, media = '') => [
+    `<link rel="icon" type="image/png" sizes="32x32" href="${esc(url)}?w=32&amp;h=32&amp;fit=crop&amp;fm=png"${media} />`,
+    `<link rel="icon" type="image/png" sizes="192x192" href="${esc(url)}?w=192&amp;h=192&amp;fit=crop&amp;fm=png"${media} />`,
+  ].join('\n  ');
+  return [
+    settings.indexing ? '' : '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />',
+    site && !PAGE.notFound ? `<link rel="canonical" href="${esc(site + pagePath())}" />` : '',
+    settings.favicon ? icon(settings.favicon, settings.faviconDark ? ' media="(prefers-color-scheme: light)"' : '') : '',
+    settings.faviconDark ? icon(settings.faviconDark, ' media="(prefers-color-scheme: dark)"') : '',
+    settings.favicon ? `<link rel="apple-touch-icon" href="${esc(settings.favicon)}?w=180&amp;h=180&amp;fit=crop&amp;fm=png" />` : '',
+    `<script>document.documentElement.classList.add('js'${settings.ticker?.enabled === false ? ", 'no-ticker'" : ''});</script>`,
+  ].filter(Boolean).join('\n  ');
+}
 function head(settings = {}) {
-  const t = esc(settings.title || 'MICI Challenge'), d = esc(settings.description || '');
+  const t = esc(settings.title || ''), d = esc(settings.description || ''), site = siteUrl(settings);
   return `<title>${t}</title>
   <meta name="description" content="${d}" />
+  ${seo(settings)}
   <meta property="og:title" content="${t}" />
   <meta property="og:description" content="${d}" />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="fr_FR" />${settings.shareImage ? `\n  <meta property="og:image" content="${esc(settings.shareImage)}?w=1200&amp;h=630&amp;fit=crop" />` : ''}
-  <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
-  <script>document.documentElement.classList.add('js'${settings.ticker?.enabled === false ? ", 'no-ticker'" : ''});</script>`;
+  <meta property="og:locale" content="fr_FR" />${site ? `\n  <meta property="og:url" content="${esc(site)}/" />` : ''}${settings.shareImage ? `
+  <meta property="og:image" content="${esc(settings.shareImage)}?w=1200&amp;h=630&amp;fit=crop" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />` : ''}
+  <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />`;
+}
+
+// Navigation : Réglages → Navigation. Valeurs d'avant la migration « site-defaults », tant qu'elle n'a pas été lancée.
+const NAV_BEFORE_MIGRATION = [['LE CONCEPT', 'concept'], ['L’initiative Celltrion', 'celltrion'], ['FAQ', 'faq'], ['INSCRIPTION', 'inscription']]
+  .map(([label, section]) => ({ label, kind: 'section', section }));
+function nav(settings = {}) {
+  const items = settings.nav?.length ? settings.nav : NAV_BEFORE_MIGRATION;
+  const logo = PAGE.legal || PAGE.notFound
+    ? `<a class="nav__logo" href="${PAGE.legal ? '../index.html' : '/'}" aria-label="MICI Challenge — retour à l’accueil">`
+    : `<a class="nav__logo" id="navLogo" href="#stage" aria-label="MICI Challenge — revenir au plateau">`;
+  return `<nav class="nav" id="nav">
+    ${logo}<img src="/assets/df82b.svg" alt="" width="121.6" height="25.2042" /></a>
+    <div class="nav__right">
+      ${items.filter((l) => l.label && linkHref(l)).map((l) => `<a class="chip chip--nav" ${linkAttrs(l)}>${esc(l.label)}</a>`).join('\n      ')}
+    </div>
+  </nav>`;
+}
+
+/* ---------- Page 404 (Réglages → Page 404) ---------- */
+function notFound(n = {}) {
+  return `<main class="legal not-found">
+    <header class="container legal-hero">
+      <div class="grid8 legal-hero__head">
+        <div class="stack stack--12 legal-hero__title">
+          <span class="pill">Erreur 404</span>
+          <h1 class="h-52">${esc(n.title || 'Cette page n’existe pas.')}</h1>
+        </div>
+        <div class="stack stack--24 legal-hero__intro">
+          ${n.text ? `<p class="body">${lines(n.text)}</p>` : ''}
+          ${cta(n.cta?.label ? n.cta : { label: 'Revenir au plateau', kind: 'section', section: 'stage' }, 'chip--dark')}
+        </div>
+      </div>
+    </header>
+  </main>`;
 }
 
 function ticker(t) {
@@ -83,7 +173,7 @@ function ticker(t) {
         ${t.dim ? `<span class="dim">${esc(t.dim)}</span>` : ''}
         ${t.tail ? `<span>${esc(t.tail)}</span>` : ''}
       </div>
-      ${t.cta?.label ? `<a class="ticker__link" href="${esc(t.cta.href || '#')}">${esc(t.cta.label)} <i>↗</i></a>` : ''}
+      ${t.cta?.label && linkHref(t.cta) ? `<a class="ticker__link" ${linkAttrs(t.cta)}>${esc(t.cta.label)} <i>↗</i></a>` : ''}
     </div>
     <button class="ticker__close" id="tickerClose" aria-label="Fermer le bandeau">
       <img src="/assets/7d5b2.svg" alt="" width="12" height="12" />
@@ -133,7 +223,7 @@ function concept(s = {}) {
 }
 
 function cover(s = {}) {
-  return `<section class="cover container" id="edition-2026">
+  return `<section class="cover container" id="edition-a-venir">
       <div class="cover__card reveal">
         <!-- fond pré-composé (photo, grain, serpentin, halo) : scripts/bake-cover.mjs -->
         <img class="cover__bg" src="/assets/cover-2026-1408.webp" srcset="/assets/cover-2026-1408.webp 1408w, /assets/cover-2026-2112.webp 2112w" sizes="(min-width: 1440px) 1408px, 100vw" alt="" width="1408" height="640" loading="lazy" decoding="async" />
@@ -215,7 +305,8 @@ function signup(s = {}) {
             </div>
             <div class="next__form">
               <form class="newsletter" id="newsletter" novalidate data-success="${esc(s.success || 'Merci !')}">
-                <input type="email" id="email" name="email" autocomplete="email" placeholder="${esc(s.placeholder || 'Votre adresse mail')}" aria-label="Adresse mail" required />
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="${esc(s.placeholder || 'Votre adresse mail')}" aria-label="Adresse mail" required />
+                <input class="newsletter__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <button type="submit" class="chip chip--brown">${esc(s.button || 'S’inscrire')}</button>
               </form>
               <p class="newsletter__msg" id="nlMsg" role="status"></p>
@@ -300,8 +391,10 @@ function faq(s = {}) {
 }
 
 function footer(s = {}) {
-  const social = [['facebook', 'Facebook', 'd3ed6.svg'], ['linkedin', 'LinkedIn', 'c9e61.svg']]
-    .map(([k, label, icon]) => `<a href="${esc(s[k] || '#')}" aria-label="${label}"${s[k] ? ' target="_blank" rel="noopener"' : ''}><img src="/assets/${icon}" alt="" width="32" height="32" /></a>`).join('\n          ');
+  // Réseau non renseigné dans les Réglages : pas d'icône (pas de lien mort)
+  const social = [['facebook', 'Facebook', 'd3ed6.svg'], ['linkedin', 'LinkedIn', 'c9e61.svg']].filter(([k]) => s[k])
+    .map(([k, label, icon]) => `<a href="${esc(s[k])}" aria-label="${label}" target="_blank" rel="noopener"><img src="/assets/${icon}" alt="" width="32" height="32" /></a>`).join('\n          ');
+  const legal = LEGAL_PAGES.map(([slug, label]) => `<a href="${local(`legal/${slug}.html`)}"${PAGE.legal === slug ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<footer class="footer" id="footer">
     <div class="footer__card">
       <div class="footer__left">
@@ -311,17 +404,17 @@ function footer(s = {}) {
           <p>${s.address ? `<span>${esc(s.address)}</span>` : ''}${s.phone ? `<span>${esc(s.phone)}</span>` : ''}</p>
         </div>
       </div>
-      <div class="footer__social">
+      ${social ? `<div class="footer__social">
         <span class="pill pill--lime">NOUS SUIVRE</span>
         <div class="footer__icons">
           ${social}
         </div>
-      </div>
+      </div>` : ''}
     </div>
     <div class="footer__bottom">
       <img class="footer__big" src="/assets/03fa3.svg" alt="MICI CHALLENGE" width="1408" height="123" loading="lazy" />
       <div class="footer__legal">
-        <div><a href="legal/mentions-legales.html">Mentions légales</a><a href="legal/politique-de-confidentialite.html">Politique de confidentialité</a><a href="legal/politique-des-cookies.html">Politique des cookies</a></div>
+        <div>${legal}</div>
         <span>${esc(s.legalCode)}</span>
       </div>
     </div>
@@ -330,16 +423,27 @@ function footer(s = {}) {
 
 /* ---------- Données du plateau 3D (lues par src/stage/editions.js) ---------- */
 const ART = { wall: 2048, tvA: 1024, tvB: 1024, monitor: 1024, deskA: 2048, deskB: 2048, lecternArt: 1536, deskTV: 1024 };
+// Lien vidéo saisi dans le Studio -> adresse lisible par le lecteur ou par une iframe.
+// Dropbox : lien de partage -> fichier brut ; YouTube / Vimeo : page -> lecteur intégré.
+function videoSrc(url) {
+  if (!url) return '';
+  let u; try { u = new URL(url); } catch { return ''; }
+  const host = u.hostname.replace(/^www\./, '');
+  if (host.endsWith('dropbox.com')) { u.searchParams.delete('dl'); u.searchParams.set('raw', '1'); return u.href; }
+  const yt = host === 'youtu.be' ? u.pathname.slice(1) : /(^|\.)youtube\.com$/.test(host) && u.pathname === '/watch' ? u.searchParams.get('v') : null;
+  if (yt) return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}`;
+  const vimeo = host === 'vimeo.com' && u.pathname.match(/^\/(\d+)/);
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
+  return u.href;
+}
+
 function stageData(content) {
-  // Portrait de l'édition (direction artistique de l'année), à défaut le portrait par défaut ; vignette carrée 86 px (×2 écrans denses).
-  const photo = (s, year) => {
-    const img = (s.portraits || []).find((p) => p?.year === year && p.image?.asset)?.image || s.portrait;
-    return img?.asset ? { photo: imgUrl(img, 192, 1), ...(img.alt ? { alt: img.alt } : {}) } : {};
-  };
-  const team = (t = {}, year) => ({
+  // « photo » est déjà le bon portrait pour l'édition (résolu dans content/query.js) ; vignette carrée 86 px (×2 écrans denses).
+  const team = (t = {}) => ({
     label: t.label || 'Équipe', tag: t.tag || '', color: t.color || '#9b7bff',
     speakers: (t.speakers || []).filter(Boolean).map((s) => ({
-      name: s.name, role: s.role || '', city: s.city || '', ...photo(s, year),
+      name: s.name, role: s.role || '', city: s.city || '',
+      ...(s.photo?.asset ? { photo: imgUrl(s.photo, 192, 1) } : {}), // vignette décorative : le nom est écrit à côté
     })),
   });
   const editions = {};
@@ -348,7 +452,7 @@ function stageData(content) {
     for (const [k, w] of Object.entries(ART)) if (e[k]?.asset) art[k === 'lecternArt' ? 'lectern' : k] = imgUrl(e[k], Math.min(w, e[k].asset.metadata?.dimensions?.width || w));
     editions[e.year] = {
       year: e.year, theme: e.theme || '', lectern: e.lectern?.length ? e.lectern : [e.theme || ''], date: e.date || String(e.year), time: e.time || '',
-      teamA: team(e.teamA, e.year), teamB: team(e.teamB, e.year), teaser: e.teaserFile || e.teaserUrl || '', summary: e.summary || '',
+      teamA: team(e.teamA), teamB: team(e.teamB), teaser: videoSrc(e.teaserUrl || e.teaserFile), poster: e.teaserPoster?.asset ? imgUrl(e.teaserPoster, 1600) : '', summary: e.summary || '',
       debates: (e.debates || []).map((d) => ({ q: d.question, a: d.conclusion || '' })),
       set: e.set || 'classic', leds: { right: e.ledsRight || 'A' }, art,
     };
@@ -358,16 +462,25 @@ function stageData(content) {
   return { editions, current };
 }
 
-/** Remplace les marqueurs <!--@nom--> d'index.html par le contenu rendu. */
-export function renderPage(html, content) {
+/**
+ * Remplace les marqueurs <!--@nom--> par le contenu rendu.
+ * `page.legal` : slug d'une page légale (legal/<slug>.html) ; `page.notFound` : page 404. Ces pages n'utilisent que
+ * les blocs communs (balises, bandeau, navigation, pied de page) et, pour la 404, son contenu.
+ */
+export function renderPage(html, content, page = {}) {
+  PAGE = { legal: page.legal || null, notFound: !!page.notFound };
   const { settings = {}, home = {} } = content;
+  const shared = { seo: seo(settings), ticker: ticker(settings.ticker), nav: nav(settings), footer: footer(settings) };
+  if (PAGE.legal || PAGE.notFound) {
+    const blocks = { ...shared, ...(PAGE.notFound ? { notfound: notFound(settings.notFound || {}) } : {}) };
+    return html.replace(/<!--@(\w+)-->/g, (m, k) => (k in blocks ? blocks[k] : m));
+  }
   const data = stageData(content);
   const blocks = {
+    ...shared,
     head: head(settings),
-    ticker: ticker(settings.ticker),
     editions: editionTabs((content.editions || []).filter((e) => data.editions[e.year]), data.current),
     main: [intro(home.intro), concept(home.concept), cover(home.cover), experience(home.experience), celltrion(home.celltrion), signup(home.signup), gallery(home.gallery), faq(home.faq)].join('\n\n    '),
-    footer: footer(settings),
     data: `<script type="application/json" id="stage-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
   };
   return html.replace(/<!--@(\w+)-->/g, (m, k) => (k in blocks ? blocks[k] : m));

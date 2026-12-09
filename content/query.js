@@ -1,25 +1,35 @@
 // Requête GROQ unique : tout le contenu de la page d'accueil en un aller-retour.
 const IMG = `_type, alt, crop, hotspot, asset->{_id, url, metadata{dimensions{width, height}, palette{dominant{background}}}}`;
+// Bouton (lien typé, studio/schemaTypes/primitives/link.ts) : la cible est résolue par linkHref (content/render.js).
+const LINK = `label, kind, section, "editionYear": edition->year, legal, url, email, href`;
 const SPEAKER = `name, role, city, portrait{${IMG}}`;
-// Portraits par édition : le bon est choisi au rendu (content/render.js), selon l'année de l'édition.
-const TEAM = `label, tag, color, speakers[]->{${SPEAKER}, portraits[]{ "year": edition->year, image{${IMG}} }}`;
+// Intervenant d'une équipe : « photo » = son portrait pour cette édition, sinon son portrait par défaut.
+// Résolu ici, pas dans le rendu. Dans le filtre, ^ = l'intervenant, ^.^ = l'équipe, ^.^.^ = l'édition.
+const TEAM_SPEAKER = `name, role, city, "photo": coalesce(portraits[edition._ref == ^.^.^._id && defined(image.asset)][0].image, portrait){${IMG}}`;
+const TEAM = `label, tag, color, speakers[]->{${TEAM_SPEAKER}}`;
 
 export const QUERY = /* groq */ `{
-  "settings": *[_id == "settings"][0]{ ticker, title, description, "shareImage": shareImage.asset->url, company, address, phone, facebook, linkedin, legalCode },
+  "settings": *[_id == "settings"][0]{
+    ticker{ enabled, lead, dim, tail, cta{${LINK}} }, nav[]{ _key, ${LINK} },
+    title, description, "shareImage": shareImage.asset->url, siteUrl, indexing, protect,
+    "favicon": favicon.asset->url, "faviconDark": faviconDark.asset->url,
+    company, address, phone, facebook, linkedin, legalCode,
+    notFound{ title, text, cta{${LINK}} }
+  },
   "home": *[_id == "home"][0]{
     "currentEdition": currentEdition->year,
     intro,
     concept{ pill, title, titleKo, text, sidePill, sideText, photo{${IMG}}, sideImage{${IMG}} },
-    cover,
+    cover{ pill, title, titleKo, text, cta{${LINK}} },
     experience{ pill, title, titleKo, text, items[]{ _key, label, text, image{${IMG}} } },
-    celltrion{ pill, title, titleKo, text, cta, image{${IMG}} },
+    celltrion{ pill, title, titleKo, text, cta{${LINK}}, image{${IMG}} },
     signup{ pill, title, titleKo, text, placeholder, button, success, image{${IMG}} },
-    gallery[]->{ _id, categories, title, text, format, cta, images[]{ _key, ${IMG} }, speaker->{${SPEAKER}} },
+    gallery[]->{ _id, categories, title, text, format, cta{${LINK}}, images[]{ _key, ${IMG} }, speaker->{${SPEAKER}} },
     faq{ pill, items[]{ _key, question, answer }, image{${IMG}} }
   },
   "editions": *[_type == "edition" && defined(year)] | order(year asc){
     year, theme, lectern, date, time, summary, set, ledsRight, teaserUrl,
-    "teaserFile": teaserFile.asset->url,
+    "teaserFile": teaserFile.asset->url, teaserPoster{${IMG}},
     debates[]{ question, conclusion },
     teamA{${TEAM}}, teamB{${TEAM}},
     wall{${IMG}}, tvA{${IMG}}, tvB{${IMG}}, monitor{${IMG}}, deskA{${IMG}}, deskB{${IMG}}, lecternArt{${IMG}}, deskTV{${IMG}}

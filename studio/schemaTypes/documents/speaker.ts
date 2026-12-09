@@ -8,8 +8,8 @@ export const speaker = defineType({
   icon: UserIcon,
   fields: [
     defineField({name: 'name', title: 'Nom', type: 'string', description: 'Ex. « Pr. Vuitton »', validation: (rule) => rule.required()}),
-    defineField({name: 'role', title: 'Spécialité', type: 'string', initialValue: 'Gastro-entérologue'}),
-    defineField({name: 'city', title: 'Ville', type: 'string'}),
+    defineField({name: 'role', title: 'Spécialité', type: 'string', initialValue: 'Gastro-entérologue', validation: (rule) => rule.required().max(40)}),
+    defineField({name: 'city', title: 'Ville', type: 'string', validation: (rule) => rule.max(40)}),
     defineField({
       name: 'portrait',
       title: 'Portrait par défaut',

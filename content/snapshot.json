@@ -28,7 +28,7 @@
           {
             "city": "Neuilly-sur-Seine",
             "name": "Pr. Bouhnik",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Bouhnik",
               "asset": {
@@ -49,7 +49,6 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           }
         ],
@@ -92,7 +91,7 @@
           {
             "city": "Neuilly-sur-Seine",
             "name": "Pr. Bouhnik",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Bouhnik",
               "asset": {
@@ -113,7 +112,6 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           }
         ],
@@ -156,7 +154,7 @@
           {
             "city": "Neuilly-sur-Seine",
             "name": "Pr. Bouhnik",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Bouhnik",
               "asset": {
@@ -177,7 +175,6 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           }
         ],
@@ -320,7 +317,7 @@
           {
             "city": "Neuilly-sur-Seine",
             "name": "Pr. Bouhnik",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Bouhnik",
               "asset": {
@@ -341,7 +338,6 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           }
         ],
@@ -475,7 +471,7 @@
           {
             "city": "Besançon",
             "name": "Pr. Vuitton",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Vuitton",
               "asset": {
@@ -496,13 +492,12 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           },
           {
             "city": "Bordeaux",
             "name": "Pr. Laharie",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Laharie",
               "asset": {
@@ -523,13 +518,12 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           },
           {
             "city": "Lyon",
             "name": "Pr. Boschetti",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Boschetti",
               "asset": {
@@ -550,13 +544,12 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           },
           {
             "city": "Clermont-Ferrand",
             "name": "Pr. Buisson",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Buisson",
               "asset": {
@@ -577,7 +570,6 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           }
         ],
@@ -590,7 +582,7 @@
           {
             "city": "Neuilly-sur-Seine",
             "name": "Pr. Bouhnik",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Bouhnik",
               "asset": {
@@ -611,13 +603,12 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           },
           {
             "city": "Saint-Etienne",
             "name": "Pr. Roblin",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Roblin",
               "asset": {
@@ -638,13 +629,12 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           },
           {
             "city": "Amiens",
             "name": "Pr. Fumery",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Pr. Fumery",
               "asset": {
@@ -665,13 +655,12 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           },
           {
             "city": "Lille",
             "name": "Dr. Nachury",
-            "portrait": {
+            "photo": {
               "_type": "figure",
               "alt": "Dr. Nachury",
               "asset": {
@@ -692,7 +681,6 @@
               "crop": null,
               "hotspot": null
             },
-            "portraits": null,
             "role": "Gastro-entérologue"
           }
         ],
