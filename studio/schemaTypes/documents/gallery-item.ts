@@ -1,3 +1,4 @@
+import {createLinkField} from '../primitives/link'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {ImagesIcon} from '@sanity/icons/Images'
 import {PARAGRAPHS} from '../shared'
@@ -30,15 +31,27 @@ export const galleryItem = defineType({
       to: [{type: 'speaker'}],
       description: 'Carte « intervenant » : nom, spécialité, ville et portrait viennent de sa fiche.',
       hidden: ({document}) => !(document?.categories as string[] | undefined)?.includes('speaker'),
+      validation: (rule) =>
+        rule.custom((v, {document}) => !(document?.categories as string[] | undefined)?.includes('speaker') || !!v || 'Choisissez l’intervenant de cette carte'),
     }),
-    defineField({name: 'title', title: 'Titre', type: 'string', description: 'Facultatif pour une carte intervenant (nom repris de la fiche).'}),
-    defineField({name: 'text', title: 'Texte', type: 'text', rows: 4, description: PARAGRAPHS}),
+    defineField({
+      name: 'title', title: 'Titre', type: 'string', description: 'Facultatif pour une carte intervenant (nom repris de la fiche).',
+      validation: (rule) => [
+        rule.max(80).warning('80 caractères maximum conseillés'),
+        rule.custom((v, {document}) => !!v || !!document?.speaker || 'Titre obligatoire (sauf carte intervenant)'),
+      ],
+    }),
+    defineField({name: 'text', title: 'Texte', type: 'text', rows: 4, description: PARAGRAPHS, validation: (rule) => rule.max(400).warning('400 caractères maximum conseillés')}),
     defineField({
       name: 'images',
       type: 'array',
       of: [defineArrayMember({type: 'figure'})],
       options: {layout: 'grid'},
       description: 'Plusieurs images : la carte devient un carrousel qui défile tout seul. Vide pour une carte intervenant : son portrait est utilisé.',
+      validation: (rule) => [
+        rule.max(8),
+        rule.custom((v, {document}) => (Array.isArray(v) && v.length > 0) || !!document?.speaker || 'Au moins une image (sauf carte intervenant)'),
+      ],
     }),
     defineField({
       name: 'format',
@@ -56,7 +69,7 @@ export const galleryItem = defineType({
         ],
       },
     }),
-    defineField({name: 'cta', title: 'Bouton (facultatif)', type: 'cta'}),
+    createLinkField({title: 'Bouton (facultatif)'}),
   ],
   preview: {
     select: {title: 'title', speaker: 'speaker.name', media: 'images.0', portrait: 'speaker.portrait', cats: 'categories'},

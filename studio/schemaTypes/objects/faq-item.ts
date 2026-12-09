@@ -7,7 +7,7 @@ export const faqItem = defineType({
   type: 'object',
   icon: HelpCircleIcon,
   fields: [
-    defineField({name: 'question', type: 'string', validation: (rule) => rule.required()}),
+    defineField({name: 'question', type: 'string', validation: (rule) => [rule.required(), rule.max(140).warning('140 caractères maximum conseillés')]}),
     defineField({name: 'answer', title: 'Réponse', type: 'text', rows: 3, validation: (rule) => rule.required()}),
   ],
   preview: {select: {title: 'question', subtitle: 'answer'}},

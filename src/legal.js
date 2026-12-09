@@ -1,8 +1,8 @@
 import './smooth.js';
 
-// Pages légales : bandeau refermable et sommaire qui suit la lecture.
+// Pages légales et page 404 : bandeau refermable et sommaire qui suit la lecture.
 const ticker = document.getElementById('ticker');
-document.getElementById('tickerClose').addEventListener('click', () => {
+document.getElementById('tickerClose')?.addEventListener('click', () => {
   ticker.classList.add('is-hidden');
   document.documentElement.classList.add('no-ticker');
 });

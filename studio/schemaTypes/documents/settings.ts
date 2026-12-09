@@ -1,4 +1,5 @@
-import {defineField, defineType} from 'sanity'
+import {createLinkField} from '../primitives/link'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import {CogIcon} from '@sanity/icons/Cog'
 
 export const settings = defineType({
@@ -8,8 +9,11 @@ export const settings = defineType({
   icon: CogIcon,
   groups: [
     {name: 'ticker', title: 'Bandeau', default: true},
+    {name: 'nav', title: 'Navigation'},
     {name: 'seo', title: 'Référencement'},
     {name: 'footer', title: 'Pied de page'},
+    {name: 'notFound', title: 'Page 404'},
+    {name: 'security', title: 'Accès'},
   ],
   fields: [
     defineField({
@@ -22,18 +26,65 @@ export const settings = defineType({
         defineField({name: 'lead', title: 'Début (mis en avant)', type: 'string'}),
         defineField({name: 'dim', title: 'Milieu (atténué)', type: 'string'}),
         defineField({name: 'tail', title: 'Fin', type: 'string'}),
-        defineField({name: 'cta', title: 'Lien', type: 'cta'}),
+        createLinkField({title: 'Lien'}),
       ],
     }),
-    defineField({name: 'title', title: 'Titre de la page', type: 'string', group: 'seo'}),
-    defineField({name: 'description', type: 'text', rows: 3, group: 'seo', validation: (rule) => rule.max(170).warning('170 caractères maximum conseillés')}),
+    defineField({
+      name: 'nav',
+      title: 'Liens de la navigation',
+      type: 'array',
+      group: 'nav',
+      of: [defineArrayMember({type: 'cta'})],
+      description: 'Boutons en haut à droite, sur toutes les pages. Sur mobile, seul le dernier reste affiché.',
+      validation: (rule) => rule.required().min(1).max(5),
+    }),
+    defineField({
+      name: 'siteUrl',
+      title: 'Adresse du site',
+      type: 'url',
+      group: 'seo',
+      description: 'Adresse définitive, sans « / » final, ex. https://www.mici-challenge.fr. Sert aux liens canoniques, au partage et au plan du site. Vide : l’adresse de production Vercel.',
+      validation: (rule) => rule.uri({scheme: ['https']}).custom((v) => !v || !v.endsWith('/') || 'Sans « / » final'),
+    }),
+    defineField({
+      name: 'indexing',
+      title: 'Autoriser les moteurs de recherche',
+      type: 'boolean',
+      group: 'seo',
+      initialValue: false,
+      description: 'Laisser décoché tant que le site n’est pas lancé : pages en « noindex » et robots.txt fermé. À cocher le jour de la mise en ligne.',
+    }),
+    defineField({name: 'title', title: 'Titre de la page', type: 'string', group: 'seo', validation: (rule) => [rule.required(), rule.max(60).warning('60 caractères maximum conseillés')]}),
+    defineField({name: 'description', type: 'text', rows: 3, group: 'seo', validation: (rule) => [rule.required(), rule.max(170).warning('170 caractères maximum conseillés')]}),
     defineField({name: 'shareImage', title: 'Image de partage', type: 'image', group: 'seo', description: '1200 × 630'}),
-    defineField({name: 'company', title: 'Société', type: 'string', group: 'footer'}),
+    defineField({name: 'favicon', title: 'Icône d’onglet', type: 'image', group: 'seo', description: 'Carrée, 512 × 512 px minimum (PNG).'}),
+    defineField({name: 'faviconDark', title: 'Icône d’onglet (thème sombre)', type: 'image', group: 'seo', description: 'Facultative : utilisée quand le navigateur est en thème sombre.'}),
+    defineField({name: 'company', title: 'Société', type: 'string', group: 'footer', validation: (rule) => rule.required()}),
     defineField({name: 'address', title: 'Adresse', type: 'string', group: 'footer'}),
     defineField({name: 'phone', title: 'Téléphone', type: 'string', group: 'footer'}),
     defineField({name: 'facebook', type: 'url', group: 'footer'}),
     defineField({name: 'linkedin', title: 'LinkedIn', type: 'url', group: 'footer'}),
     defineField({name: 'legalCode', title: 'Code de validation', type: 'string', group: 'footer', description: 'Ex. FR--25-00009'}),
+    defineField({
+      name: 'notFound',
+      title: 'Page 404 (adresse introuvable)',
+      type: 'object',
+      group: 'notFound',
+      options: {collapsible: false},
+      fields: [
+        defineField({name: 'title', title: 'Titre', type: 'string', initialValue: 'Cette page n’existe pas.', validation: (rule) => rule.required().max(60)}),
+        defineField({name: 'text', title: 'Texte', type: 'text', rows: 3, validation: (rule) => rule.max(240)}),
+        createLinkField({title: 'Bouton', required: true}),
+      ],
+    }),
+    defineField({
+      name: 'protect',
+      title: 'Protéger le site par un mot de passe',
+      type: 'boolean',
+      group: 'security',
+      initialValue: false,
+      description: 'Demande un identifiant et un mot de passe sur tout le site (pré-lancement). Ils se règlent dans Vercel (BASIC_AUTH_USER, BASIC_AUTH_PASSWORD), jamais ici. Prend effet en moins d’une minute.',
+    }),
   ],
   preview: {prepare: () => ({title: 'Réglages du site'})},
 })

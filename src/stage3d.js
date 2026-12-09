@@ -12,6 +12,7 @@ import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { EDITIONS, DEFAULT_EDITION } from './stage/editions.js';
+import { onFrame } from './ticker.js';
 import { loadAssets, loadArt, artImage, makeCanvas, paintWall, paintTeamTV, paintDeskPanel, paintDeskMonitor, paintLectern, paintStudioWall, paintStudioScreen, paintStudioDeskTV } from './stage/textures.js';
 
 /* ---------- Géométries utilitaires ---------- */
@@ -446,7 +447,9 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     g.add(shadow(mesh(new THREE.BoxGeometry(L - 2 * legT, 0.09, 0.05), M.desk, 0, H - topT - 0.045, D / 2 - 0.06)));
     g.add(shadow(mesh(new THREE.BoxGeometry(L - 2 * legT, 0.06, 0.05), M.desk, 0, plH + 0.12, D / 2 - 0.06)));
     g.add(shadow(mesh(new THREE.BoxGeometry(L, topT, D), M.desk, 0, H - topT / 2, 0)));
-    g.add(mesh(new THREE.BoxGeometry(L - 0.02, topT * 0.8, 0.012), ledPair, 0, H - topT / 2, D / 2 + 0.006)); // chant lumineux
+    // chant lumineux : un pavé a six faces (+x, -x, +y, -y, +z, -z) ; la façade (+z) prend le matériau de face, le reste celui des côtés
+    const [ledFace, ledSide] = ledPair;
+    g.add(mesh(new THREE.BoxGeometry(L - 0.02, topT * 0.8, 0.012), [ledSide, ledSide, ledSide, ledSide, ledFace, ledSide], 0, H - topT / 2, D / 2 + 0.006));
     // télé en façade, sans visuel autour : on voit le dessous du pupitre
     const ty = plH + 0.2 + tvH / 2, tz = D / 2 - 0.08;
     g.add(mesh(new THREE.BoxGeometry(tvW + 0.035, tvH + 0.035, 0.05), M.bezel, 0, ty, tz));
@@ -628,6 +631,8 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     renderer.setRenderTarget(null); lensQuad.render(renderer);
   }
 
+  // état de la boucle, déclaré tôt : resize() et les écouteurs peuvent la réveiller dès la création
+  let running = true, visible = true, ready = false, last = performance.now(), intro = 1, awake = false, idle = 0;
   /* ---------- Cadrage ---------- */
   const BASE_FOV = 44, REF_ASPECT = 1.75, MAX_PIXELS = lite ? 2.5e6 : 4.5e6, bufSize = new THREE.Vector2();
   // bloom calculé à demi-définition : il ne produit que des halos flous
@@ -639,7 +644,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     const pr = Math.max(Math.min(window.devicePixelRatio, 1), Math.min(window.devicePixelRatio, 2, Math.sqrt(MAX_PIXELS / (w * h))));
     renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
     const { x: bw, y: bh } = renderer.getDrawingBufferSize(bufSize);
-    sceneRT.setSize(bw, bh); outRT.setSize(bw, bh); dirty = true;
+    sceneRT.setSize(bw, bh); outRT.setSize(bw, bh); dirty = true; wake();
     bloom.setSize(BLOOM_RES(bw), BLOOM_RES(bh));
     const a = w / h; camera.aspect = a;
     // garder le champ horizontal sur les écrans étroits, puis reculer
@@ -669,7 +674,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   function view(name, ms = 1300) {
     const v = VIEWS[name] || HOME; focus = VIEWS[name] ? name : 'home';
-    fly = { t0: performance.now(), ms, p0: cam.pos.clone(), q0: cam.target.clone(), p1: v.pos, q1: v.target };
+    fly = { t0: performance.now(), ms, p0: cam.pos.clone(), q0: cam.target.clone(), p1: v.pos, q1: v.target }; wake();
   }
 
   /* ---------- Pointeur : suivi caméra, survol, clic ---------- */
@@ -677,21 +682,22 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   let mx = 0, my = 0, fx = 0, fy = 0, hovered = null, needPick = false, downAt = null, clickFn = null, interactFn = null;
   const setPtr = (e) => {
     const r = canvas.getBoundingClientRect();
-    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); needPick = true;
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); needPick = true; wake();
   };
   // le suivi écoute la fenêtre : la caméra continue de bouger au-dessus des boutons du hero
   addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
     const r = canvas.getBoundingClientRect(); if (e.clientY > r.bottom || e.clientY < r.top) return;
     mx = THREE.MathUtils.clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1); my = THREE.MathUtils.clamp(-((e.clientY - r.top) / r.height) * 2 + 1, -1, 1);
+    wake();
   }, { passive: true });
   canvas.addEventListener('pointermove', setPtr);
-  canvas.addEventListener('pointerleave', () => { ptr.set(-9, -9); needPick = true; });
+  canvas.addEventListener('pointerleave', () => { ptr.set(-9, -9); needPick = true; wake(); });
   canvas.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; setPtr(e); interactFn?.(); });
   canvas.addEventListener('pointerup', (e) => {
     if (!downAt) return; const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null;
     if (moved > 8) return; setPtr(e); pick(); if (hovered) clickFn?.(hovered);
-    if (e.pointerType === 'touch') { ptr.set(-9, -9); needPick = true; }
+    if (e.pointerType === 'touch') { ptr.set(-9, -9); needPick = true; wake(); }
   });
   function pick() {
     needPick = false; ray.setFromCamera(ptr, camera);
@@ -719,16 +725,21 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   }
 
   /* ---------- Boucle ---------- */
-  let running = true, visible = true, ready = false, last = performance.now(), intro = 1;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { threshold: 0 }).observe(canvas);
+  // La boucle partagée (src/ticker.js) n'appelle frame() que tant qu'il reste quelque chose à animer :
+  // tout ce qui change l'état (pointeur, vue, édition, redimensionnement) la réveille.
+  function wake() {
+    if (awake || !running || !ready || !visible) return;
+    awake = true; idle = 0; last = performance.now();
+    onFrame((now) => { try { return frame(now); } catch (err) { awake = false; throw err; } }); // une erreur n'empêche pas le prochain réveil
+  }
   const look = new THREE.Vector3();
 
   // Le plateau est statique : il n'est rendu que lorsque quelque chose change (caméra, survol, transition).
   // Le reste du temps, rien n'est redessiné.
   const want = new THREE.Vector3(), lastLook = new THREE.Vector3();
   function frame(now) {
-    if (!running) return; requestAnimationFrame(frame);
-    if (!visible || !ready) { last = now; return; }
+    if (!running || !visible || !ready) { awake = false; return false; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     let busy = dirty || !!fly || !!trans || intro > 1e-3;
     if (fly) {
@@ -759,13 +770,17 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
       projectHotspots();
       renderScene(dt);
     }
+    // quelques images de marge avant la veille : les fondus finissent sous le seuil de rendu
+    idle = busy ? 0 : idle + 1;
+    if (idle < 3) return true;
+    awake = false; return false;
   }
 
   (async () => {
     // seuls les visuels de l'édition affichée sont attendus ; les autres se chargent à la demande
     let e; do { e = edition; await loadAssets(artOf(e)); } while (e !== edition);
     applyEdition(); trans = { swapped: true, t1: performance.now() + 250 }; room = 0; for (const g in pw) pw[g] = 0; // allumage du plateau à l'arrivée
-    ready = true; last = performance.now(); requestAnimationFrame(frame);
+    ready = true; wake();
     requestAnimationFrame(() => onReady?.());
   })();
 
@@ -775,12 +790,12 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
       if (!ready) { edition = +y; return; }
       if (+y === (trans && !trans.swapped ? trans.to : edition)) return;
       const t = trans = { t0: performance.now(), to: +y, swapped: false, loaded: false };
-      loadArt(artOf(y)).then(() => { t.loaded = true; });
+      loadArt(artOf(y)).then(() => { t.loaded = true; wake(); }); wake();
     },
     /* Précharge les visuels d'une édition (au survol de son onglet, par exemple) */
     preload(y) { if (EDITIONS[y]) loadArt(artOf(y)); },
     view,
-    hover(name) { extHover = name; },
+    hover(name) { extHover = name; wake(); },
     onClick(fn) { clickFn = fn; },
     onInteract(fn) { interactFn = fn; },
     dispose() { running = false; pmrem.dispose(); sceneRT.dispose(); outRT.dispose(); bloom.dispose(); output.dispose(); lensQuad.dispose(); lens.dispose(); renderer.dispose(); },

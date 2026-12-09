@@ -2,10 +2,26 @@
 // Désactivé si l'utilisateur préfère réduire les animations ; le tactile garde le défilement natif.
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { onFrame } from './ticker.js';
 
 export const lenis = matchMedia('(prefers-reduced-motion: reduce)').matches
   ? null
-  : new Lenis({ lerp: 0.12, autoRaf: true }); // lerp : 0,1 = défaut Lenis ; plus haut = plus direct
+  : new Lenis({ lerp: 0.12 }); // lerp : 0,1 = défaut Lenis ; plus haut = plus direct
+
+// Lenis tourne sur la boucle partagée, et seulement pendant un défilement : il se réveille
+// à la molette, au clavier ou au toucher, puis se rendort une fois la position atteinte.
+let awake = false;
+function wake() {
+  if (!lenis || awake) return;
+  awake = true;
+  lenis.time = 0; // sinon Lenis compte tout le temps de veille comme une seule image et saute à l'arrivée
+  onFrame((t) => { lenis.raf(t); if (lenis.isScrolling) return true; awake = false; return false; });
+}
+if (lenis) {
+  for (const type of ['wheel', 'touchstart', 'keydown']) addEventListener(type, wake, { passive: true, capture: true });
+  const scrollTo = lenis.scrollTo.bind(lenis);
+  lenis.scrollTo = (...args) => { scrollTo(...args); wake(); };
+}
 
 // La hauteur de page bouge après le premier rendu (polices, images) : on la remesure une fois tout chargé.
 if (lenis) addEventListener('load', () => lenis.resize());

@@ -35,6 +35,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: page('index.html'),
+        404: page('404.html'),
         'mentions-legales': page('legal/mentions-legales.html'),
         'politique-de-confidentialite': page('legal/politique-de-confidentialite.html'),
         'politique-des-cookies': page('legal/politique-des-cookies.html'),

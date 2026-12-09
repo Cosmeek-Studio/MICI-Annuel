@@ -1,5 +1,5 @@
 /* Lecteur vidéo du best-of : contrôles sur mesure à la place de ceux du navigateur.
-   mountPlayer(conteneur, { src, year, theme }) renvoie une fonction qui démonte le lecteur. */
+   mountPlayer(conteneur, { src, poster, year, theme }) renvoie une fonction qui démonte le lecteur. */
 
 const ICONS = {
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 4 2.5Z"/></svg>',
@@ -14,10 +14,10 @@ const ICONS = {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (t) => { if (!isFinite(t)) return '0:00'; t = Math.max(0, Math.floor(t)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 
-export function mountPlayer(root, { src, year, theme }) {
+export function mountPlayer(root, { src, poster, year, theme }) {
   root.innerHTML = `
     <div class="player is-paused">
-      <video src="${esc(src)}" playsinline preload="metadata"></video>
+      <video src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ''} playsinline preload="metadata"></video>
       <div class="player__shade"></div>
       <div class="player__head">
         <span class="player__tag">BEST-OF · ÉDITION ${esc(year)}</span>

@@ -1,5 +1,5 @@
 import {figure} from './objects/figure'
-import {cta} from './objects/cta'
+import {cta} from './primitives/link'
 import {team} from './objects/team'
 import {debate} from './objects/debate'
 import {faqItem} from './objects/faq-item'

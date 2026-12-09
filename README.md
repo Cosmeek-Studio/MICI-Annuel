@@ -23,11 +23,11 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Il contient :
     - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
       - « Titre en coréen » : traduction affichée avant le titre français, qui se pose ensuite lettre à lettre (`src/scramble.js`). Laissé vide : caractères coréens au hasard.
-    - **Éditions** : thème, date, équipes, résumé, rappel des débats, best-of et visuels du plateau.
+    - **Éditions** : thème, date, équipes, résumé, rappel des débats, best-of (lien vers une vidéo hébergée hors du CMS, image d'attente) et visuels du plateau.
     - **Intervenants** : nom, spécialité, ville, portrait par défaut (galerie) et **portraits par édition**.
       - Le portrait change d'une édition à l'autre pour suivre sa direction artistique. Le panneau « Les intervenants » d'une édition affiche celui de l'année, à défaut le portrait par défaut, sinon les initiales sur la couleur de l'équipe.
     - **Cartes de galerie**.
-    - **Réglages** : bandeau, référencement, pied de page.
+    - **Réglages** : bandeau, menu, référencement (URL du site, indexation, favicons), pied de page, page 404, protection par mot de passe.
     - **Inscriptions** : adresses laissées dans le formulaire « Inscription » (lecture seule ; suppression possible pour une demande d'effacement).
     - **Formulaire d'inscription** : adresses à prévenir à chaque nouvelle inscription.
 - **Au build**, `content/vite-plugin.js` interroge Sanity (`content/query.js`, une seule requête GROQ) et remplace les marqueurs `<!--@…-->` de `index.html` par le HTML généré (`content/render.js`).
@@ -38,6 +38,17 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Sur Vercel, `SANITY_STRICT=1` fait échouer le build plutôt que de publier un contenu périmé.
   - Penser à `npm run content:pull` de temps en temps pour garder l'instantané à jour.
 - Variables facultatives : `SANITY_PROJECT_ID`, `SANITY_DATASET`.
+- **Liens** : un seul type (`cta`, `studio/schemaTypes/primitives/link.ts`). L'éditeur choisit une section, une édition, une page légale, une URL ou une adresse e-mail ; le site calcule l'adresse (`linkHref` dans `content/render.js`).
+  - Un lien vers une édition (`#edition-2024`) ouvre le plateau sur cette année.
+- **Pages partagées** : bandeau, menu et pied de page viennent des Réglages sur toutes les pages (accueil, pages légales, 404).
+
+### Migrations (après chaque déploiement du Studio qui en apporte une)
+Dans `studio/` :
+```bash
+npx sanity migration run typed-links --no-dry-run     # anciens liens « href » -> liens typés
+npx sanity migration run site-defaults --no-dry-run   # menu, page 404, indexation et protection par défaut
+```
+Sans `--no-dry-run`, la commande montre les changements sans rien écrire. Tant qu'elles n'ont pas tourné, le site lit encore les anciens liens et un menu par défaut.
 
 ### Republier à chaque publication dans le Studio (à faire une fois)
 1. **Vercel**, projet `mici-annuel` : Settings → Git → Deploy Hooks → créer un hook sur la branche de production, puis copier l'URL.
@@ -68,10 +79,35 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
 - **Cache** : 1 an pour `/_app/*` (fichiers versionnés), 30 jours pour `/assets/*`.
 - **En-têtes de sécurité** et `cleanUrls`.
 
-> **Avant la mise en ligne :** retirer le `noindex`, à trois endroits :
-> - la balise `robots` dans `index.html` et `legal/*.html` ;
-> - l'en-tête `X-Robots-Tag` dans `vercel.json` ;
-> - `public/robots.txt`.
+### Référencement
+- **Indexation** : coupée par défaut. Pour la mise en ligne, cocher « Autoriser l'indexation » dans Réglages → Référencement, puis republier.
+  - Coupée : `noindex` sur chaque page et `robots.txt` qui refuse tout.
+  - Ouverte : `robots.txt` qui autorise tout et pointe vers `sitemap.xml`.
+- **URL du site** (Réglages) : sert aux balises canonical, `og:url`, aux images de partage et au sitemap. Vide : l'adresse de production Vercel (`VERCEL_PROJECT_PRODUCTION_URL`).
+- `robots.txt` et `sitemap.xml` sont générés au build (`content/vite-plugin.js`).
+
+### Page 404
+`404.html`, servie par Vercel pour toute adresse inconnue. Titre, texte et bouton : Réglages → Page 404.
+
+### Protection par mot de passe
+`middleware.js` (Routing Middleware Vercel) demande un identifiant et un mot de passe sur tout le site.
+- **Interrupteur** : Réglages → Protection → « Protéger le site ». Pris en compte en une minute environ, sans redéploiement.
+- **Identifiants** : variables d'environnement Vercel `BASIC_AUTH_USER` et `BASIC_AUTH_PASSWORD`, jamais dans le CMS. Sans elles, le site reste ouvert.
+- Si Sanity ne répond pas, le middleware garde la dernière valeur connue ; au démarrage, il protège.
+
+### Vidéo
+Les vidéos ne sont pas stockées dans Sanity : le champ « Lien de la vidéo » pointe vers YouTube, Vimeo ou un fichier .mp4 hébergé ailleurs.
+- Liens Dropbox, YouTube et Vimeo convertis automatiquement (`videoSrc` dans `content/render.js`).
+- Un .mp4 est lu par le lecteur maison (`src/player.js`), avec l'« Image d'attente » de l'édition ; les autres liens dans une iframe.
+- L'ancien champ « Vidéo importée » est masqué quand il est vide et n'est plus modifiable.
+
+### Variables d'environnement (récapitulatif)
+| Variable | Rôle |
+| --- | --- |
+| `SANITY_WRITE_TOKEN` | Formulaire : écriture des inscriptions (obligatoire pour le formulaire) |
+| `RESEND_API_KEY`, `MAIL_FROM` | Formulaire : notifications par e-mail (facultatif) |
+| `BASIC_AUTH_USER`, `BASIC_AUTH_PASSWORD` | Protection par mot de passe |
+| `SANITY_PROJECT_ID`, `SANITY_DATASET` | Autre projet ou dataset Sanity (facultatif) |
 
 ## Hero 3D
 Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, caméras PTZ), entièrement procédurale en three.js.
@@ -89,19 +125,25 @@ Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, c
 - Performances :
   - three.js est chargé à part, après la page ;
   - rendu à la demande, arrêté hors écran ;
+  - une seule boucle d'animation pour tout le site (`src/ticker.js`) : plateau, défilement Lenis et titres animés s'y abonnent, et elle s'arrête quand plus rien ne bouge ;
   - ombres calculées une fois par décor ;
   - visuels d'une édition téléchargés à son affichage.
   - Taille utile des visuels : 1024 × 576 px pour télés et moniteurs, 2048 px de large pour mur et façades.
 
 ## Structure
-- `index.html` : gabarit (nav et hero fixes ; le reste vient des marqueurs `<!--@…-->`)
+- `index.html` : gabarit (hero fixe ; le reste vient des marqueurs `<!--@…-->`)
+- `404.html` : page introuvable
+- `middleware.js` : protection par mot de passe
+- `AGENTS.md` : conventions du projet
 - `content/` : requête, rendu HTML, plugin Vite, instantané des contenus
 - `studio/` : Studio Sanity (schémas dans `studio/schemaTypes/`)
 - `api/subscribe.js` : fonction Vercel du formulaire d'inscription
 - `src/stage3d.js`, `src/stage/` : scène three.js, textures d'écran, lecture des données d'édition
 - `src/slider.js` : carrousels de la galerie
 - `src/smooth.js` : défilement doux (Lenis), coupé si « réduire les animations »
-- `legal/*.html` : pages légales (texte statique, à faire valider par Celltrion)
+- `src/ticker.js` : boucle d'animation partagée
+- `studio/migrations/` : migrations de données Sanity
+- `legal/*.html` : pages légales (texte statique, à faire valider par Celltrion ; bandeau, menu et pied de page viennent de Sanity)
 - `public/assets/` : pictos SVG et fond pré-composé de la section 2026
 - `design/` : sources hors site (fond 2026 en calques, police complète)
 - `scripts/` :

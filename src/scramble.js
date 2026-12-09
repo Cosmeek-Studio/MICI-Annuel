@@ -6,6 +6,8 @@
 // Sans traduction saisie, chaque lettre affiche une syllabe coréenne au hasard.
 
 // Syllabes de défilement quand le titre n'a pas de traduction
+import { onFrame } from './ticker.js';
+
 const POOL = [...'가나다라마바사아자차카타파하고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후기니디리미비시이지치키티피히'
   + '한국서울대학교의사환자약병원생명과학연구셀트리온챌린지염증장건강치료함께우리모두새길빛힘꿈'];
 const SCRAMBLE = /[\p{L}\p{N}]/u;
@@ -100,9 +102,10 @@ export function prepareScramble(el) {
           if (t >= swap && t - lastFr[i] >= TICK) { c.k.textContent = pick(); lastFr[i] = t; }
         });
       }
-      if (left > 0) requestAnimationFrame(frame);
-      else { el.innerHTML = original; el.classList.remove('is-scramble'); }
+      if (left > 0) return true;
+      el.innerHTML = original; el.classList.remove('is-scramble');
+      return false;
     };
-    requestAnimationFrame(frame);
+    onFrame(frame);
   };
 }

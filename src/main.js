@@ -20,6 +20,9 @@ const hint = $('#hint');
 const panel = $('#stagePanel'), panelBody = $('#panelBody');
 const teaser = $('#teaser'), teaserFrame = $('#teaserFrame');
 let stage = null, open = null, year = DEFAULT_EDITION, unmountPlayer = null;
+// Lien vers une édition (#edition-AAAA, bouton « Vers : Édition » du Studio) : le plateau s'ouvre sur cette année.
+const hashYear = (hash) => { const y = hash.match(/^#edition-(\d{4})$/)?.[1]; return y && EDITIONS[y] ? +y : null; };
+year = hashYear(location.hash) ?? year;
 
 function setHotspots(pos) {
   for (const [k, el] of Object.entries(hs)) {
@@ -54,7 +57,7 @@ function teamHTML(ed, team) {
   if (!team.speakers.length) return `${head}<p class="body">La composition de cette équipe sera bientôt en ligne.</p>`;
   // Une ligne par intervenant : vignette carrée (portrait aux couleurs de l'édition, à défaut initiales), nom, spécialité, ville.
   const thumb = (s) => s.photo
-    ? `<img class="speakers__photo" src="${esc(s.photo)}" alt="${esc(s.alt || '')}" width="86" height="86" loading="lazy" decoding="async" />`
+    ? `<img class="speakers__photo" src="${esc(s.photo)}" alt="" width="86" height="86" loading="lazy" decoding="async" />`
     : `<span class="speakers__photo speakers__photo--initials" style="background:${team.color}" aria-hidden="true">${esc(s.name.replace(/^(Pr|Dr)\.?\s+/i, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span>`;
   return `${head}
     <ul class="speakers">${team.speakers.map((s) => `<li>${thumb(s)}<div><b>${esc(s.name)}</b>${s.role ? `<span>${esc(s.role)}</span>` : ''}${s.city ? `<small>${esc(s.city)}</small>` : ''}</div></li>`).join('')}</ul>`;
@@ -84,7 +87,7 @@ function act(name) {
   open = name; hint.classList.add('is-hidden'); stage?.view(name);
   if (name === 'teaser') {
     // fichier vidéo (.mp4/.webm, Dropbox compris) : lecteur maison ; sinon intégration YouTube/Vimeo
-    if (/\.(mp4|webm)(\?|$)/i.test(ed.teaser || '')) unmountPlayer = mountPlayer(teaserFrame, { src: ed.teaser, year: ed.year, theme: ed.theme });
+    if (/\.(mp4|webm)(\?|$)/i.test(ed.teaser || '')) unmountPlayer = mountPlayer(teaserFrame, { src: ed.teaser, poster: ed.poster, year: ed.year, theme: ed.theme });
     else teaserFrame.innerHTML = teaserHTML(ed);
     teaser.hidden = false; requestAnimationFrame(() => teaser.classList.add('is-open')); $('#teaserClose').focus(); return; }
   panelBody.innerHTML = name === 'summary' ? summaryHTML(ed) : teamHTML(ed, name === 'teamA' ? ed.teamA : ed.teamB);
@@ -131,6 +134,14 @@ tabs.forEach((t) => {
 addEventListener('resize', () => setEdition(year));
 document.fonts?.ready.then(() => setEdition(year));
 setEdition(year);
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href*="#edition-"]');
+  const y = a && a.pathname === location.pathname && hashYear(a.hash);
+  if (!y || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  setEdition(y); scrollToTop(); history.pushState(null, '', a.hash);
+});
+addEventListener('popstate', () => { const y = hashYear(location.hash); if (y) setEdition(y); });
 
 /* ---------- Galerie : filtres + colonnes rééquilibrées ---------- */
 // Ordre des cartes : celui du Studio (Page d'accueil → Galerie), réparti ligne par ligne au build.
