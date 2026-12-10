@@ -10,14 +10,6 @@ export const heading = (opts: {lede?: boolean} = {}) => [
     name: 'title', title: 'Titre', type: 'text', rows: 2, description: LINEBREAKS,
     validation: (rule) => [rule.required(), rule.max(90).warning('90 caractères maximum conseillés')],
   }),
-  defineField({
-    name: 'titleKo',
-    title: 'Titre en coréen',
-    type: 'text',
-    rows: 2,
-    validation: (rule) => rule.max(90),
-    description: 'Traduction du titre, affichée un instant avant le français (effet d’apparition). Laissé vide : caractères coréens au hasard.',
-  }),
   ...(opts.lede
     ? [defineField({name: 'text', title: 'Texte', type: 'text', rows: 4, description: PARAGRAPHS, validation: (rule) => rule.max(500).warning('500 caractères maximum conseillés')})]
     : []),

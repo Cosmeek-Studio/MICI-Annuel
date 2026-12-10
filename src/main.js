@@ -2,7 +2,6 @@ import { EDITIONS, DEFAULT_EDITION } from './stage/editions.js';
 import { initSliders } from './slider.js';
 import { mountPlayer } from './player.js';
 import { scrollToTop } from './smooth.js';
-import { prepareScramble } from './scramble.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -254,10 +253,8 @@ form.addEventListener('submit', async (e) => {
 });
 
 /* ---------- Apparitions au scroll ---------- */
-// Grands titres : syllabes coréennes qui défilent puis laissent place au français (src/scramble.js).
-// Le reste du texte monte en fondu.
-if (!reduced) $$('main h2').forEach((el) => { el.dataset.anim = 'scramble'; el._play = prepareScramble(el); });
-$$('main .pill:not(.pill--filter), main .body, main .card h3, main .loc, main a.chip, .newsletter, .archive__filters, .acc__item, .footer__card, .footer__legal')
+// Titres et textes montent en fondu, dans l'ordre de lecture.
+$$('main h2, main .pill:not(.pill--filter), main .body, main .card h3, main .loc, main a.chip, .newsletter, .archive__filters, .acc__item, .footer__card, .footer__legal')
   .filter((el) => !el.closest('.acc__a'))
   .forEach((el) => { el.dataset.anim = 'up'; });
 

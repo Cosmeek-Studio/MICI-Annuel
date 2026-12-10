@@ -17,7 +17,7 @@ Site Vite statique, contenus Sanity injectés au build, hébergé sur Vercel. Vo
 
 ## Front
 - **Une seule boucle requestAnimationFrame** : `onFrame()` de `src/ticker.js`. L'abonné renvoie `false` quand il n'a plus rien à animer ; la boucle s'arrête d'elle-même.
-- Respecter `prefers-reduced-motion` (Lenis, titres animés, carrousels).
+- Respecter `prefers-reduced-motion` (Lenis, apparitions au scroll, carrousels).
 - Images via le CDN Sanity (`imgUrl`, `srcset`), jamais de fichiers lourds dans `public/`.
 - Vidéos hébergées hors du CMS (lien externe).
 

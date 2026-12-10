@@ -22,7 +22,6 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Le déployer sur `https://mici-challenge.sanity.studio` avec `cd studio && npm install && npm run deploy`.
   - Il contient :
     - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
-      - « Titre en coréen » : traduction affichée avant le titre français, qui se pose ensuite lettre à lettre (`src/scramble.js`). Laissé vide : caractères coréens au hasard.
     - **Éditions** : thème, date, équipes, résumé, rappel des débats, best-of (lien vers une vidéo hébergée hors du CMS, image d'attente) et visuels du plateau.
     - **Intervenants** : nom, spécialité, ville, portrait par défaut (galerie) et **portraits par édition**.
       - Le portrait change d'une édition à l'autre pour suivre sa direction artistique. Le panneau « Les intervenants » d'une édition affiche celui de l'année, à défaut le portrait par défaut, sinon les initiales sur la couleur de l'équipe.
@@ -125,7 +124,7 @@ Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, c
 - Performances :
   - three.js est chargé à part, après la page ;
   - rendu à la demande, arrêté hors écran ;
-  - une seule boucle d'animation pour tout le site (`src/ticker.js`) : plateau, défilement Lenis et titres animés s'y abonnent, et elle s'arrête quand plus rien ne bouge ;
+  - une seule boucle d'animation pour tout le site (`src/ticker.js`) : plateau et défilement Lenis s'y abonnent, et elle s'arrête quand plus rien ne bouge ;
   - ombres calculées une fois par décor ;
   - visuels d'une édition téléchargés à son affichage.
   - Taille utile des visuels : 1024 × 576 px pour télés et moniteurs, 2048 px de large pour mur et façades.
