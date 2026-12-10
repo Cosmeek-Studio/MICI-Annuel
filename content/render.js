@@ -17,8 +17,6 @@ function text(s, { cls = '', center = false, wrap = 'prose' } = {}) {
   if (ps.length === 1 && !cls) return p(ps[0]);
   return `<div class="${[cls, wrap].filter(Boolean).join(' ')}">${ps.map(p).join('')}</div>`;
 }
-/** Traduction coréenne du titre, affichée avant le français (src/scramble.js) */
-const ko = (s) => (s?.titleKo?.trim() ? ` data-ko="${esc(s.titleKo.trim())}"` : '');
 /* ---------- Liens ---------- */
 // Résolveur unique des boutons (lien typé du Studio). Une édition ouvre le plateau sur son année (#edition-AAAA, src/main.js).
 const LEGAL_PAGES = [['mentions-legales', 'Mentions légales'], ['politique-de-confidentialite', 'Politique de confidentialité'], ['politique-des-cookies', 'Politique des cookies']];
@@ -192,7 +190,7 @@ function intro(s = {}) {
         <div class="intro__body">
           <div class="stack stack--12 stack--center">
             ${s.pill ? `<span class="pill">${esc(s.pill)}</span>` : ''}
-            <h2 class="h-32 center"${ko(s)}>${lines(s.title)}</h2>
+            <h2 class="h-32 center">${lines(s.title)}</h2>
           </div>
           ${paras(s.text).map((p) => `<p class="body center">${lines(p)}</p>`).join('')}
         </div>
@@ -205,7 +203,7 @@ function concept(s = {}) {
       <div class="stack stack--12">
         ${s.pill ? `<span class="pill">${esc(s.pill)}</span>` : ''}
         <div class="grid8 concept__head">
-          <h2 class="h-52"${ko(s)}>${lines(s.title)}</h2>
+          <h2 class="h-52">${lines(s.title)}</h2>
           <div class="concept__lede prose">${paras(s.text).map((p) => `<p class="body">${lines(p)}</p>`).join('')}</div>
         </div>
       </div>
@@ -232,7 +230,7 @@ function cover(s = {}) {
           <div class="stack stack--24 stack--center">
             <div class="stack stack--12 stack--center">
               ${s.pill ? `<span class="pill pill--coral">${esc(s.pill)}</span>` : ''}
-              <h2 class="h-36 center"${ko(s)}>${lines(s.title)}</h2>
+              <h2 class="h-36 center">${lines(s.title)}</h2>
             </div>
             <div class="cover__text prose">${paras(s.text).map((p) => `<p class="body center">${lines(p)}</p>`).join('')}</div>
           </div>
@@ -257,7 +255,7 @@ function experience(s = {}) {
       <div class="stack stack--24 stack--center">
         <div class="stack stack--12 stack--center">
           ${s.pill ? `<span class="pill">${esc(s.pill)}</span>` : ''}
-          <h2 class="h-52 center"${ko(s)}>${lines(s.title)}</h2>
+          <h2 class="h-52 center">${lines(s.title)}</h2>
         </div>
         ${paras(s.text).map((p) => `<p class="body center experience__lede">${lines(p)}</p>`).join('')}
       </div>
@@ -279,7 +277,7 @@ function celltrion(s = {}) {
             <div class="stack stack--24">
               <div class="stack stack--12">
                 ${s.pill ? `<span class="pill pill--lime">${esc(s.pill)}</span>` : ''}
-                <h2 class="h-36"${ko(s)}>${lines(s.title)}</h2>
+                <h2 class="h-36">${lines(s.title)}</h2>
               </div>
               ${text(s.text, { cls: 'celltrion__text' })}
             </div>
@@ -299,7 +297,7 @@ function signup(s = {}) {
             <div class="stack stack--24">
               <div class="stack stack--12">
                 ${s.pill ? `<span class="pill pill--orange">${esc(s.pill)}</span>` : ''}
-                <h2 class="h-36"${ko(s)}>${lines(s.title)}</h2>
+                <h2 class="h-36">${lines(s.title)}</h2>
               </div>
               ${text(s.text)}
             </div>
