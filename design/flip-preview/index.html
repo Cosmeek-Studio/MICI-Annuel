@@ -205,18 +205,18 @@ code{font-size:13px}
     L.side = side;
   }
 
-  // Cascade : décalage par lettre, plafonné pour que les longues étiquettes ne traînent pas
+  // Cascade : le texte qui part descend en s'effaçant, celui qui arrive monte en place ; décalage par lettre, plafonné pour que les longues étiquettes ne traînent pas
   function letters(L, side, delay) {
     const out = side === 'fr' ? L.koCh : L.frCh, inc = side === 'fr' ? L.frCh : L.koCh;
     const y = (S.lift / 100) + 'em', step = (n) => Math.min(S.stagger, (S.dur * 0.5) / Math.max(1, n));
     const so = step(out.length), si = step(inc.length), d = S.dur * 0.5;
     const a = [];
     out.forEach((c, i) => a.push(c.animate(
-      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: `translateY(-${y})` }],
+      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: `translateY(${y})` }],
       { duration: d, delay: delay + i * so, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'both' })));
     // l'arrivée démarre quand la nouvelle face commence à se montrer
     inc.forEach((c, i) => a.push(c.animate(
-      [{ opacity: 0, transform: `translateY(-${y})` }, { opacity: 1, transform: 'translateY(0)' }],
+      [{ opacity: 0, transform: `translateY(${y})` }, { opacity: 1, transform: 'translateY(0)' }],
       { duration: d * 1.2, delay: delay + S.dur * 0.22 + i * si, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' })));
     return a;
   }
