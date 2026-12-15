@@ -22,6 +22,7 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Le déployer sur `https://mici-challenge.sanity.studio` avec `cd studio && npm install && npm run deploy`.
   - Il contient :
     - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
+      - « Édition à venir » : teaser de la prochaine édition, dans sa direction artistique (Figma « P3 · Teaser 2027 — Compte à rebours », nœud `2364:3`). Étiquette, titre, texte, bouton, affiche des deux équipes, libellé du compte à rebours et infos pratiques (3 au plus, avec la couleur du repère). Le champ « Jour J » sert au compte à rebours « J-… » : écrit au build, puis recalculé dans le navigateur au jour du visiteur (heure de Paris), il n'exige donc pas de republier chaque jour.
       - « Étiquette en coréen » : l'étiquette s'affiche d'abord en coréen, puis se retourne vers l'arrière pour révéler le français quand la section apparaît. Laissé vide : étiquette fixe, en français. Pour l'instant, seule la section « Concept » l'utilise.
     - **Éditions** : thème, date, équipes, résumé, rappel des débats, best-of (lien vers une vidéo hébergée hors du CMS, image d'attente) et visuels du plateau.
     - **Intervenants** : nom, spécialité, ville, portrait par défaut (galerie) et **portraits par édition**.
@@ -47,6 +48,7 @@ Dans `studio/` :
 ```bash
 npx sanity migration run typed-links --no-dry-run     # anciens liens « href » -> liens typés
 npx sanity migration run site-defaults --no-dry-run   # menu, page 404, indexation et protection par défaut
+npx sanity migration run cover-2027 --no-dry-run      # « Édition à venir » : annonce 2026 -> teaser 2027 (écrase la section)
 ```
 Sans `--no-dry-run`, la commande montre les changements sans rien écrire. Tant qu'elles n'ont pas tourné, le site lit encore les anciens liens et un menu par défaut.
 
@@ -144,11 +146,10 @@ Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, c
 - `src/ticker.js` : boucle d'animation partagée
 - `studio/migrations/` : migrations de données Sanity
 - `legal/*.html` : pages légales (texte statique, à faire valider par Celltrion ; bandeau, menu et pied de page viennent de Sanity)
-- `public/assets/` : pictos SVG et fond pré-composé de la section 2026
-- `design/` : sources hors site (fond 2026 en calques, police complète)
+- `public/assets/` : pictos SVG ; `teaser-*.svg` : logo, damier et biseaux du teaser 2027 (section « Édition à venir »)
+- `design/` : sources hors site (police complète)
 - `scripts/` :
   - `content-pull.mjs` ;
-  - `bake-cover.mjs` : recompose `cover-2026-*.webp` à partir de `design/cover-2026/` (Playwright + ffmpeg) ;
   - `subset-font.sh` : sous-ensemble latin de la police.
 
 ## Galerie
@@ -170,3 +171,4 @@ Une carte qui contient plusieurs images devient un carrousel.
 ## Police
 « TT Fors » est encore la **version d'essai** : `design/fonts/TTForsVariableTrial.woff2`, sous-ensemble dans `src/fonts/`.
 À remplacer par la version sous licence, puis relancer `scripts/subset-font.sh`.
+Le teaser 2027 (« Édition à venir ») utilise **Archivo** et **Chivo Mono** (licence SIL OFL, paquets `@fontsource`, importés dans `src/main.js`).
