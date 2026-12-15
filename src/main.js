@@ -253,7 +253,14 @@ form.addEventListener('submit', async (e) => {
 
 /* ---------- Apparitions au scroll ---------- */
 // Titres et textes montent en fondu, dans l'ordre de lecture.
-$$('main h2, main .pill:not(.pill--filter), main .body, main .card h3, main .loc, main a.chip, .newsletter, .archive__filters, .acc__item, .footer__card, .footer__legal')
+// Étiquettes bilingues : le coréen se retourne vers l'arrière et révèle le français.
+// Sans animation (réduire les animations), seul le français s'affiche.
+if (!reduced) $$('main .pill--flip').forEach((el) => {
+  el.dataset.anim = 'flip';
+  // une fois retournée, l'étiquette quitte la 3D : texte net, comme les autres
+  el.addEventListener('transitionend', () => el.classList.add('is-done'), { once: true });
+});
+$$('main h2, main .pill:not(.pill--filter):not(.pill--flip), main .body, main .card h3, main .loc, main a.chip, .newsletter, .archive__filters, .acc__item, .footer__card, .footer__legal')
   .filter((el) => !el.closest('.acc__a'))
   .forEach((el) => { el.dataset.anim = 'up'; });
 
