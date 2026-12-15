@@ -47,8 +47,13 @@ export function prepareFlip(el) {
   document.fonts?.ready.then(() => { if (!shown) fit(); }); // largeur reprise sur les polices définitives
 
   function roll(side, delay = 0) {
-    // repart de la position en cours si une animation est interrompue (survol rapide)
-    L.anims.forEach((a) => { try { a.commitStyles(); } catch { /* élément masqué */ } a.cancel(); });
+    // Animation interrompue (survol rapide, ou curseur immobile pendant le défilement) : tambour, largeur et ombres
+    // repartent de leur position en cours. Le flou et les lettres ne sont jamais figés en style : un flou ou une
+    // lettre à demi effacée resterait affiché une fois la nouvelle animation terminée (texte flou ou disparu).
+    L.anims.forEach((a, i) => {
+      if (i < 4) try { a.commitStyles(); } catch { /* élément masqué */ }
+      a.cancel();
+    });
     const toFr = side === 'fr', o = { duration: DUR, delay, easing: EASE, fill: 'forwards' };
     const out = toFr ? L.koCh : L.frCh, inc = toFr ? L.frCh : L.koCh, y = S.lift + 'em';
     const step = (n) => Math.min(S.stagger, (S.dur * 0.5) / Math.max(1, n)), d = S.dur * 0.5;
