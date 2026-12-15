@@ -1,7 +1,7 @@
 import {createLinkField} from '../primitives/link'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {HomeIcon} from '@sanity/icons/Home'
-import {heading, PARAGRAPHS} from '../shared'
+import {heading, koLabel, PARAGRAPHS} from '../shared'
 
 const section = (name: string, title: string, fields: ReturnType<typeof defineField>[]) =>
   defineField({name, title, type: 'object', group: name, fields, options: {collapsible: false}})
@@ -36,6 +36,7 @@ export const home = defineType({
       defineField({name: 'photo', title: 'Grande photo', type: 'figure'}),
       defineField({name: 'sideImage', title: 'Visuel de droite', type: 'figure'}),
       defineField({name: 'sidePill', title: 'Étiquette de droite', type: 'string'}),
+      koLabel('sidePillKo'),
       defineField({name: 'sideText', title: 'Texte de droite', type: 'text', rows: 4, description: PARAGRAPHS}),
     ]),
     section('cover', 'Édition à venir', [
@@ -69,6 +70,7 @@ export const home = defineType({
     }),
     section('faq', 'Foire aux questions', [
       defineField({name: 'pill', title: 'Étiquette', type: 'string'}),
+      koLabel(),
       defineField({name: 'items', title: 'Questions', type: 'array', of: [defineArrayMember({type: 'faqItem'})], validation: (rule) => rule.required().min(1).max(12)}),
       defineField({name: 'image', type: 'figure'}),
     ]),

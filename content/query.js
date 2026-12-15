@@ -19,9 +19,9 @@ export const QUERY = /* groq */ `{
   "home": *[_id == "home"][0]{
     "currentEdition": currentEdition->year,
     intro,
-    concept{ pill, pillKo, title, text, sidePill, sideText, photo{${IMG}}, sideImage{${IMG}} },
+    concept{ pill, pillKo, title, text, sidePill, sidePillKo, sideText, photo{${IMG}}, sideImage{${IMG}} },
     cover{ pill, pillKo, title, text, cta{${LINK}} },
-    experience{ pill, pillKo, title, text, items[]{ _key, label, text, image{${IMG}} } },
+    experience{ pill, pillKo, title, text, items[]{ _key, label, labelKo, text, image{${IMG}} } },
     celltrion{ pill, pillKo, title, text, cta{${LINK}}, image{${IMG}} },
     signup{ pill, pillKo, title, text, placeholder, button, success, image{${IMG}} },
     gallery[]->{ _id, categories, title, text, format, cta{${LINK}}, images[]{ _key, ${IMG} }, speaker->{${SPEAKER}} },
