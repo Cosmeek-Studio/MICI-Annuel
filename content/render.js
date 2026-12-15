@@ -219,7 +219,7 @@ function concept(s = {}) {
         <div class="concept__side">
           ${s.sideImage ? `<figure class="media media--sq reveal">${picture(s.sideImage, { ratio: 1, sizes: SZ.side })}</figure>` : ''}
           <div class="stack stack--12">
-            ${s.sidePill ? `<span class="pill pill--orange">${esc(s.sidePill)}</span>` : ''}
+            ${pill(s.sidePill, s.sidePillKo, 'orange')}
             ${text(s.sideText)}
           </div>
         </div>
@@ -253,7 +253,7 @@ function experience(s = {}) {
     return `<article class="xp${mid ? ' xp--mid' : ''}">
           <figure class="media${mid ? ' media--sq' : ''} reveal">${picture(it.image, { ratio: mid ? 1 : 340 / 425, sizes: SZ.third })}</figure>
           <div class="stack stack--${mid ? 12 : 8}">
-            ${it.label ? `<span class="pill pill--mint">${esc(it.label)}</span>` : ''}
+            ${pill(it.label, it.labelKo, 'mint')}
             ${it.text ? `<p class="body">${lines(it.text)}</p>` : ''}
           </div>
         </article>`;

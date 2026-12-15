@@ -256,10 +256,19 @@ form.addEventListener('submit', async (e) => {
 // Titres et textes montent en fondu, dans l'ordre de lecture.
 // Étiquettes bilingues : le coréen se retourne vers l'arrière et révèle le français (src/labelflip.js).
 // Sans animation (réduire les animations), seul le français s'affiche.
-if (!reduced) $$('main .pill--flip').forEach((el) => {
-  el.dataset.anim = 'flip';
-  el._play = prepareFlip(el);
-});
+// Elles attendent d'avoir dépassé le tiers bas de l'écran : on est déjà dans la section quand elles se retournent.
+if (!reduced) {
+  const flipIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target._play(0);
+    flipIO.unobserve(e.target);
+  }), { rootMargin: '0px 0px -35% 0px' });
+  $$('main .pill--flip').forEach((el) => {
+    el.dataset.anim = 'flip';
+    el._play = prepareFlip(el);
+    flipIO.observe(el);
+  });
+}
 $$('main h2, main .pill:not(.pill--filter):not(.pill--flip), main .body, main .card h3, main .loc, main a.chip, .newsletter, .archive__filters, .acc__item, .footer__card, .footer__legal')
   .filter((el) => !el.closest('.acc__a'))
   .forEach((el) => { el.dataset.anim = 'up'; });
@@ -278,4 +287,4 @@ const io = new IntersectionObserver((entries) => {
     io.unobserve(el);
   });
 }, { threshold: 0.1 }); // pas de marge basse : la dernière ligne du footer doit pouvoir entrer dans la zone observée
-$$('.reveal, [data-anim]').forEach((el) => io.observe(el));
+$$('.reveal, [data-anim]:not([data-anim="flip"])').forEach((el) => io.observe(el));
