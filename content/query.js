@@ -20,12 +20,12 @@ export const QUERY = /* groq */ `{
     "currentEdition": currentEdition->year,
     intro,
     concept{ pill, pillKo, title, text, sidePill, sideText, photo{${IMG}}, sideImage{${IMG}} },
-    cover{ pill, title, text, cta{${LINK}} },
-    experience{ pill, title, text, items[]{ _key, label, text, image{${IMG}} } },
-    celltrion{ pill, title, text, cta{${LINK}}, image{${IMG}} },
-    signup{ pill, title, text, placeholder, button, success, image{${IMG}} },
+    cover{ pill, pillKo, title, text, cta{${LINK}} },
+    experience{ pill, pillKo, title, text, items[]{ _key, label, text, image{${IMG}} } },
+    celltrion{ pill, pillKo, title, text, cta{${LINK}}, image{${IMG}} },
+    signup{ pill, pillKo, title, text, placeholder, button, success, image{${IMG}} },
     gallery[]->{ _id, categories, title, text, format, cta{${LINK}}, images[]{ _key, ${IMG} }, speaker->{${SPEAKER}} },
-    faq{ pill, items[]{ _key, question, answer }, image{${IMG}} }
+    faq{ pill, pillKo, items[]{ _key, question, answer }, image{${IMG}} }
   },
   "editions": *[_type == "edition" && defined(year)] | order(year asc){
     year, theme, lectern, date, time, summary, set, ledsRight, teaserUrl,

@@ -189,7 +189,7 @@ function intro(s = {}) {
         <img class="intro__title" src="/assets/cc8ca.svg" alt="MICI CHALLENGE" width="1408" height="123" />
         <div class="intro__body">
           <div class="stack stack--12 stack--center">
-            ${s.pill ? `<span class="pill">${esc(s.pill)}</span>` : ''}
+            ${pill(s.pill, s.pillKo)}
             <h2 class="h-32 center">${lines(s.title)}</h2>
           </div>
           ${paras(s.text).map((p) => `<p class="body center">${lines(p)}</p>`).join('')}
@@ -198,12 +198,11 @@ function intro(s = {}) {
     </section>`;
 }
 
-/** Étiquette. Avec une traduction coréenne : deux faces, le coréen d'abord, le français au dos (retournement : src/main.js). */
+/** Étiquette de section. Avec une traduction coréenne, elle s'affiche en coréen puis se retourne vers le français (src/labelflip.js). */
 function pill(text, ko, mod = '') {
   if (!text) return '';
   const cls = `pill${mod ? ` pill--${mod}` : ''}`;
-  if (!ko?.trim()) return `<span class="${cls}">${esc(text)}</span>`;
-  return `<span class="${cls} pill--flip"><span class="pill__fr">${esc(text)}</span><span class="pill__ko" lang="ko" aria-hidden="true">${esc(ko.trim())}</span></span>`;
+  return ko?.trim() ? `<span class="${cls} pill--flip" data-ko="${esc(ko.trim())}">${esc(text)}</span>` : `<span class="${cls}">${esc(text)}</span>`;
 }
 
 function concept(s = {}) {
@@ -237,7 +236,7 @@ function cover(s = {}) {
         <div class="cover__content">
           <div class="stack stack--24 stack--center">
             <div class="stack stack--12 stack--center">
-              ${s.pill ? `<span class="pill pill--coral">${esc(s.pill)}</span>` : ''}
+              ${pill(s.pill, s.pillKo, 'coral')}
               <h2 class="h-36 center">${lines(s.title)}</h2>
             </div>
             <div class="cover__text prose">${paras(s.text).map((p) => `<p class="body center">${lines(p)}</p>`).join('')}</div>
@@ -262,7 +261,7 @@ function experience(s = {}) {
   return `<section class="experience container">
       <div class="stack stack--24 stack--center">
         <div class="stack stack--12 stack--center">
-          ${s.pill ? `<span class="pill">${esc(s.pill)}</span>` : ''}
+          ${pill(s.pill, s.pillKo)}
           <h2 class="h-52 center">${lines(s.title)}</h2>
         </div>
         ${paras(s.text).map((p) => `<p class="body center experience__lede">${lines(p)}</p>`).join('')}
@@ -284,7 +283,7 @@ function celltrion(s = {}) {
           <div class="celltrion__inner">
             <div class="stack stack--24">
               <div class="stack stack--12">
-                ${s.pill ? `<span class="pill pill--lime">${esc(s.pill)}</span>` : ''}
+                ${pill(s.pill, s.pillKo, 'lime')}
                 <h2 class="h-36">${lines(s.title)}</h2>
               </div>
               ${text(s.text, { cls: 'celltrion__text' })}
@@ -304,7 +303,7 @@ function signup(s = {}) {
           <div class="next__inner">
             <div class="stack stack--24">
               <div class="stack stack--12">
-                ${s.pill ? `<span class="pill pill--orange">${esc(s.pill)}</span>` : ''}
+                ${pill(s.pill, s.pillKo, 'orange')}
                 <h2 class="h-36">${lines(s.title)}</h2>
               </div>
               ${text(s.text)}
@@ -385,7 +384,7 @@ function faq(s = {}) {
       <div class="container">
         <div class="grid8 faq">
           <div class="faq__panel">
-            ${s.pill ? `<span class="pill pill--pink">${esc(s.pill)}</span>` : ''}
+            ${pill(s.pill, s.pillKo, 'pink')}
             <div class="acc" id="acc">
               ${items}
             </div>
