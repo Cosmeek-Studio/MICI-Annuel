@@ -1,8 +1,13 @@
+// Typographies de la section « Édition à venir » (direction artistique 2027)
+import '@fontsource/archivo/latin-800.css';
+import '@fontsource/archivo/latin-900-italic.css';
+import '@fontsource/chivo-mono/latin-400.css';
 import { EDITIONS, DEFAULT_EDITION } from './stage/editions.js';
 import { initSliders } from './slider.js';
 import { mountPlayer } from './player.js';
 import { scrollToTop } from './smooth.js';
 import { prepareFlip } from './labelflip.js';
+import { daysUntil, countdownText } from './countdown.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -12,6 +17,10 @@ const ticker = $('#ticker');
 // bandeau fermé : la nav et la page remontent d'autant
 $('#tickerClose')?.addEventListener('click', () => { ticker.classList.add('is-hidden'); document.documentElement.classList.add('no-ticker'); });
 $('#navLogo').addEventListener('click', (e) => { e.preventDefault(); scrollToTop(); closeAll(); });
+
+/* ---------- Édition à venir : compte à rebours ---------- */
+// Le chiffre écrit au build date du dernier déploiement : il est recalculé ici, au jour du visiteur.
+$$('[data-countdown]').forEach((el) => { const n = daysUntil(el.dataset.countdown); if (n != null) el.textContent = countdownText(n); });
 
 /* ---------- Hero 3D ---------- */
 const canvas = $('#stage3d');

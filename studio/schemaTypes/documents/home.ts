@@ -40,8 +40,46 @@ export const home = defineType({
       defineField({name: 'sideText', title: 'Texte de droite', type: 'text', rows: 4, description: PARAGRAPHS}),
     ]),
     section('cover', 'Édition à venir', [
-      ...heading({lede: true}),
+      // Pas d'étiquette en coréen ici : l'étiquette de cette section suit la direction artistique de l'édition annoncée.
+      ...heading({lede: true}).filter((f) => f.name !== 'pillKo'),
       createLinkField(),
+      defineField({
+        name: 'date',
+        title: 'Jour J',
+        type: 'date',
+        description: 'Date de l’édition annoncée : le compte à rebours (« J-… ») en est calculé chaque jour.',
+        options: {dateFormat: 'DD/MM/YYYY'},
+        validation: (rule) => rule.required(),
+      }),
+      defineField({name: 'countdownLabel', title: 'Libellé du compte à rebours', type: 'string', description: 'Ex. « Jours avant le départ »', validation: (rule) => rule.required().max(32)}),
+      defineField({name: 'matchLabel', title: 'Libellé de l’affiche', type: 'string', description: 'Ex. « Au départ »', validation: (rule) => rule.max(24)}),
+      defineField({name: 'teamA', title: 'Première équipe', type: 'string', description: 'Ex. « Équipe verte grimpeur »', validation: (rule) => rule.max(28)}),
+      defineField({name: 'versus', title: 'Séparateur', type: 'string', description: 'Ex. « v.s. »', validation: (rule) => rule.max(8)}),
+      defineField({name: 'teamB', title: 'Seconde équipe', type: 'string', description: 'Ex. « Équipe rouge sprinteur »', validation: (rule) => rule.max(28)}),
+      defineField({
+        name: 'infos',
+        title: 'Infos pratiques',
+        type: 'array',
+        description: 'Bandeau du bas : lieu, date, horaires…',
+        of: [defineArrayMember({
+          type: 'object',
+          name: 'coverInfo',
+          title: 'Info',
+          fields: [
+            defineField({name: 'label', title: 'Libellé', type: 'string', description: 'Ex. « Date »', validation: (rule) => rule.required().max(16)}),
+            defineField({name: 'value', title: 'Valeur', type: 'string', description: 'Ex. « 30.06.2027 »', validation: (rule) => rule.required().max(16)}),
+            defineField({
+              name: 'marker',
+              title: 'Couleur du repère',
+              type: 'string',
+              options: {list: [{title: 'Gris', value: 'grey'}, {title: 'Jaune', value: 'yellow'}, {title: 'Rouge', value: 'red'}], layout: 'radio', direction: 'horizontal'},
+              initialValue: 'grey',
+            }),
+          ],
+          preview: {select: {title: 'value', subtitle: 'label'}},
+        })],
+        validation: (rule) => rule.max(3).error('La maquette prévoit 3 infos au plus'),
+      }),
     ]),
     section('experience', 'L’expérience du débat', [
       ...heading({lede: true}),

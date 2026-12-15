@@ -780,14 +780,41 @@
       "titleKo": null
     },
     "cover": {
+      "pill": "Édition 2027",
+      "title": "Rendez-vous\nsur la ligne\nde départ.",
+      "text": "9 experts des MICI, 4 duels, une audience de professionnels de santé connectée partout en France. Inscrivez-vous pour prendre le départ avec nous.",
       "cta": {
         "_type": "cta",
-        "href": "#faq",
-        "label": "Consulter la prochaine édition"
+        "label": "Je m’inscris",
+        "kind": "section",
+        "section": "inscription"
       },
-      "pill": "L’édition 2026",
-      "text": "Ultricies morbi tempus 4 thèmes vitae condimentum. Elementum aliquet enim massa senectus condimentum montes lorem. Elit dis ut non leo lorem sem libero habitant adipiscing. Mauris id egestas ultrices amet elementum.\n\nQuis elit at consequat pretium vestibulum consectetur bibendum quis commodo. Lobortis magna vel urna volutpat habitasse aliquet. At.",
-      "title": "L’IA au coeur des débats. L’édition 2026 du MICI Challenge débute bientôt."
+      "date": "2027-06-30",
+      "countdownLabel": "Jours avant le départ",
+      "matchLabel": "Au départ",
+      "teamA": "Équipe verte grimpeur",
+      "versus": "v.s.",
+      "teamB": "Équipe rouge sprinteur",
+      "infos": [
+        {
+          "_key": "lieu",
+          "label": "Lieu",
+          "value": "En ligne",
+          "marker": "grey"
+        },
+        {
+          "_key": "date",
+          "label": "Date",
+          "value": "30.06.2027",
+          "marker": "yellow"
+        },
+        {
+          "_key": "horaires",
+          "label": "Horaires",
+          "value": "19h30 – 21h00",
+          "marker": "red"
+        }
+      ]
     },
     "currentEdition": 2026,
     "experience": {

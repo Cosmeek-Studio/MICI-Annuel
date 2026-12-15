@@ -20,7 +20,7 @@ export const QUERY = /* groq */ `{
     "currentEdition": currentEdition->year,
     intro,
     concept{ pill, pillKo, title, text, sidePill, sidePillKo, sideText, photo{${IMG}}, sideImage{${IMG}} },
-    cover{ pill, pillKo, title, text, cta{${LINK}} },
+    cover{ pill, title, text, cta{${LINK}}, date, countdownLabel, matchLabel, teamA, versus, teamB, infos[]{ _key, label, value, marker } },
     experience{ pill, pillKo, title, text, items[]{ _key, label, labelKo, text, image{${IMG}} } },
     celltrion{ pill, pillKo, title, text, cta{${LINK}}, image{${IMG}} },
     signup{ pill, pillKo, title, text, placeholder, button, success, image{${IMG}} },

@@ -2,6 +2,7 @@
 // les classes CSS et les scripts du site sont inchangés, seul le contenu vient du CMS.
 import { createImageUrlBuilder } from '@sanity/image-url';
 import { SANITY } from './sanity.js';
+import { daysUntil, countdownText } from '../src/countdown.js';
 
 const builder = createImageUrlBuilder({ projectId: SANITY.projectId, dataset: SANITY.dataset });
 
@@ -227,21 +228,48 @@ function concept(s = {}) {
     </section>`;
 }
 
+/* Édition à venir : teaser dans la direction artistique de l'édition annoncée (Figma « P3 · Teaser 2027 — Compte à rebours »).
+   Le logo, le damier et les biseaux sont des éléments graphiques de la maquette (public/assets/teaser-*.svg) ; tout le texte vient du Studio. */
+const MARKERS = ['grey', 'yellow', 'red'];
+/** Bloc biseauté de la maquette : biseau, contenu, biseau retourné */
+const bevel = (color, inner, cls) => `<span class="cover__bevel cover__bevel--${color}${cls ? ` ${cls}` : ''}"><img src="/assets/teaser-slant-${color}.svg" alt="" width="8" height="24" /><span>${inner}</span><img class="cover__flip" src="/assets/teaser-slant-${color}.svg" alt="" width="8" height="24" /></span>`;
 function cover(s = {}) {
+  const days = daysUntil(s.date);
+  const teams = [s.teamA, s.teamB].filter(Boolean);
+  const vs = s.versus ? `<p class="cover__mono cover__mono--dim">${esc(s.versus)}</p>` : '';
+  const infos = (s.infos || []).filter((i) => i?.label && i?.value).slice(0, 3);
+  const c = s.cta;
   return `<section class="cover container" id="edition-a-venir">
       <div class="cover__card reveal">
-        <!-- fond pré-composé (photo, grain, serpentin, halo) : scripts/bake-cover.mjs -->
-        <img class="cover__bg" src="/assets/cover-2026-1408.webp" srcset="/assets/cover-2026-1408.webp 1408w, /assets/cover-2026-2112.webp 2112w" sizes="(min-width: 1440px) 1408px, 100vw" alt="" width="1408" height="640" loading="lazy" decoding="async" />
-        <img class="cover__frame" src="/assets/d0bec.svg" alt="" width="950" height="542" loading="lazy" />
-        <div class="cover__content">
-          <div class="stack stack--24 stack--center">
-            <div class="stack stack--12 stack--center">
-              ${pill(s.pill, s.pillKo, 'coral')}
-              <h2 class="h-36 center">${lines(s.title)}</h2>
-            </div>
-            <div class="cover__text prose">${paras(s.text).map((p) => `<p class="body center">${lines(p)}</p>`).join('')}</div>
+        <div class="cover__side">
+          <div class="cover__top">
+            <img class="cover__logo" src="/assets/teaser-logo-27.svg" alt="" width="223" height="48" loading="lazy" />
+            ${teams.length ? `<div class="cover__match">
+              ${s.matchLabel ? `<p class="cover__mono cover__mono--dim">${esc(s.matchLabel)}</p>` : ''}
+              ${teams.map((t) => `<p class="cover__team">${esc(t)}</p>`).join(vs)}
+            </div>` : ''}
           </div>
-          ${cta(s.cta, 'chip--teal')}
+          <div class="cover__finish">
+            <div class="cover__damier"><img src="/assets/teaser-damier.svg" alt="" width="1552" height="106" loading="lazy" /></div>
+            <div class="cover__count">
+              ${days != null ? `<p class="cover__mono">${esc(s.countdownLabel)}</p>
+              <p class="cover__days" data-countdown="${esc(s.date)}">${countdownText(days)}</p>` : ''}
+            </div>
+          </div>
+        </div>
+        <div class="cover__main">
+          <div class="cover__content">
+            ${s.pill ? `<p class="cover__tag" data-anim="up">${bevel('grey', '<img src="/assets/teaser-flag.svg" alt="" width="9" height="8" />')}${bevel('yellow', esc(s.pill))}</p>` : ''}
+            <h2 class="cover__title">${lines(s.title)}</h2>
+            ${paras(s.text).map((p) => `<p class="cover__text" data-anim="up">${lines(p)}</p>`).join('')}
+            ${c?.label && linkHref(c) ? `<a class="cover__cta" data-anim="up" ${linkAttrs(c)}><img src="/assets/teaser-cta-slant.svg" alt="" width="27" height="48" /><span>${esc(c.label)}<img src="/assets/teaser-arrow.svg" alt="" width="26" height="26" /></span></a>` : ''}
+          </div>
+          ${infos.length ? `<dl class="cover__infos" data-anim="up">
+            ${infos.map((i) => `<div class="cover__info">
+              <dt class="cover__mono cover__mono--dim"><i class="cover__marker cover__marker--${MARKERS.includes(i.marker) ? i.marker : 'grey'}"></i>${esc(i.label)}</dt>
+              <dd class="cover__value">${esc(i.value)}</dd>
+            </div>`).join('\n            ')}
+          </dl>` : ''}
         </div>
       </div>
     </section>`;
