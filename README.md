@@ -22,6 +22,7 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Le déployer sur `https://mici-challenge.sanity.studio` avec `cd studio && npm install && npm run deploy`.
   - Il contient :
     - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
+      - « Étiquette en coréen » : l'étiquette s'affiche d'abord en coréen, puis se retourne vers l'arrière pour révéler le français quand la section apparaît. Laissé vide : étiquette fixe, en français. Pour l'instant, seule la section « Concept » l'utilise.
     - **Éditions** : thème, date, équipes, résumé, rappel des débats, best-of (lien vers une vidéo hébergée hors du CMS, image d'attente) et visuels du plateau.
     - **Intervenants** : nom, spécialité, ville, portrait par défaut (galerie) et **portraits par édition**.
       - Le portrait change d'une édition à l'autre pour suivre sa direction artistique. Le panneau « Les intervenants » d'une édition affiche celui de l'année, à défaut le portrait par défaut, sinon les initiales sur la couleur de l'équipe.

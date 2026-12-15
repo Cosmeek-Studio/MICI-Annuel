@@ -198,10 +198,18 @@ function intro(s = {}) {
     </section>`;
 }
 
+/** Étiquette. Avec une traduction coréenne : deux faces, le coréen d'abord, le français au dos (retournement : src/main.js). */
+function pill(text, ko, mod = '') {
+  if (!text) return '';
+  const cls = `pill${mod ? ` pill--${mod}` : ''}`;
+  if (!ko?.trim()) return `<span class="${cls}">${esc(text)}</span>`;
+  return `<span class="${cls} pill--flip"><span class="pill__fr">${esc(text)}</span><span class="pill__ko" lang="ko" aria-hidden="true">${esc(ko.trim())}</span></span>`;
+}
+
 function concept(s = {}) {
   return `<section class="concept container" id="concept">
       <div class="stack stack--12">
-        ${s.pill ? `<span class="pill">${esc(s.pill)}</span>` : ''}
+        ${pill(s.pill, s.pillKo)}
         <div class="grid8 concept__head">
           <h2 class="h-52">${lines(s.title)}</h2>
           <div class="concept__lede prose">${paras(s.text).map((p) => `<p class="body">${lines(p)}</p>`).join('')}</div>

@@ -19,7 +19,7 @@ export const QUERY = /* groq */ `{
   "home": *[_id == "home"][0]{
     "currentEdition": currentEdition->year,
     intro,
-    concept{ pill, title, text, sidePill, sideText, photo{${IMG}}, sideImage{${IMG}} },
+    concept{ pill, pillKo, title, text, sidePill, sideText, photo{${IMG}}, sideImage{${IMG}} },
     cover{ pill, title, text, cta{${LINK}} },
     experience{ pill, title, text, items[]{ _key, label, text, image{${IMG}} } },
     celltrion{ pill, title, text, cta{${LINK}}, image{${IMG}} },
