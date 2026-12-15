@@ -51,8 +51,7 @@ import('./stage3d.js').then(({ createStage }) => {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function teamHTML(ed, team) {
   const head = `<span class="pill" style="background:${team.color}">${esc(team.label)} ${esc(team.tag)}</span>
-    <h3>Les intervenants</h3>
-    <p class="body">MICI Challenge ${ed.year} — ${esc(ed.theme)}</p>`;
+    <h3>Les intervenants</h3>`;
   if (!team.speakers.length) return `${head}<p class="body">La composition de cette équipe sera bientôt en ligne.</p>`;
   // Une ligne par intervenant : vignette carrée (portrait aux couleurs de l'édition, à défaut initiales), nom, spécialité, ville.
   const thumb = (s) => s.photo
