@@ -57,6 +57,7 @@ code{font-size:13px}
 .lbl .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--c);color:var(--t);border-radius:.334em;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .lbl .face i{font-style:normal;display:inline-block;flex:none;padding:0 .667em}
 .lbl .ko i{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:600;letter-spacing:-.01em}
+.lbl .ch{display:inline-block;white-space:pre;will-change:transform,opacity}
 .lbl .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 .lbl--orange{--c:#ff9958;--t:rgba(84,47,24,.8)}.lbl--coral{--c:#fd7d65;--t:rgba(66,28,20,.8)}.lbl--mint{--c:#53ffbd;--t:#206b4e}.lbl--lime{--c:#bfff4d;--t:rgba(53,68,26,.8)}.lbl--pink{--c:#ff7bae;--t:#591d35}
 @media (prefers-reduced-motion:reduce){.lbl .ko{display:none}}
@@ -79,15 +80,18 @@ code{font-size:13px}
     <div>
       <div style="font-size:14px;margin-bottom:6px">Mouvement</div>
       <div class="seg">
-        <label><input type="radio" name="mode" value="drum" checked><span>Rouleau (90°)</span></label>
-        <label><input type="radio" name="mode" value="card"><span>Carte (180°)</span></label>
+        <label><input type="radio" name="mode" value="drum"><span>Rouleau (90°)</span></label>
+        <label><input type="radio" name="mode" value="card" checked><span>Carte (180°)</span></label>
       </div>
     </div>
-    <label><span class="row">Durée <output id="o-dur"></output></span><input type="range" id="dur" min="300" max="1800" step="50" value="850"></label>
-    <label><span class="row">Rebond <output id="o-bounce"></output></span><input type="range" id="bounce" min="0" max="0.6" step="0.05" value="0.25"></label>
-    <label><span class="row">Courbure <output id="o-curve"></output></span><input type="range" id="curve" min="0" max="100" step="5" value="60"></label>
-    <label><span class="row">Flou de mouvement <output id="o-blur"></output></span><input type="range" id="blur" min="0" max="3" step="0.1" value="0.8"></label>
-    <label><span class="row">Délai avant retournement <output id="o-delay"></output></span><input type="range" id="delay" min="0" max="1200" step="50" value="350"></label>
+    <label><span class="row">Durée <output id="o-dur"></output></span><input type="range" id="dur" min="300" max="1800" step="50" value="500"></label>
+    <label><span class="row">Rebond <output id="o-bounce"></output></span><input type="range" id="bounce" min="0" max="0.6" step="0.05" value="0.4"></label>
+    <label><span class="row">Courbure <output id="o-curve"></output></span><input type="range" id="curve" min="0" max="100" step="5" value="20"></label>
+    <label><span class="row">Flou de mouvement <output id="o-blur"></output></span><input type="range" id="blur" min="0" max="3" step="0.1" value="1.5"></label>
+    <label><span class="row">Délai avant retournement <output id="o-delay"></output></span><input type="range" id="delay" min="0" max="1200" step="50" value="150"></label>
+    <label><span class="row">Décalage par lettre <output id="o-stagger"></output></span><input type="range" id="stagger" min="0" max="40" step="1" value="14"></label>
+    <label><span class="row">Déplacement des lettres <output id="o-lift"></output></span><input type="range" id="lift" min="0" max="100" step="5" value="45"></label>
+    <label class="check"><input type="checkbox" id="letters" checked> Lettres en cascade</label>
     <label class="check"><input type="checkbox" id="hover" checked> Rejouer au survol</label>
   </form>
 
@@ -129,6 +133,8 @@ code{font-size:13px}
     S.mode = document.querySelector('input[name=mode]:checked').value;
     S.dur = +$('dur').value; S.bounce = +$('bounce').value; S.curve = +$('curve').value;
     S.blur = +$('blur').value; S.delay = +$('delay').value; S.hover = $('hover').checked;
+    S.stagger = +$('stagger').value; S.lift = +$('lift').value; S.letters = $('letters').checked;
+    $('o-stagger').textContent = S.stagger + ' ms'; $('o-lift').textContent = S.lift + ' %';
     $('o-dur').textContent = S.dur + ' ms'; $('o-bounce').textContent = Math.round(S.bounce * 100) + ' %';
     $('o-curve').textContent = S.curve + ' %'; $('o-blur').textContent = S.blur.toFixed(1) + ' px'; $('o-delay').textContent = S.delay + ' ms';
     $('hint').hidden = !S.hover;
@@ -154,8 +160,10 @@ code{font-size:13px}
   function build(el) {
     const fr = el.textContent.trim(), ko = el.dataset.ko;
     el.setAttribute('aria-label', fr);
-    el.innerHTML = `<span class="drum"><span class="face ko" lang="ko" aria-hidden="true"><i>${esc(ko)}</i><b class="shade"></b></span><span class="face fr" aria-hidden="true"><i>${esc(fr)}</i><b class="shade"></b></span></span>`;
+    const chars = (t) => Array.from(t).map((c) => `<span class="ch">${esc(c)}</span>`).join('');
+    el.innerHTML = `<span class="drum"><span class="face ko" lang="ko" aria-hidden="true"><i>${chars(ko)}</i><b class="shade"></b></span><span class="face fr" aria-hidden="true"><i>${chars(fr)}</i><b class="shade"></b></span></span>`;
     const L = { el, drum: el.querySelector('.drum'), ko: el.querySelector('.ko'), fr: el.querySelector('.fr'), side: 'ko', anims: [] };
+    L.koCh = [...L.ko.querySelectorAll('.ch')]; L.frCh = [...L.fr.querySelectorAll('.ch')];
     labels.push(L); layout(L, L.side); return L;
   }
   const geo = (L) => {
@@ -173,6 +181,7 @@ code{font-size:13px}
     L.drum.style.transform = `translateZ(${-g.r}px) rotateX(${side === 'fr' ? g.end : 0}deg)`;
     L.el.style.width = (side === 'fr' ? g.wFr : g.wKo) + 'px';
     for (const f of [L.ko, L.fr]) { f.style.filter = ''; f.lastChild.style.opacity = ''; }
+    for (const c of [...L.koCh, ...L.frCh]) { c.style.opacity = ''; c.style.transform = ''; }
     L.side = side;
   }
   function roll(L, side, delay = 0) {
@@ -191,8 +200,25 @@ code{font-size:13px}
       ...(S.blur ? [L.ko, L.fr].map((f) => f.animate(
         [{ filter: 'blur(0px)' }, { filter: `blur(${S.blur}px)`, offset: 0.35 }, { filter: 'blur(0px)' }],
         { duration: S.dur * 0.55, delay, easing: 'ease-out' })) : []),
+      ...(S.letters ? letters(L, side, delay) : []),
     ];
     L.side = side;
+  }
+
+  // Cascade : décalage par lettre, plafonné pour que les longues étiquettes ne traînent pas
+  function letters(L, side, delay) {
+    const out = side === 'fr' ? L.koCh : L.frCh, inc = side === 'fr' ? L.frCh : L.koCh;
+    const y = (S.lift / 100) + 'em', step = (n) => Math.min(S.stagger, (S.dur * 0.5) / Math.max(1, n));
+    const so = step(out.length), si = step(inc.length), d = S.dur * 0.5;
+    const a = [];
+    out.forEach((c, i) => a.push(c.animate(
+      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: `translateY(-${y})` }],
+      { duration: d, delay: delay + i * so, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'both' })));
+    // l'arrivée démarre quand la nouvelle face commence à se montrer
+    inc.forEach((c, i) => a.push(c.animate(
+      [{ opacity: 0, transform: `translateY(-${y})` }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: d * 1.2, delay: delay + S.dur * 0.22 + i * si, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' })));
+    return a;
   }
 
   read();
