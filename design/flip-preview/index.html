@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étiquettes coréennes, essai de retournement</title>
+<meta name="claude:search" content="Banc d'essai d'une animation d'étiquette : le label s'affiche en coréen puis s'enroule vers l'arrière comme un cylindre pour révéler le français. Réglages de durée, rebond, courbure, flou et délai, rejouables au clic, au survol et au défilement. Ressemble à un effet de texte qui roule au survol d'un bouton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Noto+Sans+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#171717,#f2f2f2);--mute:light-dark(rgba(23,23,23,.6),rgba(242,242,242,.6));--line:light-dark(#e6e6e6,#2a2a2a);--stage:light-dark(#f4f4f4,#1b1b1b);--lime:#bfff4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.04em;font-weight:500;margin:0 0 10px}
+h2{font-size:24px;line-height:1.1;letter-spacing:-.03em;font-weight:500;margin:0 0 6px}
+p{margin:0;color:var(--mute);max-width:64ch}
+
+/* Scène principale */
+.stage{margin-top:28px;background:light-dark(#fff,#1b1b1b);border:1px solid var(--line);border-radius:16px;min-height:min(52vh,460px);display:grid;place-items:center;padding:48px 16px;position:relative}
+.stage .lbl{font-size:clamp(22px,4.2vw,44px)}
+.stage-bar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mute)}
+
+button,.seg label{font:inherit}
+.btn{border:0;border-radius:4px;background:var(--lime);color:rgba(53,68,26,.9);font-size:14px;font-weight:500;padding:12px 16px;min-height:44px;cursor:pointer;text-transform:uppercase}
+.btn:focus-visible,input:focus-visible+span,.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Réglages */
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 28px;margin-top:24px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctrl label{display:grid;gap:6px;font-size:14px}
+.ctrl .row{display:flex;justify-content:space-between;gap:8px}
+.ctrl output{color:var(--mute);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:4px;background:var(--stage);font-size:14px;cursor:pointer}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.check{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+
+/* Liste au défilement */
+.list{margin-top:56px}
+.list header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.sec{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:16px;align-items:center;padding:40px 0;border-bottom:1px solid var(--line)}
+.sec small{color:var(--mute);font-size:14px}
+.sec .lbl{font-size:12px}
+.note{margin-top:20px;font-size:14px}
+code{font-size:13px}
+
+/* ---------- Étiquette ---------- */
+.lbl{--c:#f7f7f7;--t:rgba(23,23,23,.6);position:relative;display:inline-block;vertical-align:middle;height:2.3em;font-weight:500;text-transform:uppercase;white-space:nowrap;letter-spacing:0;line-height:1.3}
+.lbl .drum{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.lbl .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--c);color:var(--t);border-radius:.334em;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.lbl .face i{font-style:normal;display:inline-block;flex:none;padding:0 .667em}
+.lbl .ko i{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:600;letter-spacing:-.01em}
+.lbl .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.lbl--orange{--c:#ff9958;--t:rgba(84,47,24,.8)}.lbl--coral{--c:#fd7d65;--t:rgba(66,28,20,.8)}.lbl--mint{--c:#53ffbd;--t:#206b4e}.lbl--lime{--c:#bfff4d;--t:rgba(53,68,26,.8)}.lbl--pink{--c:#ff7bae;--t:#591d35}
+@media (prefers-reduced-motion:reduce){.lbl .ko{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Étiquettes coréennes</h1>
+  <p>L’étiquette arrive en coréen, puis s’enroule vers l’arrière pour révéler le français. Réglez le mouvement ci-dessous : tout se rejoue en direct.</p>
+
+  <section class="stage" aria-label="Démonstration">
+    <span class="lbl" id="hero" data-ko="콘셉트와 존재 이유">Le concept et sa raison d’être</span>
+    <div class="stage-bar">
+      <button class="btn" id="replay" type="button">Rejouer</button>
+      <span class="hint" id="hint">Survolez l’étiquette pour la faire rouler</span>
+    </div>
+  </section>
+
+  <form class="ctrl" id="ctrl" onsubmit="return false">
+    <div>
+      <div style="font-size:14px;margin-bottom:6px">Mouvement</div>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="drum" checked><span>Rouleau (90°)</span></label>
+        <label><input type="radio" name="mode" value="card"><span>Carte (180°)</span></label>
+      </div>
+    </div>
+    <label><span class="row">Durée <output id="o-dur"></output></span><input type="range" id="dur" min="300" max="1800" step="50" value="850"></label>
+    <label><span class="row">Rebond <output id="o-bounce"></output></span><input type="range" id="bounce" min="0" max="0.6" step="0.05" value="0.25"></label>
+    <label><span class="row">Courbure <output id="o-curve"></output></span><input type="range" id="curve" min="0" max="100" step="5" value="60"></label>
+    <label><span class="row">Flou de mouvement <output id="o-blur"></output></span><input type="range" id="blur" min="0" max="3" step="0.1" value="0.8"></label>
+    <label><span class="row">Délai avant retournement <output id="o-delay"></output></span><input type="range" id="delay" min="0" max="1200" step="50" value="350"></label>
+    <label class="check"><input type="checkbox" id="hover" checked> Rejouer au survol</label>
+  </form>
+
+  <section class="list" aria-label="Toutes les étiquettes du site">
+    <header>
+      <div>
+        <h2>Toutes les étiquettes, à taille réelle</h2>
+        <p>Chacune se retourne quand elle entre à l’écran, comme sur le site.</p>
+      </div>
+      <button class="btn" id="replayAll" type="button">Rejouer la liste</button>
+    </header>
+    <div id="rows"></div>
+    <p class="note">Traductions coréennes proposées, à faire relire par un locuteur natif avant la mise en ligne.</p>
+  </section>
+</main>
+
+<script>
+{
+  const SECTIONS = [
+    ['Introduction', 'Qu’est ce que le MICI Challenge ?', 'MICI 챌린지란?', ''],
+    ['Concept', 'Le concept et sa raison d’être', '콘셉트와 존재 이유', ''],
+    ['Concept, encart', 'Arguments & discussions', '논거와 토론', 'orange'],
+    ['Édition 2026', 'L’édition 2026', '2026 에디션', 'coral'],
+    ['Expérience', 'Écouter des regards différents', '다양한 시선에 귀 기울이기', 'mint'],
+    ['Expérience', 'Suivre la confrontation des idées', '생각의 대결 지켜보기', 'mint'],
+    ['Expérience', 'Prendre part aux échanges', '토론에 참여하기', 'mint'],
+    ['Celltrion', 'L’initiative Celltrion', '셀트리온 이니셔티브', 'lime'],
+    ['Inscription', 'Prochaine édition', '다음 에디션', 'orange'],
+    ['FAQ', 'Foire aux questions', '자주 묻는 질문', 'pink'],
+  ];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('rows').innerHTML = SECTIONS.map(([name, fr, ko, mod]) =>
+    `<div class="sec"><small>${esc(name)}</small><div><span class="lbl${mod ? ' lbl--' + mod : ''}" data-ko="${esc(ko)}">${esc(fr)}</span></div></div>`).join('');
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const S = {};
+  const read = () => {
+    S.mode = document.querySelector('input[name=mode]:checked').value;
+    S.dur = +$('dur').value; S.bounce = +$('bounce').value; S.curve = +$('curve').value;
+    S.blur = +$('blur').value; S.delay = +$('delay').value; S.hover = $('hover').checked;
+    $('o-dur').textContent = S.dur + ' ms'; $('o-bounce').textContent = Math.round(S.bounce * 100) + ' %';
+    $('o-curve').textContent = S.curve + ' %'; $('o-blur').textContent = S.blur.toFixed(1) + ' px'; $('o-delay').textContent = S.delay + ' ms';
+    $('hint').hidden = !S.hover;
+  };
+
+  // Ressort (amortissement 1 - rebond) échantillonné en courbe linear() : mouvement continu, sans à-coup à l'arrivée.
+  const LINEAR_OK = CSS.supports('animation-timing-function', 'linear(0, 1)');
+  function spring(bounce) {
+    if (!LINEAR_OK) return bounce > 0.05 ? 'cubic-bezier(.34,1.4,.5,1)' : 'cubic-bezier(.22,1,.36,1)';
+    const z = 1 - bounce, w = 2 * Math.PI, pts = [];
+    for (let i = 0; i <= 64; i++) {
+      const t = (i / 64) * 1.15; let x;
+      if (z >= 1) x = 1 - Math.exp(-w * t) * (1 + w * t);
+      else { const wd = w * Math.sqrt(1 - z * z); x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+      pts.push(+x.toFixed(4));
+    }
+    pts[pts.length - 1] = 1;
+    return `linear(${pts.join(', ')})`;
+  }
+
+  // Étiquette : deux faces sur un rouleau (ou une carte), la largeur passe de l'une à l'autre.
+  const labels = [];
+  function build(el) {
+    const fr = el.textContent.trim(), ko = el.dataset.ko;
+    el.setAttribute('aria-label', fr);
+    el.innerHTML = `<span class="drum"><span class="face ko" lang="ko" aria-hidden="true"><i>${esc(ko)}</i><b class="shade"></b></span><span class="face fr" aria-hidden="true"><i>${esc(fr)}</i><b class="shade"></b></span></span>`;
+    const L = { el, drum: el.querySelector('.drum'), ko: el.querySelector('.ko'), fr: el.querySelector('.fr'), side: 'ko', anims: [] };
+    labels.push(L); layout(L, L.side); return L;
+  }
+  const geo = (L) => {
+    const h = L.el.offsetHeight, r = S.mode === 'drum' ? h / 2 : 0;
+    return { h, r, end: S.mode === 'drum' ? 90 : 180, wKo: L.ko.firstChild.offsetWidth, wFr: L.fr.firstChild.offsetWidth };
+  };
+  // pose sans animation : géométrie, perspective, face visible
+  function layout(L, side) {
+    L.anims.forEach((a) => a.cancel()); L.anims = [];
+    const g = geo(L);
+    // courbure : perspective courte = rouleau très galbé ; longue = presque à plat
+    L.el.style.perspective = (g.h * (14 - S.curve / 100 * 12)).toFixed(1) + 'px';
+    L.ko.style.transform = `rotateX(0deg) translateZ(${g.r || 0.5}px)`;
+    L.fr.style.transform = S.mode === 'drum' ? `rotateX(-90deg) translateZ(${g.r}px)` : `rotateX(180deg) translateZ(0.5px)`;
+    L.drum.style.transform = `translateZ(${-g.r}px) rotateX(${side === 'fr' ? g.end : 0}deg)`;
+    L.el.style.width = (side === 'fr' ? g.wFr : g.wKo) + 'px';
+    for (const f of [L.ko, L.fr]) { f.style.filter = ''; f.lastChild.style.opacity = ''; }
+    L.side = side;
+  }
+  function roll(L, side, delay = 0) {
+    if (reduced) return layout(L, 'fr');
+    const g = geo(L), ease = spring(S.bounce), dur = S.dur * 1.15;
+    // repart de la position en cours si une animation est interrompue
+    L.anims.forEach((a) => { try { a.commitStyles(); } catch {} a.cancel(); });
+    const o = { duration: dur, delay, easing: ease, fill: 'forwards' };
+    const to = side === 'fr' ? g.end : 0;
+    const darkKo = side === 'fr' ? 0.35 : 0, darkFr = side === 'fr' ? 0 : 0.35;
+    L.anims = [
+      L.drum.animate([{ transform: `translateZ(${-g.r}px) rotateX(${to}deg)` }], o),
+      L.el.animate([{ width: (side === 'fr' ? g.wFr : g.wKo) + 'px' }], o),
+      L.ko.lastChild.animate([{ opacity: darkKo }], o),
+      L.fr.lastChild.animate([{ opacity: darkFr }], o),
+      ...(S.blur ? [L.ko, L.fr].map((f) => f.animate(
+        [{ filter: 'blur(0px)' }, { filter: `blur(${S.blur}px)`, offset: 0.35 }, { filter: 'blur(0px)' }],
+        { duration: S.dur * 0.55, delay, easing: 'ease-out' })) : []),
+    ];
+    L.side = side;
+  }
+
+  read();
+  document.fonts.ready.then(() => {
+    const hero = build($('hero'));
+    const rows = [...document.querySelectorAll('#rows .lbl')].map(build);
+
+    const play = () => { layout(hero, 'ko'); roll(hero, 'fr', S.delay); };
+    play();
+    $('replay').addEventListener('click', play);
+    // survol : retour au coréen, puis au français en sortant
+    hero.el.addEventListener('pointerenter', () => { if (S.hover) roll(hero, 'ko'); });
+    hero.el.addEventListener('pointerleave', () => { if (S.hover) roll(hero, 'fr'); });
+
+    // liste : retournement à l'entrée dans l'écran
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const L = rows.find((r) => r.el === e.target);
+        if (e.isIntersecting && L.side === 'ko') roll(L, 'fr', S.delay);
+      }
+    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+    rows.forEach((L) => io.observe(L.el));
+    const replayAll = () => {
+      rows.forEach((L) => { io.unobserve(L.el); layout(L, 'ko'); });
+      requestAnimationFrame(() => rows.forEach((L) => io.observe(L.el)));
+    };
+    $('replayAll').addEventListener('click', replayAll);
+    rows.forEach((L) => L.el.addEventListener('pointerenter', () => { if (S.hover) roll(L, 'ko'); }));
+    rows.forEach((L) => L.el.addEventListener('pointerleave', () => { if (S.hover) roll(L, 'fr'); }));
+
+    // chaque réglage rejoue la démonstration
+    $('ctrl').addEventListener('input', () => {
+      read();
+      [hero, ...rows].forEach((L) => layout(L, L === hero ? L.side : L.side));
+      play();
+    });
+  });
+}
+</script>
+</body>
+</html>
