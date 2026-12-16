@@ -519,7 +519,8 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   const purple = new THREE.PointLight('#8f5cff', 7, 7, 2); purple.position.set(0, 4.3, -0.9); world.add(only('studio', purple));
   const studioDeskA = place(studioDesk(2.7, led.SA, 'teamA', 'deskA'), -3.15, 0.65, 0.95);
   const studioDeskB = place(studioDesk(2.7, led.SB, 'teamB', 'deskB'), 3.15, 0.65, -0.95);
-  const studioDeskC = place(studioDesk(2.4, led.SC, 'summary', 'lectern', { hex: true }), 0, -2.45, 0);
+  // pupitre central : résumé de l'édition, ou troisième équipe quand l'édition en compte trois (voir centre)
+  const studioDeskC = place(studioDesk(2.4, led.SC, 'deskC', 'lectern', { hex: true }), 0, -2.45, 0);
   const scrA = place(studioScreen('A'), -4.75, -0.5, 0.92), scrB = place(studioScreen('B'), 4.75, -0.5, -0.92);
   only('studio',
     studioDeskA, studioDeskB, studioDeskC, scrA, scrB, detail(rig),
@@ -567,6 +568,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
 
   /* ---------- Édition : repeint les écrans et reteinte les LEDs ---------- */
   let edition = EDITIONS[startEdition] ? +startEdition : DEFAULT_EDITION, dirty = true; // dirty : impose un rendu complet à la prochaine image
+  let centre = 'summary'; // action du pupitre central du décor studio : 'summary', ou 'teamC' pour une édition à trois équipes
   const artOf = (y) => Object.values(EDITIONS[y].art || {});
   const col = new THREE.Color();
   function applyEdition() {
@@ -582,7 +584,9 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     // studio : sol noir brillant, projecteurs du gril allumés
     M.floor.color.set(studio ? '#2a292e' : '#cbc6bd');
     for (const m of spotLens) m.emissive.setScalar(studio ? 2.2 : 0);
-    HS = studio ? HS_STUDIO : HS_NEW; VIEWS = studio ? { ...VIEWS_NEW, ...VIEWS_STUDIO } : VIEWS_NEW;
+    const three = studio && !!ed.teamC; centre = three ? 'teamC' : 'summary';
+    HS = three ? HS_STUDIO3 : studio ? HS_STUDIO : HS_NEW;
+    VIEWS = three ? { ...VIEWS_NEW, ...VIEWS_STUDIO, ...VIEWS_STUDIO3 } : studio ? { ...VIEWS_NEW, ...VIEWS_STUDIO } : VIEWS_NEW;
     if (ed.art) for (const k of ['deskA', 'deskB', 'lectern']) { const im = artImage(ed.art[k]); if (im) { art(k).image = im; art(k).needsUpdate = true; } }
     const tint = (pair, hex, wFace, wSide, k) => {
       pair[0].emissive.set(hex).lerp(col.set('#ffffff'), wFace).multiplyScalar(k);
@@ -593,7 +597,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     tint(led.L, ed.teamA.color, 0.42, 0.06, 0.9); tint(led.R, right, 0.42, 0.06, 0.9); tint(led.RT, ed.teamB.color, 0.32, 0.03, 0.95);
     tint(led.coolL, ed.teamA.color, 0.78, 0.45, 0.85); tint(led.coolR, right, 0.78, 0.45, 0.85);
     // liserés des pupitres studio : presque blancs, à peine teintés
-    tint(led.SA, ed.teamA.color, 0.8, 0.6, 1.05); tint(led.SB, ed.teamB.color, 0.8, 0.6, 1.05); tint(led.SC, ed.accent || '#a78bfa', 0.75, 0.5, 1.05);
+    tint(led.SA, ed.teamA.color, 0.8, 0.6, 1.05); tint(led.SB, ed.teamB.color, 0.8, 0.6, 1.05); tint(led.SC, ed.teamC?.color || ed.accent || '#a78bfa', 0.75, 0.5, 1.05);
     glow.A1.color.set(ed.teamA.color); glow.A2.color.set(right); glow.B1.color.set(ed.teamB.color);
     if (studio) for (const l of [glow.A1, glow.A2, glow.B1]) l.color.set(ed.accent || '#a78bfa').lerp(col.set('#ffffff'), 0.35); // studio : ambiance violette
     // l'environnement de reflets se capture plateau allumé
@@ -669,6 +673,11 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     teamA: { pos: V(0.3, 1.75, 5.0), target: V(-3.7, 1.35, -0.1) },
     teamB: { pos: V(-0.3, 1.75, 5.0), target: V(3.7, 1.35, -0.1) },
   };
+  // studio à trois équipes : la troisième occupe le pupitre central, le résumé montre le plateau entier
+  const VIEWS_STUDIO3 = {
+    teamC: VIEWS_NEW.summary,
+    summary: { pos: V(1.9, 4.3, 7.4), target: V(1.9, 0.5, -1.3) }, // plateau entier, décalé à gauche du panneau
+  };
   let VIEWS = VIEWS_NEW;
   let fly = null, focus = 'home';
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -702,7 +711,8 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   function pick() {
     needPick = false; ray.setFromCamera(ptr, camera);
     const shown = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
-    const hit = ray.intersectObjects(pickables, false).find((h) => shown(h.object)), name = hit ? hit.object.userData.action : null;
+    const hit = ray.intersectObjects(pickables, false).find((h) => shown(h.object));
+    let name = hit ? hit.object.userData.action : null; if (name === 'deskC') name = centre;
     if (name === hovered) return;
     hovered = name; canvas.style.cursor = name ? 'pointer' : ''; onHover?.(name);
   }
@@ -716,6 +726,8 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     summary: V(0, 0.06, -1.75),
   };
   const HS_STUDIO = { ...HS_NEW, teamA: scrA.localToWorld(V(0, 1.2, 0.05)), teamB: scrB.localToWorld(V(0, 1.2, 0.05)), summary: V(0, 0.06, -1.6) };
+  // trois équipes : le bouton de l'équipe centrale au-dessus de son pupitre, celui du résumé reste au sol devant
+  const HS_STUDIO3 = { ...HS_STUDIO, teamC: V(0, 1.45, -2.45) };
   let HS = HS_NEW;
   const v3 = new THREE.Vector3();
   function projectHotspots() {
@@ -760,7 +772,8 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     if (needPick) pick();
     const active = hovered || extHover;
     for (const k in actionMats) {
-      const d = ((active === k ? 1 : 0) - (hl[k] || 0)) * (1 - Math.exp(-dt * 10));
+      const on = active === k || (k === 'deskC' && active === centre);
+      const d = ((on ? 1 : 0) - (hl[k] || 0)) * (1 - Math.exp(-dt * 10));
       hl[k] = (hl[k] || 0) + d; if (Math.abs(d) > 1e-3) busy = true;
     }
     if (busy) {
