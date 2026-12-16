@@ -494,15 +494,17 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     const g = new THREE.Group(), Ht = 2.75, R = 0.43;
     g.add(shadow(mesh(trussGeo(Ht), M.truss)), shadow(mesh(new THREE.BoxGeometry(0.5, 0.02, 0.5), M.black, 0, 0.01, 0)));
     g.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, Ht - 0.1, 8), M.ledWhite, 0, Ht / 2, 0)); // tube LED dans le truss
-    const lamp = new THREE.Group(); lamp.position.set(0, 2.38, 0.2);
+    // la lampe est posée devant la face avant du truss (membrures en z = ±0.145, r = 0.02) : coque arrière en z = -0.082 locale
+    const LZ = 0.3, lamp = new THREE.Group(); lamp.position.set(0, 2.38, LZ);
     const prof = []; for (let i = 0; i <= 16; i++) { const t = i / 16; prof.push(new THREE.Vector2(0.15 + t * (R - 0.15), t * t * 0.07)); }
     const dish = mesh(new THREE.LatheGeometry(prof, 48), lampMat); dish.rotation.x = Math.PI / 2; dish.position.z = -0.07; lamp.add(dish);
     const back = mesh(new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p.x + 0.004, p.y - 0.012)), 48), M.black); back.rotation.x = Math.PI / 2; back.position.z = -0.07; lamp.add(back);
     const eye = mesh(new THREE.SphereGeometry(0.155, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.black); eye.rotation.x = Math.PI / 2; eye.scale.set(1, 0.5, 1); eye.position.z = -0.07; lamp.add(eye);
     const rim = mesh(new THREE.TorusGeometry(R + 0.006, 0.012, 8, 48), M.black, 0, 0, 0); lamp.add(rim);
-    lamp.add(mesh(new THREE.BoxGeometry(0.05, 0.05, 0.3), M.black, 0, 0, -0.25));
+    lamp.add(mesh(new THREE.BoxGeometry(0.05, 0.05, 0.06), M.black, 0, 0, -0.11)); // bras jusqu'au collier
     g.add(lamp);
-    const pl = new THREE.PointLight('#ff9a3c', 2.2, 3.2, 2); pl.position.set(0, 2.38, 0.6); g.add(pl); lampGlows.push(pl);
+    g.add(mesh(new THREE.BoxGeometry(0.4, 0.05, 0.04), M.black, 0, 2.38, 0.187)); // collier serré sur les deux membrures avant
+    const pl = new THREE.PointLight('#ff9a3c', 2.2, 3.2, 2); pl.position.set(0, 2.38, LZ + 0.4); g.add(pl); lampGlows.push(pl);
     return g;
   }
   const ledTube = (h) => {
