@@ -6,7 +6,7 @@ import { onFrame } from './ticker.js';
 
 export const lenis = matchMedia('(prefers-reduced-motion: reduce)').matches
   ? null
-  : new Lenis({ lerp: 0.12 }); // lerp : 0,1 = défaut Lenis ; plus haut = plus direct
+  : new Lenis({ lerp: 0.16 }); // lerp : 0,1 = défaut Lenis ; plus haut = plus direct
 
 // Lenis tourne sur la boucle partagée, et seulement pendant un défilement : il se réveille
 // à la molette, au clavier ou au toucher, puis se rendort une fois la position atteinte.

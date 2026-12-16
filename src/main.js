@@ -35,7 +35,8 @@ year = hashYear(location.hash) ?? year;
 
 function setHotspots(pos) {
   for (const [k, el] of Object.entries(hs)) {
-    const p = pos[k]; if (!p) continue;
+    // pas de position : rien à montrer sur ce plateau (équipe centrale d'une édition à deux équipes)
+    const p = pos[k]; el.hidden = !p; if (!p) { el.classList.remove('is-on'); continue; }
     el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
     el.classList.toggle('is-on', p.visible && !open);
   }
@@ -98,7 +99,7 @@ function act(name) {
     if (/\.(mp4|webm)(\?|$)/i.test(ed.teaser || '')) unmountPlayer = mountPlayer(teaserFrame, { src: ed.teaser, poster: ed.poster, year: ed.year, theme: ed.theme });
     else teaserFrame.innerHTML = teaserHTML(ed);
     teaser.hidden = false; requestAnimationFrame(() => teaser.classList.add('is-open')); $('#teaserClose').focus(); return; }
-  panelBody.innerHTML = name === 'summary' ? summaryHTML(ed) : teamHTML(ed, name === 'teamA' ? ed.teamA : ed.teamB);
+  panelBody.innerHTML = name === 'summary' ? summaryHTML(ed) : teamHTML(ed, ed[name] || ed.teamA);
   panel.dataset.side = name === 'teamB' ? 'left' : 'right';
   panel.classList.toggle('stage-panel--wide', name === 'summary' && !!ed.debates?.length);
   panel.hidden = false; requestAnimationFrame(() => panel.classList.add('is-open'));
