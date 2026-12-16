@@ -40,6 +40,9 @@ export function prepareFlip(el) {
   const width = (face) => face.firstChild.offsetWidth + 'px';
   const fit = () => {
     el.style.width = width(L.ko);
+    // zone de survol fixe, à la largeur de la face la plus longue : sinon, curseur posé au bout de l'étiquette,
+    // le passage à la face plus courte le laisse dehors, le retour l'y remet, et l'étiquette tourne en boucle
+    el.style.setProperty('--pill-hit', Math.max(L.ko.firstChild.offsetWidth, L.fr.firstChild.offsetWidth) + 'px');
     el.style.perspective = (el.offsetHeight * (14 - S.curve * 12)).toFixed(1) + 'px'; // perspective longue : carte peu déformée
   };
   fit();

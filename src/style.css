@@ -66,6 +66,7 @@ h1,h2,h3,p,figure { margin: 0; }
 /* Étiquette bilingue (src/labelflip.js) : deux faces sur une carte qui se retourne vers l'arrière.
    L'étiquette devient transparente, sa couleur passe aux faces ; le texte est découpé en lettres. */
 .pill.is-flip { position: relative; display: inline-block; height: calc(1.3em + 12px); padding: 0; background: transparent; }
+.pill.is-flip::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--pill-hit, 100%); } /* zone de survol stable (src/labelflip.js) */
 .pill__drum { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
 .pill__face {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
