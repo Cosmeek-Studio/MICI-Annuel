@@ -22,14 +22,15 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Le déployer sur `https://mici-challenge.sanity.studio` avec `cd studio && npm install && npm run deploy`.
   - Il contient :
     - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
-      - « Édition à venir » : teaser de la prochaine édition, dans sa direction artistique (Figma « P3 · Teaser 2027 — Compte à rebours », nœud `2364:3`). Étiquette, titre, texte, bouton, affiche des deux équipes, libellé du compte à rebours et infos pratiques (3 au plus, avec la couleur du repère). Le champ « Jour J » sert au compte à rebours « J-… » : écrit au build, puis recalculé dans le navigateur au jour du visiteur (heure de Paris), il n'exige donc pas de republier chaque jour.
+      - « Édition à venir » : bandeau condensé de la prochaine édition (Figma « Piste B — Bandeau condensé », nœud `2422:458`) : compte à rebours sur fond jaune, annonce sur fond noir, infos pratiques et bouton vers le formulaire d'inscription. Étiquette, titre (deux lignes au plus), texte, bouton, libellé du compte à rebours, affiche des deux équipes et infos pratiques (3 au plus, avec la couleur du repère). Le champ « Jour J » sert au compte à rebours « J-… » : écrit au build, puis recalculé dans le navigateur au jour du visiteur (heure de Paris), il n'exige donc pas de republier chaque jour.
+      - « Inscription à l'édition » : formulaire d'inscription (Figma « Section / Inscription édition », nœud `2422:621`), placé après la galerie. Étiquette, titre, texte, libellé et texte d'exemple de chaque champ, liste des spécialités, cases à cocher et mentions sur le traitement des données (texte enrichi : gras et liens typés), bouton et message de confirmation. Le visuel de gauche (affiche, infos pratiques, compte à rebours) reprend « Édition à venir » : rien à ressaisir.
       - « Étiquette en coréen » : l'étiquette s'affiche d'abord en coréen, puis se retourne vers l'arrière pour révéler le français quand la section apparaît. Laissé vide : étiquette fixe, en français. Pour l'instant, seule la section « Concept » l'utilise.
     - **Éditions** : thème, date, équipes (deux, ou trois pour le décor « studio »), résumé, rappel des débats, best-of (lien vers une vidéo hébergée hors du CMS, image d'attente) et visuels du plateau.
     - **Intervenants** : nom, spécialité, ville, portrait par défaut (galerie) et **portraits par édition**.
       - Le portrait change d'une édition à l'autre pour suivre sa direction artistique. Le panneau « Les intervenants » d'une édition affiche celui de l'année, à défaut le portrait par défaut, sinon les initiales sur la couleur de l'équipe.
     - **Cartes de galerie**.
     - **Réglages** : bandeau, menu, référencement (URL du site, indexation, favicons), pied de page, page 404, protection par mot de passe.
-    - **Inscriptions** : adresses laissées dans le formulaire « Inscription » (lecture seule ; suppression possible pour une demande d'effacement).
+    - **Inscriptions** : personnes inscrites par le formulaire « Inscription » (nom, prénom, spécialité, e-mail, code postal, téléphone, consentements ; lecture seule, suppression possible pour une demande d'effacement). Les plus anciennes, issues de la liste d'envoi, n'ont que l'adresse.
     - **Formulaire d'inscription** : adresses à prévenir à chaque nouvelle inscription.
 - **Au build**, `content/vite-plugin.js` interroge Sanity (`content/query.js`, une seule requête GROQ) et remplace les marqueurs `<!--@…-->` de `index.html` par le HTML généré (`content/render.js`).
   - Les images sont servies par le CDN Sanity, recadrées selon le point d'intérêt choisi dans le Studio.
@@ -40,6 +41,7 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Penser à `npm run content:pull` de temps en temps pour garder l'instantané à jour.
 - Variables facultatives : `SANITY_PROJECT_ID`, `SANITY_DATASET`.
 - **Liens** : un seul type (`cta`, `studio/schemaTypes/primitives/link.ts`). L'éditeur choisit une section, une édition, une page légale, une URL ou une adresse e-mail ; le site calcule l'adresse (`linkHref` dans `content/render.js`).
+  - Dans un texte enrichi (mentions du formulaire), un lien est une annotation `inlineLink` : la même cible que le bouton, sans libellé (le texte sélectionné en tient lieu), résolue par le même `linkHref`.
   - Un lien vers une édition (`#edition-2024`) ouvre le plateau sur cette année.
 - **Pages partagées** : bandeau, menu et pied de page viennent des Réglages sur toutes les pages (accueil, pages légales, 404).
 
@@ -49,8 +51,9 @@ Dans `studio/` :
 npx sanity migration run typed-links --no-dry-run     # anciens liens « href » -> liens typés
 npx sanity migration run site-defaults --no-dry-run   # menu, page 404, indexation et protection par défaut
 npx sanity migration run cover-2027 --no-dry-run      # « Édition à venir » : annonce 2026 -> teaser 2027 (écrase la section)
+npx sanity migration run signup-2027 --no-dry-run     # « Inscription » : liste d'envoi -> formulaire 2027 (écrase la section ; titre du bandeau sur deux lignes)
 ```
-Sans `--no-dry-run`, la commande montre les changements sans rien écrire. Tant qu'elles n'ont pas tourné, le site lit encore les anciens liens et un menu par défaut.
+Sans `--no-dry-run`, la commande montre les changements sans rien écrire. Tant qu'elles n'ont pas tourné, le site lit encore les anciens liens et un menu par défaut ; tant que `signup-2027` n'a pas tourné, le formulaire d'inscription s'affiche sans libellés. La liste des spécialités posée par `signup-2027` est une proposition, à valider.
 
 ### Republier à chaque publication dans le Studio (à faire une fois)
 1. **Vercel**, projet `mici-annuel` : Settings → Git → Deploy Hooks → créer un hook sur la branche de production, puis copier l'URL.
@@ -67,7 +70,8 @@ Sans `--no-dry-run`, la commande montre les changements sans rien écrire. Tant 
 
 ## Formulaire d'inscription
 `api/subscribe.js` est une fonction Vercel (`POST /api/subscribe`).
-- Elle enregistre l'adresse dans Sanity (document `subscription`), puis prévient les destinataires saisis dans le Studio.
+- Champs obligatoires : nom, prénom, spécialité (une de la liste du Studio), e-mail, et les cases « professionnel de santé » et « mentions légales ». Code postal (5 chiffres) et téléphone (rappel par sms) sont facultatifs. Le navigateur (`src/main.js`) vérifie les mêmes règles avant l'envoi.
+- Elle enregistre l'inscription dans Sanity (document `subscription`), puis prévient les destinataires saisis dans le Studio.
 - **Données personnelles** : le dataset est en lecture publique. Les inscriptions et les réglages du formulaire ont donc un identifiant à point (`inscription.<uuid>`, `private.formSettings`) : Sanity ne les sert qu'avec un jeton.
 - **Anti-spam** : champ piège invisible, délai minimal de saisie (2 s), 5 envois par adresse IP toutes les 10 minutes, doublons ignorés. Un robot reçoit une réponse « OK » sans que rien soit enregistré.
 - **Variables d'environnement** (Vercel → Settings → Environment Variables ; en local, `.env.local`) :

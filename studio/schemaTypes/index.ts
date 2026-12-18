@@ -1,5 +1,7 @@
 import {figure} from './objects/figure'
-import {cta} from './primitives/link'
+import {cta, inlineLink} from './primitives/link'
+import {richText} from './primitives/rich-text'
+import {formField} from './objects/form-field'
 import {team} from './objects/team'
 import {debate} from './objects/debate'
 import {faqItem} from './objects/faq-item'
@@ -17,4 +19,4 @@ export const SINGLETONS = ['home', 'settings', 'formSettings']
 export const SITE_CREATED = ['subscription']
 /** Identifiant du document unique de chaque singleton (privé si l'identifiant contient un point) */
 export const SINGLETON_IDS: Record<string, string> = {home: 'home', settings: 'settings', formSettings: 'private.formSettings'}
-export const schemaTypes = [figure, cta, team, debate, faqItem, experienceItem, settings, home, edition, speaker, galleryItem, subscription, formSettings]
+export const schemaTypes = [figure, cta, inlineLink, richText, formField, team, debate, faqItem, experienceItem, settings, home, edition, speaker, galleryItem, subscription, formSettings]

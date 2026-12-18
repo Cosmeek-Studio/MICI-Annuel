@@ -2,6 +2,9 @@
 const IMG = `_type, alt, crop, hotspot, asset->{_id, url, metadata{dimensions{width, height}, palette{dominant{background}}}}`;
 // Bouton (lien typé, studio/schemaTypes/primitives/link.ts) : la cible est résolue par linkHref (content/render.js).
 const LINK = `label, kind, section, "editionYear": edition->year, legal, url, email, href`;
+// Texte enrichi (studio/schemaTypes/primitives/rich-text.ts) : paragraphes, gras, liens typés.
+const RICH = `_type, _key, style, children[]{ _type, text, marks }, markDefs[]{ _key, _type, kind, section, "editionYear": edition->year, legal, url, email }`;
+const FIELD = `label, placeholder`;
 const SPEAKER = `name, role, city, portrait{${IMG}}`;
 // Intervenant d'une équipe : « photo » = son portrait pour cette édition, sinon son portrait par défaut.
 // Résolu ici, pas dans le rendu. Dans le filtre, ^ = l'intervenant, ^.^ = l'équipe, ^.^.^ = l'édition.
@@ -23,7 +26,11 @@ export const QUERY = /* groq */ `{
     cover{ pill, title, text, cta{${LINK}}, date, countdownLabel, matchLabel, teamA, versus, teamB, infos[]{ _key, label, value, marker } },
     experience{ pill, pillKo, title, text, items[]{ _key, label, labelKo, text, image{${IMG}} } },
     celltrion{ pill, pillKo, title, text, cta{${LINK}}, image{${IMG}} },
-    signup{ pill, pillKo, title, text, placeholder, button, success, image{${IMG}} },
+    signup{
+      pill, pillKo, title, text, button, success, notice[]{${RICH}},
+      fields{ lastName{${FIELD}}, firstName{${FIELD}}, specialty{${FIELD}}, specialties, email{${FIELD}}, postalCode{${FIELD}}, phone{${FIELD}}, phoneHint },
+      consents{ hcp[]{${RICH}}, terms[]{${RICH}}, optOut[]{${RICH}} }
+    },
     gallery[]->{ _id, categories, title, text, format, cta{${LINK}}, images[]{ _key, ${IMG} }, speaker->{${SPEAKER}} },
     faq{ pill, pillKo, items[]{ _key, question, answer }, image{${IMG}} }
   },
