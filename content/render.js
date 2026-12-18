@@ -519,7 +519,7 @@ function footer(s = {}) {
 }
 
 /* ---------- Données du plateau 3D (lues par src/stage/editions.js) ---------- */
-const ART = { wall: 2048, tvA: 1024, tvB: 1024, monitor: 1024, deskA: 2048, deskB: 2048, lecternArt: 1536, deskTV: 1024 };
+const ART = { wall: 2048, tvA: 1024, tvB: 1024, monitor: 1024, deskA: 2048, deskB: 2048, lecternArt: 1536, deskTV: 1024, deskTVA: 1024, deskTVB: 1024, deskTVC: 1024 };
 // Lien vidéo saisi dans le Studio -> adresse lisible par le lecteur ou par une iframe.
 // Dropbox : lien de partage -> fichier brut ; YouTube / Vimeo : page -> lecteur intégré.
 function videoSrc(url) {
@@ -550,9 +550,9 @@ function stageData(content) {
     editions[e.year] = {
       year: e.year, theme: e.theme || '', lectern: e.lectern?.length ? e.lectern : [e.theme || ''], date: e.date || String(e.year), time: e.time || '',
       teamA: team(e.teamA), teamB: team(e.teamB),
-      // troisième équipe (2022, 2023) : pupitre central du décor « studio ». Sans intervenant, ou sur un autre décor,
-      // elle est ignorée et le pupitre central garde le résumé de l'édition.
-      ...(e.teamC?.speakers?.length && e.set === 'studio' ? { teamC: team(e.teamC) } : {}),
+      // équipe centrale : troisième équipe (2022 à 2024) ou modération (2025, 2026). Elle prend le pupitre central ;
+      // sans intervenant, elle est ignorée et le pupitre central garde le résumé de l'édition.
+      ...(e.teamC?.speakers?.length ? { teamC: team(e.teamC) } : {}),
       teaser: videoSrc(e.teaserUrl || e.teaserFile), poster: e.teaserPoster?.asset ? imgUrl(e.teaserPoster, 1600) : '', summary: e.summary || '',
       debates: (e.debates || []).map((d) => ({ q: d.question, a: d.conclusion || '' })),
       set: e.set || 'classic', leds: { right: e.ledsRight || 'A' }, art,

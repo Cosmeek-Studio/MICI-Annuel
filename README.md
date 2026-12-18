@@ -25,7 +25,7 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
       - « Édition à venir » : bandeau condensé de la prochaine édition (Figma « Piste B — Bandeau condensé », nœud `2422:458`) : compte à rebours sur fond jaune, annonce sur fond noir, infos pratiques et bouton vers le formulaire d'inscription. Étiquette, titre (deux lignes au plus), texte, bouton, libellé du compte à rebours, affiche des deux équipes et infos pratiques (3 au plus, avec la couleur du repère). Le champ « Jour J » sert au compte à rebours « J-… » : écrit au build, puis recalculé dans le navigateur au jour du visiteur (heure de Paris), il n'exige donc pas de republier chaque jour.
       - « Inscription à l'édition » : formulaire d'inscription (Figma « Section / Inscription édition », nœud `2422:621`), placé après la galerie. Étiquette, titre, texte, libellé et texte d'exemple de chaque champ, liste des spécialités, cases à cocher et mentions sur le traitement des données (texte enrichi : gras et liens typés), bouton et message de confirmation. Le visuel de gauche (affiche, infos pratiques, compte à rebours) reprend « Édition à venir » : rien à ressaisir.
       - « Étiquette en coréen » : l'étiquette s'affiche d'abord en coréen, puis se retourne vers l'arrière pour révéler le français quand la section apparaît. Laissé vide : étiquette fixe, en français. Pour l'instant, seule la section « Concept » l'utilise.
-    - **Éditions** : thème, date, équipes (deux, ou trois pour le décor « studio »), résumé, rappel des débats, best-of (lien vers une vidéo hébergée hors du CMS, image d'attente) et visuels du plateau.
+    - **Éditions** : thème, date, équipes (deux, plus une équipe centrale ou la modération au pupitre central), résumé, rappel des débats, best-of (lien vers une vidéo hébergée hors du CMS, image d'attente) et visuels du plateau.
     - **Intervenants** : nom, spécialité, ville, portrait par défaut (galerie) et **portraits par édition**.
       - Le portrait change d'une édition à l'autre pour suivre sa direction artistique. Le panneau « Les intervenants » d'une édition affiche celui de l'année, à défaut le portrait par défaut, sinon les initiales sur la couleur de l'équipe.
     - **Cartes de galerie**.
@@ -121,13 +121,13 @@ Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, c
 - Éléments cliquables :
   - **mur LED** → best-of ;
   - **écrans / pupitres d'équipe** → intervenants ;
-  - **pupitre central** → résumé de l'édition (ou troisième équipe, voir plus bas).
+  - **pupitre central** → résumé de l'édition (ou équipe centrale, voir plus bas).
 - Onglets **EDITION 2022 → 2026** : le plateau s'éteint, change de décor, puis se rallume en cascade.
 - Trois décors (champ « Décor » de l'édition dans Sanity) :
   - `classic` (2026) : pupitres à moniteur encastré, écrans dessinés en code ;
   - `printed` (2025) : façades imprimées, visuels saisis dans l'édition, champs « Visuels du plateau » ;
-  - `studio` (2022 à 2024, plateau de ces années-là) : pupitres gris ouverts avec seulement une télé en façade et des liserés LED, grands écrans sur pied derrière chaque équipe, tours de truss à lampe cuivrée, tubes LED, gril en truss aux projecteurs allumés, sol noir. Mur et grands écrans : visuel « anticorps » dessiné en code, remplacé par les champs « Mur LED », « Écran sur pied — gauche / droite » ; télés des pupitres : « #MICI CHALLENGE / Celltrion », remplacé par le champ « Télés des pupitres ».
-- Édition à trois équipes (2022, 2023) : champ facultatif « Équipe centrale » (`teamC`), accepté seulement avec le décor `studio`. Elle prend le pupitre central (bouton « Les intervenants » au-dessus, liseré LED à sa couleur) ; le bouton « Résumé de l'édition » reste au sol devant et cadre le plateau entier. Sans équipe centrale, rien ne change.
+  - `studio` (2022 à 2024, plateau de ces années-là) : pupitres gris ouverts avec seulement une télé en façade et des liserés LED, grands écrans sur pied derrière chaque équipe, tours de truss à lampe cuivrée, tubes LED, gril en truss aux projecteurs allumés, sol noir. Mur et grands écrans : visuel « anticorps » dessiné en code, remplacé par les champs « Mur LED », « Écran sur pied — gauche / droite » ; télés des pupitres : « #MICI CHALLENGE / Celltrion », remplacé par le champ « Télés des pupitres » (les trois), ou pupitre par pupitre par « Télé du pupitre gauche / droit / central » (ex. visuel aux couleurs de chaque équipe).
+- Équipe centrale : champ facultatif « Équipe centrale ou modération » (`teamC`), sur tous les décors. Troisième équipe de 2022 à 2024, modérateur en 2025 et 2026 (nom d'équipe « Modération »). Elle prend le pupitre central (bouton « Les intervenants » au-dessus ; en décor `studio`, liseré LED à sa couleur) ; le bouton « Résumé de l'édition » reste au sol devant et cadre le plateau entier. Sans intervenant, rien ne change.
 - Repli sur le rendu statique si WebGL est indisponible.
 - Performances :
   - three.js est chargé à part, après la page ;

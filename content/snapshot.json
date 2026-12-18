@@ -6,6 +6,9 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "Le",
         "lancement"
@@ -16,17 +19,17 @@
       "set": "studio",
       "summary": "Résumé de l’édition 2022 à renseigner.",
       "teamA": {
-        "color": "#2f7674",
+        "color": "#493e8b",
         "label": "Équipe",
         "speakers": [
           {
-            "city": "Besançon",
-            "name": "Pr. Vuitton",
+            "city": "Montpellier",
+            "name": "Dr. Altwegg",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-87375a5d07e951d25f551408b6cb40c2575a5bcc-800x800-png",
+                "_id": "image-17f5e271ffa67480c1b269d9079bdf705f7d091d-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -34,17 +37,135 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#c79889"
+                      "background": "#b08d72"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/87375a5d07e951d25f551408b6cb40c2575a5bcc-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/17f5e271ffa67480c1b269d9079bdf705f7d091d-800x800.png"
               },
               "crop": null,
               "hotspot": null
             },
             "role": "Gastro-entérologue"
           },
+          {
+            "city": "Bordeaux",
+            "name": "Pr. Laharie",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-d7345980a4f5f23956fd6592dadbb49ccc4971d8-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#987265"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/d7345980a4f5f23956fd6592dadbb49ccc4971d8-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Grenoble",
+            "name": "Pr. Mathieu",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-c4cdedbb099af6d0ade95f0bef723962938f7ff5-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#c79283"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c4cdedbb099af6d0ade95f0bef723962938f7ff5-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          }
+        ],
+        "tag": "#1"
+      },
+      "teamB": {
+        "color": "#ac5c9a",
+        "label": "Équipe",
+        "speakers": [
+          {
+            "city": "Lille",
+            "name": "Dr. Nachury",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-4c1da366951f7e252119d46b8cb021477b94f489-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#ac5c9c"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/4c1da366951f7e252119d46b8cb021477b94f489-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Neuilly-sur-Seine",
+            "name": "Pr. Bouhnik",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-e79ceee6dc24b5546bc5449080d62cfdaaa81091-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#ac5c9c"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/e79ceee6dc24b5546bc5449080d62cfdaaa81091-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          }
+        ],
+        "tag": "#3"
+      },
+      "teamC": {
+        "color": "#2f7674",
+        "label": "Équipe",
+        "speakers": [
           {
             "city": "Nancy",
             "name": "Pr. Peyrin-Biroulet",
@@ -96,48 +217,15 @@
               "hotspot": null
             },
             "role": "Gastro-entérologue"
-          }
-        ],
-        "tag": "#1"
-      },
-      "teamB": {
-        "color": "#ac5c9a",
-        "label": "Équipe",
-        "speakers": [
-          {
-            "city": "Amiens",
-            "name": "Pr. Fumery",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-c6756ca7f471698490026946c3cd6534b58cb132-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#ac5c9c"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c6756ca7f471698490026946c3cd6534b58cb132-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
           },
           {
-            "city": "Neuilly-sur-Seine",
-            "name": "Pr. Bouhnik",
+            "city": "Besançon",
+            "name": "Pr. Vuitton",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-e79ceee6dc24b5546bc5449080d62cfdaaa81091-800x800-png",
+                "_id": "image-87375a5d07e951d25f551408b6cb40c2575a5bcc-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -145,122 +233,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#ac5c9c"
+                      "background": "#c79889"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/e79ceee6dc24b5546bc5449080d62cfdaaa81091-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Lille",
-            "name": "Dr. Nachury",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-4c1da366951f7e252119d46b8cb021477b94f489-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#ac5c9c"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/4c1da366951f7e252119d46b8cb021477b94f489-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          }
-        ],
-        "tag": "#3"
-      },
-      "teamC": {
-        "color": "#493e8b",
-        "label": "Équipe",
-        "speakers": [
-          {
-            "city": "Grenoble",
-            "name": "Pr. Mathieu",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-c4cdedbb099af6d0ade95f0bef723962938f7ff5-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#c79283"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c4cdedbb099af6d0ade95f0bef723962938f7ff5-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Bordeaux",
-            "name": "Pr. Laharie",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-d7345980a4f5f23956fd6592dadbb49ccc4971d8-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#987265"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/d7345980a4f5f23956fd6592dadbb49ccc4971d8-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Montpellier",
-            "name": "Dr. Altwegg",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-17f5e271ffa67480c1b269d9079bdf705f7d091d-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#b08d72"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/17f5e271ffa67480c1b269d9079bdf705f7d091d-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/87375a5d07e951d25f551408b6cb40c2575a5bcc-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -346,6 +323,9 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "Le premier",
         "débat"
@@ -356,17 +336,17 @@
       "set": "studio",
       "summary": "Résumé de l’édition 2023 à renseigner.",
       "teamA": {
-        "color": "#53b6b3",
+        "color": "#442994",
         "label": "Équipe",
         "speakers": [
           {
-            "city": "Besançon",
-            "name": "Pr. Vuitton",
+            "city": "Bordeaux",
+            "name": "Pr. Laharie",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-be785073bee6e359c699d62930f517bb734b462c-800x800-png",
+                "_id": "image-7a3070db93a074a64e163ec480b0535105371e96-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -374,11 +354,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#58aeae"
+                      "background": "#424d54"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/be785073bee6e359c699d62930f517bb734b462c-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7a3070db93a074a64e163ec480b0535105371e96-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -386,13 +366,13 @@
             "role": "Gastro-entérologue"
           },
           {
-            "city": "Saint-Etienne",
-            "name": "Pr. Roblin",
+            "city": "Grenoble",
+            "name": "Pr. Mathieu",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-84aff5ca9dd914c6a95fec245583ea34fd20295f-800x800-png",
+                "_id": "image-0e0c64cad27f8ee84a3eadbf49ff3459c3e32060-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -400,11 +380,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#253842"
+                      "background": "#ab685e"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/84aff5ca9dd914c6a95fec245583ea34fd20295f-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/0e0c64cad27f8ee84a3eadbf49ff3459c3e32060-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -412,13 +392,13 @@
             "role": "Gastro-entérologue"
           },
           {
-            "city": "Nancy",
-            "name": "Pr. Peyrin-Biroulet",
+            "city": "Clermont-Ferrand",
+            "name": "Pr. Buisson",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-d6dfb36bdc0b4e1d3e0de4430115590fd7736038-800x800-png",
+                "_id": "image-3036b79f51f00bbf35901dc5043c253fcd19c16f-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -426,16 +406,16 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#53b4b3"
+                      "background": "#c59b8b"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/d6dfb36bdc0b4e1d3e0de4430115590fd7736038-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/3036b79f51f00bbf35901dc5043c253fcd19c16f-800x800.png"
               },
               "crop": null,
               "hotspot": null
             },
-            "role": "Gastro-entérologue et hépatologue"
+            "role": "Gastro-entérologue"
           }
         ],
         "tag": "#1"
@@ -526,17 +506,17 @@
         "tag": "#3"
       },
       "teamC": {
-        "color": "#442994",
+        "color": "#53b6b3",
         "label": "Équipe",
         "speakers": [
           {
-            "city": "Bordeaux",
-            "name": "Pr. Laharie",
+            "city": "Saint-Etienne",
+            "name": "Pr. Roblin",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-7a3070db93a074a64e163ec480b0535105371e96-800x800-png",
+                "_id": "image-84aff5ca9dd914c6a95fec245583ea34fd20295f-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -544,11 +524,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#424d54"
+                      "background": "#253842"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7a3070db93a074a64e163ec480b0535105371e96-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/84aff5ca9dd914c6a95fec245583ea34fd20295f-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -556,13 +536,13 @@
             "role": "Gastro-entérologue"
           },
           {
-            "city": "Grenoble",
-            "name": "Pr. Mathieu",
+            "city": "Nancy",
+            "name": "Pr. Peyrin-Biroulet",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-0e0c64cad27f8ee84a3eadbf49ff3459c3e32060-800x800-png",
+                "_id": "image-d6dfb36bdc0b4e1d3e0de4430115590fd7736038-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -570,25 +550,25 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#ab685e"
+                      "background": "#53b4b3"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/0e0c64cad27f8ee84a3eadbf49ff3459c3e32060-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/d6dfb36bdc0b4e1d3e0de4430115590fd7736038-800x800.png"
               },
               "crop": null,
               "hotspot": null
             },
-            "role": "Gastro-entérologue"
+            "role": "Gastro-entérologue et hépatologue"
           },
           {
-            "city": "Clermont-Ferrand",
-            "name": "Pr. Buisson",
+            "city": "Besançon",
+            "name": "Pr. Vuitton",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-3036b79f51f00bbf35901dc5043c253fcd19c16f-800x800-png",
+                "_id": "image-be785073bee6e359c699d62930f517bb734b462c-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -596,11 +576,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#c59b8b"
+                      "background": "#58aeae"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/3036b79f51f00bbf35901dc5043c253fcd19c16f-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/be785073bee6e359c699d62930f517bb734b462c-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -615,8 +595,48 @@
       "teaserUrl": null,
       "theme": "Le premier débat",
       "time": "En replay",
-      "tvA": null,
-      "tvB": null,
+      "tvA": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-7b728d706df53c6f041992778055baecb66ec0e3-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#c4bdda"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7b728d706df53c6f041992778055baecb66ec0e3-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "tvB": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-a9a49dfb348a764340008767e97df9605ac63e80-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#dec0dc"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a9a49dfb348a764340008767e97df9605ac63e80-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
       "wall": {
         "_type": "image",
         "alt": null,
@@ -641,11 +661,59 @@
       "year": 2023
     },
     {
-      "date": "2024",
-      "debates": null,
+      "date": "6 juin 2024",
+      "debates": [
+        {
+          "conclusion": null,
+          "question": "Faut-il diagnostiquer vite et toujours commencer par le traitement le plus efficace pour accélérer la prise en charge ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Faut-il aller plus vite vers la résection ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Une approche holistique est-elle obligatoire dans la prise en charge des MICI ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Une approche multidisciplinaire est-elle un levier essentiel pour aller plus haut dans la prise en charge des MICI ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Combiner ou optimiser : quelle est la meilleure stratégie dans les MICI ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Objectifs STRIDE II & SPIRIT : est-ce réalisable en pratique dans la prise en charge des MICI ?"
+        }
+      ],
       "deskA": null,
       "deskB": null,
-      "deskTV": null,
+      "deskTV": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-7f4c5ef5f480d31debce6b74188b01b09b0b18a7-1024x576-png",
+          "metadata": {
+            "dimensions": {
+              "height": 576,
+              "width": 1024
+            },
+            "palette": {
+              "dominant": {
+                "background": "#56452f"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7f4c5ef5f480d31debce6b74188b01b09b0b18a7-1024x576.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "L’édition",
         "sportive"
@@ -654,11 +722,37 @@
       "ledsRight": "A",
       "monitor": null,
       "set": "studio",
-      "summary": "Résumé de l’édition 2024 à renseigner.",
+      "summary": "Pour l’édition 2024, le MICI Challenge a pris des airs olympiques : les débats se sont joués en trois manches, « Citius », « Altius » et « Fortius ».\n\nPlus vite, avec la rapidité du diagnostic et la place de la résection ; plus haut, avec les approches holistique et multidisciplinaire ; plus fort, avec le choix entre combiner et optimiser les traitements, et les objectifs STRIDE II et SPIRIT mis à l’épreuve de la pratique.",
       "teamA": {
         "color": "#a78bfa",
         "label": "Équipe",
         "speakers": [
+          {
+            "city": "Clermont-Ferrand",
+            "name": "Pr. Buisson",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-b450f1e84e8e231cc252f60992a71bde4afdb0e2-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#6e539f"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b450f1e84e8e231cc252f60992a71bde4afdb0e2-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
           {
             "city": "Bordeaux",
             "name": "Pr. Laharie",
@@ -679,32 +773,6 @@
                   }
                 },
                 "url": "https://cdn.sanity.io/images/1lwqjv2v/production/8efeb25ee8b993763fa146926146b550c99dabf7-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Besançon",
-            "name": "Pr. Vuitton",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-0483f7020738bdfa484a303c6d25266f98bdb720-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#462d60"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/0483f7020738bdfa484a303c6d25266f98bdb720-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -736,32 +804,6 @@
               "hotspot": null
             },
             "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Clermont-Ferrand",
-            "name": "Pr. Buisson",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-b450f1e84e8e231cc252f60992a71bde4afdb0e2-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#6e539f"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b450f1e84e8e231cc252f60992a71bde4afdb0e2-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
           }
         ],
         "tag": "#1"
@@ -770,58 +812,6 @@
         "color": "#ff9958",
         "label": "Équipe",
         "speakers": [
-          {
-            "city": "Neuilly-sur-Seine",
-            "name": "Pr. Bouhnik",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-b55b8184b64652b9a8c3ba5d55256f0119c8723a-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#3d275e"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b55b8184b64652b9a8c3ba5d55256f0119c8723a-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Saint-Etienne",
-            "name": "Pr. Roblin",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-940ba2239457b4abecb9d39e3e00a9b5735c6c90-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#30206b"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/940ba2239457b4abecb9d39e3e00a9b5735c6c90-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
           {
             "city": "Amiens",
             "name": "Pr. Fumery",
@@ -873,11 +863,121 @@
               "hotspot": null
             },
             "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Neuilly-sur-Seine",
+            "name": "Pr. Bouhnik",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-b55b8184b64652b9a8c3ba5d55256f0119c8723a-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#3d275e"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b55b8184b64652b9a8c3ba5d55256f0119c8723a-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          }
+        ],
+        "tag": "#3"
+      },
+      "teamC": {
+        "color": "#5ec8e5",
+        "label": "Équipe",
+        "speakers": [
+          {
+            "city": "Besançon",
+            "name": "Pr. Vuitton",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-0483f7020738bdfa484a303c6d25266f98bdb720-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#462d60"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/0483f7020738bdfa484a303c6d25266f98bdb720-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Saint-Etienne",
+            "name": "Pr. Roblin",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-940ba2239457b4abecb9d39e3e00a9b5735c6c90-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#30206b"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/940ba2239457b4abecb9d39e3e00a9b5735c6c90-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Nancy",
+            "name": "Pr. Peyrin-Biroulet",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-a682340efd1012fdc47ef264dfb0283ae3e11934-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#cec3de"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a682340efd1012fdc47ef264dfb0283ae3e11934-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue et hépatologue"
           }
         ],
         "tag": "#2"
       },
-      "teamC": null,
       "teaserFile": null,
       "teaserPoster": null,
       "teaserUrl": null,
@@ -949,8 +1049,25 @@
       "year": 2024
     },
     {
-      "date": "2025",
-      "debates": null,
+      "date": "5 juin 2025",
+      "debates": [
+        {
+          "conclusion": null,
+          "question": "Est-ce que les nouveaux traitements peuvent remplacer les anciens ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Est-ce que les nouvelles technologies peuvent remplacer l’endoscopie ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Est-ce que les nouvelles stratégies de suivi vont remplacer les anciennes ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Est-ce qu’un gastroentérologue seul peut faire aussi bien qu’une équipe médicale pluridisciplinaire ?"
+        }
+      ],
       "deskA": {
         "_type": "image",
         "alt": null,
@@ -994,6 +1111,9 @@
         "hotspot": null
       },
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "Tradition",
         "× modernité"
@@ -1042,7 +1162,7 @@
         "hotspot": null
       },
       "set": "printed",
-      "summary": "Résumé de l’édition 2025 à renseigner.",
+      "summary": "Pour l’édition 2025, le MICI Challenge a confronté la tradition et la modernité : à chaque question, la nouveauté face à ce qui a fait ses preuves.\n\nNouveaux traitements, nouvelles technologies face à l’endoscopie, nouvelles stratégies de suivi, puis le gastroentérologue seul face à l’équipe pluridisciplinaire : quatre débats sur ce que l’innovation change vraiment dans la prise en charge des MICI.",
       "teamA": {
         "color": "#ff8066",
         "label": "Tradition",
@@ -1265,7 +1385,39 @@
         ],
         "tag": ""
       },
-      "teamC": null,
+      "teamC": {
+        "color": "#bfff4d",
+        "label": "Modération",
+        "speakers": [
+          {
+            "city": "Nancy",
+            "name": "Pr. Peyrin-Biroulet",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-1ad6522ecb73476fb5a030cd32133be0fbf778df-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#b07d70"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/1ad6522ecb73476fb5a030cd32133be0fbf778df-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue et hépatologue"
+          }
+        ],
+        "tag": ""
+      },
       "teaserFile": null,
       "teaserPoster": null,
       "teaserUrl": null,
@@ -1359,6 +1511,9 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "Quand l’IA",
         "fait débat"
@@ -1610,7 +1765,39 @@
         ],
         "tag": "#2.2"
       },
-      "teamC": null,
+      "teamC": {
+        "color": "#bfff4d",
+        "label": "Modération",
+        "speakers": [
+          {
+            "city": "Nancy",
+            "name": "Pr. Peyrin-Biroulet",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-6a9d25e0305c999391dee066ceedddc80b029b00-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#b37c6c"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/6a9d25e0305c999391dee066ceedddc80b029b00-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue et hépatologue"
+          }
+        ],
+        "tag": ""
+      },
       "teaserFile": null,
       "teaserPoster": null,
       "teaserUrl": "https://www.dropbox.com/scl/fi/skhoyck59uz3uod2y0dl9/5.3CELLTRION-_-BEST-OF-MICI26_1080p.mp4?rlkey=59ei7ub1t30xpjd8vhw6qpolj&raw=1",
@@ -1951,8 +2138,8 @@
           }
         ],
         "speaker": null,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.\n\nNullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
-        "title": "Clôture de notre plus grande édition : Retour sur le MICI Challenge 2026."
+        "text": "Quatre débats, deux équipes et une question qui a traversé toute la soirée : quelle place pour l’intelligence artificielle dans la prise en charge des MICI ?\n\nDiagnostic, endoscopie, pratique quotidienne, choix thérapeutique : les experts ont confronté leurs arguments en plateau, pendant que les professionnels de santé votaient et posaient leurs questions à distance.",
+        "title": "Clôture de notre plus grande édition : retour sur le MICI Challenge 2026"
       },
       {
         "_id": "yQU7zAUEP7rMWOsLc0XoH9",
@@ -2053,8 +2240,8 @@
           }
         ],
         "speaker": null,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus non gravida libero, vel venenatis justo.",
-        "title": "Retour en image sur le MICI Challenge 2023"
+        "text": "Trois équipes de trois experts réunies sur le plateau 2023 : retour en images sur les débats.",
+        "title": "Retour en images sur le MICI Challenge 2023"
       },
       {
         "_id": "7kdtQWFwP7sPXXesp09KTk",
@@ -2123,8 +2310,8 @@
           }
         ],
         "speaker": null,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.\n\nNullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
-        "title": "Le lancement de l’initiative “MICI Challenge” en 2022."
+        "text": "En 2022, le MICI Challenge réunissait pour la première fois des experts français en hépato-gastroentérologie sur un même plateau, sous la bannière #BioBetter.\n\nTrois équipes en plateau, des professionnels de santé connectés à distance : le format du rendez-vous était né.",
+        "title": "Le lancement du MICI Challenge en 2022"
       },
       {
         "_id": "7kdtQWFwP7sPXXesp09Kun",
@@ -2219,8 +2406,8 @@
           }
         ],
         "speaker": null,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.\n\nNullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
-        "title": "L’édition sportive du MICI Challenge 2024."
+        "text": "En 2024, le MICI Challenge a pris des airs olympiques : trois équipes de trois experts, six débats et trois manches, « Citius », « Altius » et « Fortius ».\n\nRapidité du diagnostic, place de la résection, approches holistique et multidisciplinaire, stratégies thérapeutiques : chaque manche a mis une question de pratique à l’épreuve.",
+        "title": "L’édition sportive du MICI Challenge 2024"
       },
       {
         "_id": "yQU7zAUEP7rMWOsLc0XoeN",
@@ -2326,7 +2513,7 @@
           }
         ],
         "speaker": null,
-        "text": "Nullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
+        "text": "Pour 2026, l’univers du MICI Challenge puise dans le numérique : logo en pixels, dégradés lumineux et trames de points, en écho au thème de l’intelligence artificielle.\n\nUn même langage visuel, de la page d’inscription jusqu’aux écrans du plateau.",
         "title": "Retour sur la direction artistique de l’édition 2026"
       },
       {
@@ -2361,8 +2548,8 @@
           }
         ],
         "speaker": null,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.",
-        "title": "Le lancement de l’initiative “MICI Challenge” en 2024."
+        "text": "Trois équipes, six débats, neuf experts : pour 2024, le MICI Challenge lançait une édition aux couleurs des Jeux.\n\nRendez-vous était donné le 6 juin 2024, pour trois manches sous le signe de la devise olympique : plus vite, plus haut, plus fort.",
+        "title": "Le coup d’envoi de l’édition 2024"
       },
       {
         "_id": "7kdtQWFwP7sPXXesp09MnJ",
@@ -2662,8 +2849,8 @@
           }
         ],
         "speaker": null,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus non gravida libero, vel venenatis justo.",
-        "title": "Retour en image sur l’édition 2025"
+        "text": "Le plateau 2025, entre l’équipe « Tradition » et l’équipe « Modernité », le temps de quatre débats.",
+        "title": "Retour en images sur l’édition 2025"
       },
       {
         "_id": "dJOlVhT5XRq6b4kiRicKfD",
@@ -2757,8 +2944,8 @@
           }
         ],
         "speaker": null,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent accumsan sem a nibh tincidunt suscipit. Nulla eu accumsan massa. Curabitur gravida ex lorem, id aliquet odio efficitur vitae.\n\nNullam blandit lacus id laoreet pellentesque. Nullam ac enim a sem commodo elementum. Aenean non augue leo. Quisque sodales gravida placerat.",
-        "title": "Le lancement de l’initiative “MICI Challenge” en 2025."
+        "text": "Deux équipes, neuf experts, quatre débats : pour sa quatrième édition, le MICI Challenge opposait l’équipe « Tradition » à l’équipe « Modernité ».\n\nFace à face, huit experts défendaient leur approche et un modérateur rythmait les échanges. Rendez-vous était donné en ligne le 5 juin 2025.",
+        "title": "Le coup d’envoi de l’édition 2025"
       },
       {
         "_id": "7kdtQWFwP7sPXXesp09Q13",
@@ -3178,6 +3365,17 @@
         "label": "L’initiative Celltrion",
         "legal": null,
         "section": "celltrion",
+        "url": null
+      },
+      {
+        "_key": "retrospective",
+        "editionYear": null,
+        "email": null,
+        "href": null,
+        "kind": "section",
+        "label": "RÉTROSPECTIVE",
+        "legal": null,
+        "section": "archive",
         "url": null
       },
       {

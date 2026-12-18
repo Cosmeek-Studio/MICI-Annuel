@@ -18,7 +18,7 @@ export const home = defineType({
     {name: 'experience', title: 'Expérience'},
     {name: 'celltrion', title: 'Celltrion'},
     {name: 'signup', title: 'Inscription'},
-    {name: 'gallery', title: 'Galerie'},
+    {name: 'gallery', title: 'Rétrospective (galerie)'},
     {name: 'faq', title: 'FAQ'},
   ],
   fields: [
