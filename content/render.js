@@ -229,7 +229,7 @@ function concept(s = {}) {
 }
 
 /* Édition à venir : teaser dans la direction artistique de l'édition annoncée (Figma « P3 · Teaser 2027 — Compte à rebours »).
-   Le logo, le damier et les biseaux sont des éléments graphiques de la maquette (public/assets/teaser-*.svg) ; tout le texte vient du Studio. */
+   Le logo (trois pièces), le damier et les biseaux sont des éléments graphiques de la maquette (public/assets/teaser-*.svg) ; tout le texte vient du Studio. */
 const MARKERS = ['grey', 'yellow', 'red'];
 /** Bloc biseauté de la maquette : biseau, contenu, biseau retourné */
 const bevel = (color, inner, cls) => `<span class="cover__bevel cover__bevel--${color}${cls ? ` ${cls}` : ''}"><img src="/assets/teaser-slant-${color}.svg" alt="" width="8" height="24" /><span>${inner}</span><img class="cover__flip" src="/assets/teaser-slant-${color}.svg" alt="" width="8" height="24" /></span>`;
@@ -243,7 +243,11 @@ function cover(s = {}) {
       <div class="cover__card reveal">
         <div class="cover__side">
           <div class="cover__top">
-            <img class="cover__logo" src="/assets/teaser-logo-27.svg" alt="" width="223" height="48" loading="lazy" />
+            <span class="cover__logo">
+              <img class="cover__logo-tour" src="/assets/teaser-logo-tour.svg" alt="" width="110" height="19" loading="lazy" />
+              <img class="cover__logo-badge" src="/assets/teaser-logo-badge-27.svg" alt="" width="28" height="19" loading="lazy" />
+              <img class="cover__logo-mark" src="/assets/teaser-logo-wordmark.svg" alt="" width="236" height="21" loading="lazy" />
+            </span>
             ${teams.length ? `<div class="cover__match">
               ${s.matchLabel ? `<p class="cover__mono cover__mono--dim">${esc(s.matchLabel)}</p>` : ''}
               ${teams.map((t) => `<p class="cover__team">${esc(t)}</p>`).join(vs)}
@@ -262,7 +266,7 @@ function cover(s = {}) {
             ${s.pill ? `<p class="cover__tag" data-anim="up">${bevel('grey', '<img src="/assets/teaser-flag.svg" alt="" width="9" height="8" />')}${bevel('yellow', esc(s.pill))}</p>` : ''}
             <h2 class="cover__title">${lines(s.title)}</h2>
             ${paras(s.text).map((p) => `<p class="cover__text" data-anim="up">${lines(p)}</p>`).join('')}
-            ${c?.label && linkHref(c) ? `<a class="cover__cta" data-anim="up" ${linkAttrs(c)}><img src="/assets/teaser-cta-slant.svg" alt="" width="27" height="48" /><span>${esc(c.label)}<img src="/assets/teaser-arrow.svg" alt="" width="26" height="26" /></span></a>` : ''}
+            ${c?.label && linkHref(c) ? `<a class="cover__cta" data-anim="up" ${linkAttrs(c)}>${esc(c.label)}<img src="/assets/teaser-arrow.svg" alt="" width="24" height="24" /></a>` : ''}
           </div>
           ${infos.length ? `<dl class="cover__infos" data-anim="up">
             ${infos.map((i) => `<div class="cover__info">

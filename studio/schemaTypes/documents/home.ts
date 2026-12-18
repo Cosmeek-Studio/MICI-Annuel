@@ -53,9 +53,9 @@ export const home = defineType({
       }),
       defineField({name: 'countdownLabel', title: 'Libellé du compte à rebours', type: 'string', description: 'Ex. « Jours avant le départ »', validation: (rule) => rule.required().max(32)}),
       defineField({name: 'matchLabel', title: 'Libellé de l’affiche', type: 'string', description: 'Ex. « Au départ »', validation: (rule) => rule.max(24)}),
-      defineField({name: 'teamA', title: 'Première équipe', type: 'string', description: 'Ex. « Équipe verte grimpeur »', validation: (rule) => rule.max(28)}),
+      defineField({name: 'teamA', title: 'Première équipe', type: 'string', description: 'Ex. « Équipe grimpeurs »', validation: (rule) => rule.max(28)}),
       defineField({name: 'versus', title: 'Séparateur', type: 'string', description: 'Ex. « v.s. »', validation: (rule) => rule.max(8)}),
-      defineField({name: 'teamB', title: 'Seconde équipe', type: 'string', description: 'Ex. « Équipe rouge sprinteur »', validation: (rule) => rule.max(28)}),
+      defineField({name: 'teamB', title: 'Seconde équipe', type: 'string', description: 'Ex. « Équipe sprinteurs »', validation: (rule) => rule.max(28)}),
       defineField({
         name: 'infos',
         title: 'Infos pratiques',

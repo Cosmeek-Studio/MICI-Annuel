@@ -23,9 +23,9 @@ export default defineMigration({
         at('cover.date', set('2027-06-15')),
         at('cover.countdownLabel', set('Jours avant le départ')),
         at('cover.matchLabel', set('Au départ')),
-        at('cover.teamA', set('Équipe verte grimpeur')),
+        at('cover.teamA', set('Équipe grimpeurs')),
         at('cover.versus', set('v.s.')),
-        at('cover.teamB', set('Équipe rouge sprinteur')),
+        at('cover.teamB', set('Équipe sprinteurs')),
         at('cover.infos', set([
           info('lieu', 'Lieu', 'En ligne', 'grey'),
           info('date', 'Date', '15.06.2027', 'yellow'),
