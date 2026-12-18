@@ -88,7 +88,7 @@ function summaryHTML(ed) {
     <h3>${esc(ed.theme)}</h3>
     <p class="body stage-panel__meta">${esc(ed.date)} · ${esc(ed.time)}</p>
     ${ed.summary.split(/\n\s*\n/).filter((t) => t.trim()).map((t) => `<p class="body">${esc(t.trim())}</p>`).join('')}${debatesHTML(ed.debates)}
-    <a class="chip chip--lime" href="#archive">VOIR LES ARCHIVES <i>↗</i></a>`;
+    <a class="chip chip--lime" href="#archive">VOIR LA RÉTROSPECTIVE <i>↗</i></a>`;
 }
 function teaserHTML(ed) {
   const src = ed.teaser;

@@ -2013,7 +2013,7 @@
         ],
         "speaker": null,
         "text": "Quatre débats, deux équipes et une question qui a traversé toute la soirée : quelle place pour l’intelligence artificielle dans la prise en charge des MICI ?\n\nDiagnostic, endoscopie, pratique quotidienne, choix thérapeutique : les experts ont confronté leurs arguments en plateau, pendant que les professionnels de santé votaient et posaient leurs questions à distance.",
-        "title": "Clôture de notre plus grande édition : Retour sur le MICI Challenge 2026."
+        "title": "Clôture de notre plus grande édition : retour sur le MICI Challenge 2026"
       },
       {
         "_id": "yQU7zAUEP7rMWOsLc0XoH9",
@@ -2115,7 +2115,7 @@
         ],
         "speaker": null,
         "text": "Trois équipes de trois experts réunies sur le plateau 2023 : retour en images sur les débats.",
-        "title": "Retour en image sur le MICI Challenge 2023"
+        "title": "Retour en images sur le MICI Challenge 2023"
       },
       {
         "_id": "7kdtQWFwP7sPXXesp09KTk",
@@ -2185,7 +2185,7 @@
         ],
         "speaker": null,
         "text": "En 2022, le MICI Challenge réunissait pour la première fois des experts français en hépato-gastroentérologie sur un même plateau, sous la bannière #BioBetter.\n\nTrois équipes en plateau, des professionnels de santé connectés à distance : le format du rendez-vous était né.",
-        "title": "Le lancement de l’initiative “MICI Challenge” en 2022."
+        "title": "Le lancement du MICI Challenge en 2022"
       },
       {
         "_id": "7kdtQWFwP7sPXXesp09Kun",
@@ -2281,7 +2281,7 @@
         ],
         "speaker": null,
         "text": "En 2024, le MICI Challenge a pris des airs olympiques : trois équipes de trois experts, six débats et trois manches, « Citius », « Altius » et « Fortius ».\n\nRapidité du diagnostic, place de la résection, approches holistique et multidisciplinaire, stratégies thérapeutiques : chaque manche a mis une question de pratique à l’épreuve.",
-        "title": "L’édition sportive du MICI Challenge 2024."
+        "title": "L’édition sportive du MICI Challenge 2024"
       },
       {
         "_id": "yQU7zAUEP7rMWOsLc0XoeN",
@@ -2423,7 +2423,7 @@
         ],
         "speaker": null,
         "text": "Trois équipes, six débats, neuf experts : pour 2024, le MICI Challenge lançait une édition aux couleurs des Jeux.\n\nRendez-vous était donné le 6 juin 2024, pour trois manches sous le signe de la devise olympique : plus vite, plus haut, plus fort.",
-        "title": "Le lancement de l’initiative “MICI Challenge” en 2024."
+        "title": "Le coup d’envoi de l’édition 2024"
       },
       {
         "_id": "7kdtQWFwP7sPXXesp09MnJ",
@@ -2724,7 +2724,7 @@
         ],
         "speaker": null,
         "text": "Le plateau 2025, entre l’équipe « Tradition » et l’équipe « Modernité », le temps de quatre débats.",
-        "title": "Retour en image sur l’édition 2025"
+        "title": "Retour en images sur l’édition 2025"
       },
       {
         "_id": "dJOlVhT5XRq6b4kiRicKfD",
@@ -2819,7 +2819,7 @@
         ],
         "speaker": null,
         "text": "Deux équipes, neuf experts, quatre débats : pour sa quatrième édition, le MICI Challenge opposait l’équipe « Tradition » à l’équipe « Modernité ».\n\nFace à face, huit experts défendaient leur approche et un modérateur rythmait les échanges. Rendez-vous était donné en ligne le 5 juin 2025.",
-        "title": "Le lancement de l’initiative “MICI Challenge” en 2025."
+        "title": "Le coup d’envoi de l’édition 2025"
       },
       {
         "_id": "7kdtQWFwP7sPXXesp09Q13",
@@ -3239,6 +3239,17 @@
         "label": "L’initiative Celltrion",
         "legal": null,
         "section": "celltrion",
+        "url": null
+      },
+      {
+        "_key": "retrospective",
+        "editionYear": null,
+        "email": null,
+        "href": null,
+        "kind": "section",
+        "label": "RÉTROSPECTIVE",
+        "legal": null,
+        "section": "archive",
         "url": null
       },
       {

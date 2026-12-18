@@ -11,7 +11,7 @@ export const SECTIONS = [
   {title: 'Le concept', value: 'concept'},
   {title: 'Édition à venir', value: 'edition-a-venir'},
   {title: 'L’initiative Celltrion', value: 'celltrion'},
-  {title: 'Galerie', value: 'archive'},
+  {title: 'Rétrospective (galerie)', value: 'archive'},
   {title: 'Inscription', value: 'inscription'},
   {title: 'Foire aux questions', value: 'faq'},
   {title: 'Pied de page', value: 'footer'},
