@@ -23,14 +23,16 @@ npm run studio         # Studio Sanity en local (http://localhost:3333)
   - Il contient :
     - **Page d'accueil** : chaque section, la sélection et l'ordre des cartes de la galerie, l'édition affichée par défaut.
       - « Édition à venir » : teaser de la prochaine édition, dans sa direction artistique (Figma « P3 · Teaser 2027 — Compte à rebours », nœud `2364:3`). Étiquette, titre, texte, bouton, affiche des deux équipes, libellé du compte à rebours et infos pratiques (3 au plus, avec la couleur du repère). Le champ « Jour J » sert au compte à rebours « J-… » : écrit au build, puis recalculé dans le navigateur au jour du visiteur (heure de Paris), il n'exige donc pas de republier chaque jour.
+      - « Inscription à l’édition » : grand formulaire d’inscription à une édition (Figma « MICI Annuelle », nœud `2422:142`, remis dans la direction artistique du site), placé sous « Édition à venir ». Il n’apparaît que si « Afficher le formulaire » est coché : voir [Formulaire d’inscription à une édition](#formulaire-dinscription-à-une-édition).
       - « Étiquette en coréen » : l'étiquette s'affiche d'abord en coréen, puis se retourne vers l'arrière pour révéler le français quand la section apparaît. Laissé vide : étiquette fixe, en français. Pour l'instant, seule la section « Concept » l'utilise.
     - **Éditions** : thème, date, équipes (deux, ou trois pour le décor « studio »), résumé, rappel des débats, best-of (lien vers une vidéo hébergée hors du CMS, image d'attente) et visuels du plateau.
     - **Intervenants** : nom, spécialité, ville, portrait par défaut (galerie) et **portraits par édition**.
       - Le portrait change d'une édition à l'autre pour suivre sa direction artistique. Le panneau « Les intervenants » d'une édition affiche celui de l'année, à défaut le portrait par défaut, sinon les initiales sur la couleur de l'équipe.
     - **Cartes de galerie**.
     - **Réglages** : bandeau, menu, référencement (URL du site, indexation, favicons), pied de page, page 404, protection par mot de passe.
-    - **Inscriptions** : adresses laissées dans le formulaire « Inscription » (lecture seule ; suppression possible pour une demande d'effacement).
-    - **Formulaire d'inscription** : adresses à prévenir à chaque nouvelle inscription.
+    - **Inscriptions aux éditions** : réponses au formulaire « Inscription à l’édition » (lecture seule ; suppression possible pour une demande d'effacement).
+    - **Liste d’envoi** : adresses laissées dans le bloc « Inscription » (lecture seule ; suppression possible pour une demande d'effacement).
+    - **Formulaire d'inscription** : adresses à prévenir à chaque nouvelle inscription (liste d’envoi et éditions).
 - **Au build**, `content/vite-plugin.js` interroge Sanity (`content/query.js`, une seule requête GROQ) et remplace les marqueurs `<!--@…-->` de `index.html` par le HTML généré (`content/render.js`).
   - Les images sont servies par le CDN Sanity, recadrées selon le point d'intérêt choisi dans le Studio.
   - Elles sont déclinées en `srcset` au format WebP/AVIF automatique.
@@ -49,6 +51,7 @@ Dans `studio/` :
 npx sanity migration run typed-links --no-dry-run     # anciens liens « href » -> liens typés
 npx sanity migration run site-defaults --no-dry-run   # menu, page 404, indexation et protection par défaut
 npx sanity migration run cover-2027 --no-dry-run      # « Édition à venir » : annonce 2026 -> teaser 2027 (écrase la section)
+npx sanity migration run registration-defaults --no-dry-run  # « Inscription à l’édition » : textes de la maquette, formulaire masqué
 ```
 Sans `--no-dry-run`, la commande montre les changements sans rien écrire. Tant qu'elles n'ont pas tourné, le site lit encore les anciens liens et un menu par défaut.
 
@@ -65,7 +68,7 @@ Sans `--no-dry-run`, la commande montre les changements sans rien écrire. Tant 
    - C'est nécessaire, sinon les visuels du plateau 3D (textures WebGL) ne se chargent pas.
    - Origines déjà autorisées : `localhost:3333/4173/5173` et `https://*.vercel.app`.
 
-## Formulaire d'inscription
+## Formulaire d'inscription (liste d'envoi)
 `api/subscribe.js` est une fonction Vercel (`POST /api/subscribe`).
 - Elle enregistre l'adresse dans Sanity (document `subscription`), puis prévient les destinataires saisis dans le Studio.
 - **Données personnelles** : le dataset est en lecture publique. Les inscriptions et les réglages du formulaire ont donc un identifiant à point (`inscription.<uuid>`, `private.formSettings`) : Sanity ne les sert qu'avec un jeton.
@@ -74,6 +77,19 @@ Sans `--no-dry-run`, la commande montre les changements sans rien écrire. Tant 
   - `SANITY_WRITE_TOKEN` (obligatoire) : jeton Sanity « Editor » (sanity.io/manage → API → Tokens). Sans lui, le formulaire affiche une erreur.
   - `RESEND_API_KEY` et `MAIL_FROM` (facultatifs) : envoi des notifications par Resend, depuis une adresse d'un domaine vérifié chez Resend.
 - En local, `npm run dev` sert aussi `/api/subscribe` (même fonction) ; `npm run preview` ne le sert pas.
+
+## Formulaire d'inscription à une édition
+Section « Inscription à l’édition » de la page d’accueil, à ajouter quand une édition ouvre ses inscriptions.
+- **Afficher / masquer** : Page d’accueil → Inscription à l’édition → « Afficher le formulaire », puis publier (le site se republie).
+  - Masqué : la section disparaît, les liens qui pointent vers elle (menu, boutons « Vers : Section → Inscription à l’édition ») aussi, et `api/register.js` refuse les envois.
+  - Pour une nouvelle édition : changer « Édition concernée » (ex. « MICI Challenge 2028 ») et le titre ; les inscriptions restent rangées par édition.
+- **Dans le Studio** : étiquette, titre, texte, visuel de gauche, liste des spécialités, note sous le téléphone, mentions sur les données personnelles et cases à cocher (texte enrichi : gras et liens), bouton, message de confirmation.
+  - Chaque case peut être obligatoire ou non. Le texte des cases, tel qu’affiché, est enregistré avec chaque inscription, coché ou non.
+  - Visuel de la maquette (damier orange) : `design/inscription-visuel.png`, à importer dans « Visuel de gauche ». Il est masqué sur mobile.
+- **Champs** (fixes, vérifiés dans le navigateur puis par la fonction) : nom*, prénom*, spécialité* (liste du Studio), e-mail*, code postal (5 chiffres), téléphone (rappel par SMS). Leurs libellés sont dans `content/render.js` (`BOOKING_FIELDS`).
+- **Enregistrement** : `api/register.js` (`POST /api/register`) relit la section dans Sanity à chaque envoi, vérifie les champs et les cases obligatoires, puis crée un document `registration` à identifiant à point (`reservation.<uuid>`, privé). Même adresse pour la même édition : rien de nouveau.
+- **Anti-spam et notification** : comme la liste d’envoi (champ piège, délai de 2 s, 5 envois par IP toutes les 10 minutes ; e-mail aux destinataires de « Formulaire d'inscription »). Mêmes variables d’environnement. Outils communs : `api/_shared.js`.
+- En local, `npm run dev` sert aussi `/api/register`.
 
 ## Hébergement : Vercel
 `vercel.json` contient les réglages suivants :
@@ -140,7 +156,7 @@ Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, c
 - `AGENTS.md` : conventions du projet
 - `content/` : requête, rendu HTML, plugin Vite, instantané des contenus
 - `studio/` : Studio Sanity (schémas dans `studio/schemaTypes/`)
-- `api/subscribe.js` : fonction Vercel du formulaire d'inscription
+- `api/subscribe.js`, `api/register.js` : fonctions Vercel de la liste d’envoi et de l’inscription à une édition (`api/_shared.js` : outils communs)
 - `src/stage3d.js`, `src/stage/` : scène three.js, textures d'écran, lecture des données d'édition
 - `src/slider.js` : carrousels de la galerie
 - `src/smooth.js` : défilement doux (Lenis), coupé si « réduire les animations »
@@ -148,7 +164,7 @@ Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, c
 - `studio/migrations/` : migrations de données Sanity
 - `legal/*.html` : pages légales (texte statique, à faire valider par Celltrion ; bandeau, menu et pied de page viennent de Sanity)
 - `public/assets/` : pictos SVG ; `teaser-*.svg` : logo, damier et biseaux du teaser 2027 (section « Édition à venir »)
-- `design/` : sources hors site (police complète)
+- `design/` : sources hors site (police complète, visuel du formulaire d’inscription à importer dans Sanity)
 - `scripts/` :
   - `content-pull.mjs` ;
   - `subset-font.sh` : sous-ensemble latin de la police.

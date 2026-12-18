@@ -22,9 +22,11 @@ function text(s, { cls = '', center = false, wrap = 'prose' } = {}) {
 // Résolveur unique des boutons (lien typé du Studio). Une édition ouvre le plateau sur son année (#edition-AAAA, src/main.js).
 const LEGAL_PAGES = [['mentions-legales', 'Mentions légales'], ['politique-de-confidentialite', 'Politique de confidentialité'], ['politique-des-cookies', 'Politique des cookies']];
 const LEGACY_ANCHORS = { '#edition-2026': '#edition-a-venir' }; // anciens liens texte, jusqu'à la migration « typed-links »
+/** Sections absentes de la page (formulaire d'inscription masqué) : les liens vers elles disparaissent */
+let HIDDEN_SECTIONS = new Set();
 export function linkHref(l) {
   switch (l?.kind) {
-    case 'section': return l.section ? `#${l.section}` : '';
+    case 'section': return l.section && !HIDDEN_SECTIONS.has(l.section) ? `#${l.section}` : '';
     case 'edition': return l.editionYear ? `#edition-${l.editionYear}` : '';
     case 'legal': return l.legal ? `legal/${l.legal}.html` : '';
     case 'url': return l.url || '';
@@ -42,10 +44,31 @@ const local = (href) => {
   return href.replace(/^legal\//, '');
 };
 /** Attributs d'un lien : adresse, et ouverture dans un nouvel onglet pour un site externe */
-const linkAttrs = (l) => {
+const linkAttrs = (l, { newTab = false } = {}) => {
   const href = local(linkHref(l));
-  return href ? `href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}` : '';
+  const blank = /^https?:/.test(href) || (newTab && !href.startsWith('#') && !href.startsWith('mailto:'));
+  return href ? `href="${esc(href)}"${blank ? ' target="_blank" rel="noopener"' : ''}` : '';
 };
+
+/**
+ * Texte enrichi du Studio (shared.ts, richText) : paragraphes, gras, liens typés.
+ * `inline` : paragraphes en <span> (dans un <label>) ; `newTab` : les pages du site s'ouvrent à côté (formulaire en cours).
+ */
+function rich(blocks = [], { inline = false, newTab = false } = {}) {
+  const tag = inline ? 'span' : 'p';
+  return (blocks || []).filter((b) => b?._type === 'block').map((b) => {
+    const defs = Object.fromEntries((b.markDefs || []).map((d) => [d._key, d]));
+    const html = (b.children || []).map((c) => {
+      let h = esc(c.text || '').replace(/\n/g, '<br />');
+      for (const m of c.marks || []) {
+        if (m === 'strong') h = `<strong>${h}</strong>`;
+        else if (defs[m]) { const a = linkAttrs(defs[m], { newTab }); if (a) h = `<a ${a}>${h}</a>`; }
+      }
+      return h;
+    }).join('');
+    return html.trim() ? `<${tag}>${html}</${tag}>` : '';
+  }).filter(Boolean).join(inline ? '<br />' : '');
+}
 const cta = (c, cls) => (c?.label && linkHref(c) ? `<a class="chip ${cls}" ${linkAttrs(c)}>${esc(c.label)} <i>↗</i></a>` : '');
 
 /* ---------- Images ---------- */
@@ -270,6 +293,76 @@ function cover(s = {}) {
               <dd class="cover__value">${esc(i.value)}</dd>
             </div>`).join('\n            ')}
           </dl>` : ''}
+        </div>
+      </div>
+    </section>`;
+}
+
+/* Inscription à une édition : grand formulaire (Figma « MICI Annuelle », nœud 2422:142), dans la direction artistique du site.
+   Affiché seulement si « Afficher le formulaire » est coché dans le Studio. Les champs sont fixes (api/register.js les valide) :
+   leurs libellés sont dans le code ; tout le reste (titre, spécialités, mentions, cases à cocher, bouton) vient du Studio. */
+const BOOKING_FIELDS = [
+  { name: 'lastName', label: 'Nom', required: true, autocomplete: 'family-name', max: 80 },
+  { name: 'firstName', label: 'Prénom', required: true, autocomplete: 'given-name', max: 80 },
+  { name: 'specialty', label: 'Spécialité', required: true, select: true },
+  { name: 'email', label: 'E-mail', required: true, type: 'email', autocomplete: 'email', max: 254 },
+  { name: 'postalCode', label: 'Code postal', autocomplete: 'postal-code', inputmode: 'numeric', max: 5, pattern: '[0-9]{5}' },
+  { name: 'phone', label: 'Rappel de l’évènement', placeholder: 'Numéro de téléphone', type: 'tel', autocomplete: 'tel', max: 20, note: true },
+];
+function bookingField(f, s) {
+  const id = `bk-${f.name}`, describedBy = [f.note && s.phoneNote ? `${id}-note` : '', `${id}-err`].filter(Boolean).join(' ');
+  const common = `id="${id}" name="${f.name}" class="field__input"${f.required ? ' required' : ''} aria-describedby="${describedBy}"`;
+  const control = f.select
+    ? `<select ${common}>
+                  <option value="" disabled selected>${esc(f.label)}</option>
+                  ${(s.specialties || []).filter(Boolean).map((o) => `<option>${esc(o)}</option>`).join('')}
+                </select>`
+    : `<input ${common} type="${f.type || 'text'}" placeholder="${esc(f.placeholder || f.label)}" autocomplete="${f.autocomplete}"${f.inputmode ? ` inputmode="${f.inputmode}"` : ''}${f.pattern ? ` pattern="${f.pattern}"` : ''} maxlength="${f.max}" />`;
+  return `<div class="field">
+                <label class="field__label" for="${id}">${esc(f.label)}${f.required ? '<span aria-hidden="true">*</span>' : ''}</label>
+                ${control}
+                ${f.note && s.phoneNote ? `<p class="field__note" id="${id}-note">${esc(s.phoneNote)}</p>` : ''}
+                <p class="field__err" id="${id}-err"></p>
+              </div>`;
+}
+function booking(s) {
+  if (!s?.enabled) return ''; // section absente (null dans la réponse GROQ) ou masquée
+  const consents = (s.consents || []).filter((c) => c?._key && c.text?.length);
+  return `<section class="booking container${s.image?.asset ? '' : ' booking--solo'}" id="reservation">
+      <div class="grid8">
+        ${s.image?.asset ? `<figure class="media booking__visual reveal">${picture(s.image, { sizes: SZ.three8 })}</figure>` : ''}
+        <div class="booking__panel">
+          <div class="booking__inner">
+            <div class="stack stack--24">
+              <div class="stack stack--12">
+                ${pill(s.pill, s.pillKo, 'orange')}
+                <h2 class="h-36">${lines(s.title)}</h2>
+              </div>
+              ${text(s.text)}
+            </div>
+            <form class="booking__form" id="booking" novalidate>
+              <div class="booking__fields">
+              ${BOOKING_FIELDS.map((f) => bookingField(f, s)).join('\n              ')}
+              </div>
+              ${s.notice?.length ? `<div class="booking__legal">${rich(s.notice, { newTab: true })}</div>` : ''}
+              ${consents.length ? `<div class="booking__consents">
+                ${consents.map((c) => `<div class="booking__consent">
+                  <label class="booking__check">
+                    <input type="checkbox" name="consents" value="${esc(c._key)}"${c.required ? ' required' : ''} aria-describedby="bk-${esc(c._key)}-err" />
+                    <span class="booking__box" aria-hidden="true"></span>
+                    <span>${rich(c.text, { inline: true, newTab: true })}</span>
+                  </label>
+                  <p class="field__err" id="bk-${esc(c._key)}-err"></p>
+                </div>`).join('\n                ')}
+              </div>` : ''}
+              <input class="newsletter__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button type="submit" class="chip chip--brown booking__submit">${esc(s.button || 'Je participe')} <i>→</i></button>
+              <p class="booking__msg" role="status"></p>
+            </form>
+            <div class="booking__done" id="bookingDone" tabindex="-1" hidden>
+              <p class="h-32">${lines(s.success)}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>`;
@@ -507,6 +600,8 @@ function stageData(content) {
 export function renderPage(html, content, page = {}) {
   PAGE = { legal: page.legal || null, notFound: !!page.notFound };
   const { settings = {}, home = {} } = content;
+  // Formulaire d'inscription masqué : les liens vers sa section (menu, boutons) disparaissent, sur toutes les pages.
+  HIDDEN_SECTIONS = new Set(home.registration?.enabled ? [] : ['reservation']);
   const shared = { seo: seo(settings), ticker: ticker(settings.ticker), nav: nav(settings), footer: footer(settings) };
   if (PAGE.legal || PAGE.notFound) {
     const blocks = { ...shared, ...(PAGE.notFound ? { notfound: notFound(settings.notFound || {}) } : {}) };
@@ -517,7 +612,7 @@ export function renderPage(html, content, page = {}) {
     ...shared,
     head: head(settings),
     editions: editionTabs((content.editions || []).filter((e) => data.editions[e.year]), data.current),
-    main: [intro(home.intro), concept(home.concept), cover(home.cover), experience(home.experience), celltrion(home.celltrion), signup(home.signup), gallery(home.gallery), faq(home.faq)].join('\n\n    '),
+    main: [intro(home.intro), concept(home.concept), cover(home.cover), booking(home.registration), experience(home.experience), celltrion(home.celltrion), signup(home.signup), gallery(home.gallery), faq(home.faq)].join('\n\n    '),
     data: `<script type="application/json" id="stage-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
   };
   return html.replace(/<!--@(\w+)-->/g, (m, k) => (k in blocks ? blocks[k] : m));

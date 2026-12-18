@@ -1,7 +1,11 @@
 import {createLinkField} from '../primitives/link'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {HomeIcon} from '@sanity/icons/Home'
-import {heading, koLabel, PARAGRAPHS} from '../shared'
+import {heading, koLabel, PARAGRAPHS, richText} from '../shared'
+
+/** Champ obligatoire seulement quand le formulaire d'inscription est affiché */
+const whenOn = (label: string, filled = (v: unknown) => !!v) => (value: unknown, ctx: {parent?: unknown}) =>
+  (ctx.parent as {enabled?: boolean} | undefined)?.enabled && !filled(value) ? `${label} est obligatoire quand le formulaire est affiché` : true
 
 const section = (name: string, title: string, fields: ReturnType<typeof defineField>[]) =>
   defineField({name, title, type: 'object', group: name, fields, options: {collapsible: false}})
@@ -15,6 +19,7 @@ export const home = defineType({
     {name: 'intro', title: 'Introduction', default: true},
     {name: 'concept', title: 'Concept'},
     {name: 'cover', title: 'Édition à venir'},
+    {name: 'registration', title: 'Inscription à l’édition'},
     {name: 'experience', title: 'Expérience'},
     {name: 'celltrion', title: 'Celltrion'},
     {name: 'signup', title: 'Inscription'},
@@ -80,6 +85,60 @@ export const home = defineType({
         })],
         validation: (rule) => rule.max(3).error('La maquette prévoit 3 infos au plus'),
       }),
+    ]),
+    section('registration', 'Inscription à l’édition', [
+      defineField({
+        name: 'enabled',
+        title: 'Afficher le formulaire',
+        type: 'boolean',
+        initialValue: false,
+        description: 'Coché : le formulaire apparaît sous « Édition à venir » et les inscriptions sont acceptées. Décoché : il disparaît de la page (avec les liens qui pointent vers lui) et le site refuse les envois.',
+      }),
+      defineField({
+        name: 'event',
+        title: 'Édition concernée',
+        type: 'string',
+        description: 'Enregistrée avec chaque inscription, pour les retrouver par édition. Ex. « MICI Challenge 2027 ».',
+        validation: (rule) => [rule.max(60), rule.custom(whenOn('L’édition'))],
+      }),
+      // Titre obligatoire seulement quand le formulaire est affiché : une section masquée et vide ne bloque pas la publication.
+      ...heading({lede: true, requiredIf: whenOn('Le titre')}),
+      defineField({name: 'image', title: 'Visuel de gauche', type: 'figure', description: 'Visuel vertical, recadré à la hauteur du formulaire (masqué sur mobile). Laissé vide : le formulaire est centré.'}),
+      defineField({
+        name: 'specialties',
+        title: 'Spécialités proposées',
+        type: 'array',
+        of: [defineArrayMember({type: 'string', validation: (rule) => rule.required().max(60)})],
+        description: 'Liste du champ « Spécialité », dans cet ordre.',
+        validation: (rule) => [rule.unique(), rule.max(30), rule.custom(whenOn('La liste des spécialités', (v) => Array.isArray(v) && v.length > 0))],
+      }),
+      defineField({name: 'phoneNote', title: 'Note sous le téléphone', type: 'string', description: 'Ex. « En renseignant un numéro de téléphone, j’accepte de recevoir un SMS de rappel avant l’évènement. »', validation: (rule) => rule.max(160)}),
+      richText({name: 'notice', title: 'Mentions sur les données personnelles', description: 'Petit texte au-dessus des cases à cocher. Sélectionner un mot pour le mettre en gras ou y poser un lien.', max: 3000}),
+      defineField({
+        name: 'consents',
+        title: 'Cases à cocher',
+        type: 'array',
+        of: [defineArrayMember({
+          type: 'object',
+          name: 'registrationConsent',
+          title: 'Case à cocher',
+          fields: [
+            richText({name: 'text', title: 'Texte', required: true, max: 400}),
+            defineField({name: 'required', title: 'Obligatoire pour s’inscrire', type: 'boolean', initialValue: false}),
+          ],
+          preview: {
+            select: {blocks: 'text', required: 'required'},
+            prepare: ({blocks, required}) => ({
+              title: (blocks || []).flatMap((b: {children?: {text?: string}[]}) => b.children || []).map((c: {text?: string}) => c.text).join('') || 'Case à cocher',
+              subtitle: required ? 'Obligatoire' : 'Facultative',
+            }),
+          },
+        })],
+        description: 'Ce qui est coché, avec le texte affiché à ce moment-là, est enregistré avec chaque inscription.',
+        validation: (rule) => rule.max(5),
+      }),
+      defineField({name: 'button', title: 'Libellé du bouton', type: 'string', description: 'Ex. « Je participe »', validation: (rule) => [rule.max(40), rule.custom(whenOn('Le libellé du bouton'))]}),
+      defineField({name: 'success', title: 'Message de confirmation', type: 'text', rows: 2, description: 'Remplace le formulaire une fois l’inscription envoyée.', validation: (rule) => [rule.max(200), rule.custom(whenOn('Le message de confirmation'))]}),
     ]),
     section('experience', 'L’expérience du débat', [
       ...heading({lede: true}),

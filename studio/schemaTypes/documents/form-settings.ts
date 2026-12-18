@@ -14,7 +14,7 @@ export const formSettings = defineType({
       title: 'Prévenir à chaque inscription',
       type: 'array',
       of: [defineArrayMember({type: 'string', validation: (rule) => rule.email().error('Adresse e-mail invalide')})],
-      description: 'Ces adresses reçoivent un e-mail à chaque nouvelle inscription. Laisser vide pour ne prévenir personne.',
+      description: 'Ces adresses reçoivent un e-mail à chaque nouvelle inscription, à la liste d’envoi comme à une édition. Laisser vide pour ne prévenir personne.',
       validation: (rule) => rule.unique(),
     }),
   ],

@@ -4,24 +4,27 @@ import sanityContent from './content/vite-plugin.js';
 
 const page = (p) => resolve(import.meta.dirname, p);
 
-// En développement, /api/subscribe est servi par la même fonction que sur Vercel (api/subscribe.js).
+// En développement, /api/subscribe et /api/register sont servis par les mêmes fonctions que sur Vercel (api/*.js).
 // Variables lues dans .env.local (SANITY_WRITE_TOKEN, RESEND_API_KEY, MAIL_FROM).
+const API_ROUTES = ['subscribe', 'register'];
 const devApi = () => ({
   name: 'dev-api',
   configureServer(server) {
     Object.assign(process.env, loadEnv('development', import.meta.dirname, ''));
-    server.middlewares.use('/api/subscribe', async (req, res) => {
-      const { POST } = await server.ssrLoadModule('/api/subscribe.js');
-      const chunks = [];
-      for await (const c of req) chunks.push(c);
-      const request = new Request(`http://${req.headers.host}/api/subscribe`, {
-        method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
+    for (const route of API_ROUTES) {
+      server.middlewares.use(`/api/${route}`, async (req, res) => {
+        const { POST } = await server.ssrLoadModule(`/api/${route}.js`);
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const request = new Request(`http://${req.headers.host}/api/${route}`, {
+          method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
+        });
+        const out = req.method === 'POST' ? await POST(request) : new Response(null, { status: 405 });
+        res.statusCode = out.status;
+        out.headers.forEach((v, k) => res.setHeader(k, v));
+        res.end(Buffer.from(await out.arrayBuffer()));
       });
-      const out = req.method === 'POST' ? await POST(request) : new Response(null, { status: 405 });
-      res.statusCode = out.status;
-      out.headers.forEach((v, k) => res.setHeader(k, v));
-      res.end(Buffer.from(await out.arrayBuffer()));
-    });
+    }
   },
 });
 

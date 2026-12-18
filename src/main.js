@@ -262,6 +262,74 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
+/* ---------- Inscription à l'édition ---------- */
+// Formulaire affiché depuis le Studio (Page d'accueil → Inscription à l'édition). Envoi à api/register.js, qui refait
+// les mêmes contrôles ; champ piège « website » et délai de saisie : anti-spam. Une fois inscrit, le message du Studio remplace le formulaire.
+const booking = $('#booking');
+if (booking) {
+  const shownAt = performance.now();
+  const done = $('#bookingDone'), bMsg = $('.booking__msg', booking), bBtn = $('.booking__submit', booking);
+  const NAME = /^\p{L}[\p{L}\p{M} '’.-]*$/u;
+  const CHECKS = {
+    lastName: [(v) => v && NAME.test(v), 'Merci d’indiquer votre nom.'],
+    firstName: [(v) => v && NAME.test(v), 'Merci d’indiquer votre prénom.'],
+    specialty: [(v) => !!v, 'Merci de choisir votre spécialité.'],
+    email: [(v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Merci de saisir une adresse mail valide.'],
+    postalCode: [(v) => !v || /^\d{5}$/.test(v.replace(/\s/g, '')), 'Le code postal compte 5 chiffres.'],
+    phone: [(v) => !v || /^\+?\d{9,15}$/.test(v.replace(/[\s.()-]/g, '')), 'Merci de vérifier ce numéro de téléphone.'],
+    consents: [(v, el) => !el.required || el.checked, 'Cette case est obligatoire pour vous inscrire.'],
+  };
+  const SERVER_ERRORS = {
+    fields: 'Merci de vérifier les champs signalés.',
+    closed: 'Les inscriptions à cette édition sont closes.',
+    rate: 'Trop d’essais : merci de réessayer dans quelques minutes.',
+    default: 'L’inscription n’a pas pu être enregistrée. Merci de réessayer.',
+  };
+  const controls = [...booking.elements].filter((el) => CHECKS[el.name]);
+  const errorOf = (el) => (CHECKS[el.name][0](el.value.trim(), el) ? '' : CHECKS[el.name][1]);
+  const setError = (el, msg) => {
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    const out = document.getElementById(el.getAttribute('aria-describedby').split(' ').pop());
+    if (out) out.textContent = msg;
+  };
+  // Une erreur signalée s'efface dès que le champ est corrigé ; un champ texte rempli est vérifié en le quittant.
+  controls.forEach((el) => {
+    el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => { if (el.hasAttribute('aria-invalid')) setError(el, errorOf(el)); });
+    if (el.tagName === 'INPUT' && el.type !== 'checkbox') el.addEventListener('blur', () => { if (el.value.trim()) setError(el, errorOf(el)); });
+  });
+  booking.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (booking.classList.contains('is-sending')) return;
+    const bad = controls.filter((el) => { const m = errorOf(el); setError(el, m); return !!m; });
+    if (bad.length) { bMsg.textContent = SERVER_ERRORS.fields; bad[0].focus(); return; }
+    const f = booking.elements;
+    const payload = {
+      ...Object.fromEntries(['lastName', 'firstName', 'specialty', 'email', 'postalCode', 'phone'].map((k) => [k, f[k].value.trim()])),
+      consents: controls.filter((el) => el.type === 'checkbox' && el.checked).map((el) => el.value),
+      website: f.website.value,
+      t: Math.round(performance.now() - shownAt),
+    };
+    booking.classList.add('is-sending'); bBtn.disabled = true; booking.setAttribute('aria-busy', 'true');
+    bMsg.textContent = 'Envoi…';
+    try {
+      const res = await fetch('/api/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw Object.assign(new Error(), { code: data.error, fields: data.fields || [] });
+      booking.hidden = true; done.hidden = false; done.focus();
+    } catch (err) {
+      // Champs refusés par le serveur : signalés comme ceux vérifiés ici (« consent:<clé> » = case à cocher)
+      const refused = (err.fields || []).map((n) => (n.startsWith('consent:')
+        ? controls.find((el) => el.type === 'checkbox' && el.value === n.slice(8))
+        : f[n])).filter(Boolean);
+      refused.forEach((el) => setError(el, CHECKS[el.name][1]));
+      refused[0]?.focus();
+      bMsg.textContent = SERVER_ERRORS[err.code] || SERVER_ERRORS.default;
+    } finally {
+      booking.classList.remove('is-sending'); bBtn.disabled = false; booking.removeAttribute('aria-busy');
+    }
+  });
+}
+
 /* ---------- Apparitions au scroll ---------- */
 // Titres et textes montent en fondu, dans l'ordre de lecture.
 // Étiquettes bilingues : le coréen se retourne vers l'arrière et révèle le français (src/labelflip.js).
