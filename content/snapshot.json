@@ -6,9 +6,69 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
-      "deskTVA": null,
-      "deskTVB": null,
-      "deskTVC": null,
+      "deskTVA": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-852fb094e49710581ef81ede4eeda6623c645085-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#502ed5"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/852fb094e49710581ef81ede4eeda6623c645085-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "deskTVB": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-c69b9b765927685009b078b0ff1a9414cd06eea4-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#aa5f9a"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c69b9b765927685009b078b0ff1a9414cd06eea4-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "deskTVC": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-9df1fd6d8ce6f14eaf59b8489be199db8b2efd27-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#4b6aa5"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/9df1fd6d8ce6f14eaf59b8489be199db8b2efd27-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
       "lectern": [
         "Le",
         "lancement"
@@ -19,7 +79,7 @@
       "set": "studio",
       "summary": "Résumé de l’édition 2022 à renseigner.",
       "teamA": {
-        "color": "#493e8b",
+        "color": "#654ad3",
         "label": "Équipe",
         "speakers": [
           {
@@ -256,7 +316,7 @@
         "_type": "image",
         "alt": null,
         "asset": {
-          "_id": "image-76fc3d99627ca1b4c6fc8c8a634d8419d517156f-1920x1080-webp",
+          "_id": "image-852fb094e49710581ef81ede4eeda6623c645085-1920x1080-png",
           "metadata": {
             "dimensions": {
               "height": 1080,
@@ -264,11 +324,11 @@
             },
             "palette": {
               "dominant": {
-                "background": "#2e3869"
+                "background": "#502ed5"
               }
             }
           },
-          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/76fc3d99627ca1b4c6fc8c8a634d8419d517156f-1920x1080.webp"
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/852fb094e49710581ef81ede4eeda6623c645085-1920x1080.png"
         },
         "crop": null,
         "hotspot": null
@@ -277,7 +337,7 @@
         "_type": "image",
         "alt": null,
         "asset": {
-          "_id": "image-76fc3d99627ca1b4c6fc8c8a634d8419d517156f-1920x1080-webp",
+          "_id": "image-c69b9b765927685009b078b0ff1a9414cd06eea4-1920x1080-png",
           "metadata": {
             "dimensions": {
               "height": 1080,
@@ -285,11 +345,11 @@
             },
             "palette": {
               "dominant": {
-                "background": "#2e3869"
+                "background": "#aa5f9a"
               }
             }
           },
-          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/76fc3d99627ca1b4c6fc8c8a634d8419d517156f-1920x1080.webp"
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c69b9b765927685009b078b0ff1a9414cd06eea4-1920x1080.png"
         },
         "crop": null,
         "hotspot": null
@@ -323,9 +383,69 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
-      "deskTVA": null,
-      "deskTVB": null,
-      "deskTVC": null,
+      "deskTVA": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-a2224b9ae57b29801c2c0610114c31978db48324-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#f4f4fc"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a2224b9ae57b29801c2c0610114c31978db48324-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "deskTVB": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-f778213587821adecb5f501cc361530cddd7a785-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#d4c0d2"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/f778213587821adecb5f501cc361530cddd7a785-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "deskTVC": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-790f9943be0da4802263fcfb6d17c1ef2e04967c-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#54b4b3"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/790f9943be0da4802263fcfb6d17c1ef2e04967c-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
       "lectern": [
         "Le premier",
         "débat"
@@ -599,7 +719,7 @@
         "_type": "image",
         "alt": null,
         "asset": {
-          "_id": "image-7b728d706df53c6f041992778055baecb66ec0e3-1920x1080-png",
+          "_id": "image-a2224b9ae57b29801c2c0610114c31978db48324-1920x1080-png",
           "metadata": {
             "dimensions": {
               "height": 1080,
@@ -607,11 +727,11 @@
             },
             "palette": {
               "dominant": {
-                "background": "#c4bdda"
+                "background": "#f4f4fc"
               }
             }
           },
-          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7b728d706df53c6f041992778055baecb66ec0e3-1920x1080.png"
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a2224b9ae57b29801c2c0610114c31978db48324-1920x1080.png"
         },
         "crop": null,
         "hotspot": null
@@ -620,7 +740,7 @@
         "_type": "image",
         "alt": null,
         "asset": {
-          "_id": "image-a9a49dfb348a764340008767e97df9605ac63e80-1920x1080-png",
+          "_id": "image-f778213587821adecb5f501cc361530cddd7a785-1920x1080-png",
           "metadata": {
             "dimensions": {
               "height": 1080,
@@ -628,11 +748,11 @@
             },
             "palette": {
               "dominant": {
-                "background": "#dec0dc"
+                "background": "#d4c0d2"
               }
             }
           },
-          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a9a49dfb348a764340008767e97df9605ac63e80-1920x1080.png"
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/f778213587821adecb5f501cc361530cddd7a785-1920x1080.png"
         },
         "crop": null,
         "hotspot": null
@@ -641,7 +761,7 @@
         "_type": "image",
         "alt": null,
         "asset": {
-          "_id": "image-e72496b7b181e933045b41e71a10800c6ec59ffc-1920x1080-webp",
+          "_id": "image-c99c5168437ad6bfef930197560d8040280a3dc4-1920x1080-png",
           "metadata": {
             "dimensions": {
               "height": 1080,
@@ -649,11 +769,11 @@
             },
             "palette": {
               "dominant": {
-                "background": "#3b3657"
+                "background": "#54b4b2"
               }
             }
           },
-          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/e72496b7b181e933045b41e71a10800c6ec59ffc-1920x1080.webp"
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c99c5168437ad6bfef930197560d8040280a3dc4-1920x1080.png"
         },
         "crop": null,
         "hotspot": null
