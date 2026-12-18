@@ -20,13 +20,13 @@
         "label": "Équipe",
         "speakers": [
           {
-            "city": "Besançon",
-            "name": "Pr. Vuitton",
+            "city": "Montpellier",
+            "name": "Dr. Altwegg",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-87375a5d07e951d25f551408b6cb40c2575a5bcc-800x800-png",
+                "_id": "image-17f5e271ffa67480c1b269d9079bdf705f7d091d-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -34,17 +34,135 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#c79889"
+                      "background": "#b08d72"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/87375a5d07e951d25f551408b6cb40c2575a5bcc-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/17f5e271ffa67480c1b269d9079bdf705f7d091d-800x800.png"
               },
               "crop": null,
               "hotspot": null
             },
             "role": "Gastro-entérologue"
           },
+          {
+            "city": "Bordeaux",
+            "name": "Pr. Laharie",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-d7345980a4f5f23956fd6592dadbb49ccc4971d8-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#987265"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/d7345980a4f5f23956fd6592dadbb49ccc4971d8-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Grenoble",
+            "name": "Pr. Mathieu",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-c4cdedbb099af6d0ade95f0bef723962938f7ff5-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#c79283"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c4cdedbb099af6d0ade95f0bef723962938f7ff5-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          }
+        ],
+        "tag": "#1"
+      },
+      "teamB": {
+        "color": "#ac5c9a",
+        "label": "Équipe",
+        "speakers": [
+          {
+            "city": "Lille",
+            "name": "Dr. Nachury",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-4c1da366951f7e252119d46b8cb021477b94f489-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#ac5c9c"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/4c1da366951f7e252119d46b8cb021477b94f489-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Neuilly-sur-Seine",
+            "name": "Pr. Bouhnik",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-e79ceee6dc24b5546bc5449080d62cfdaaa81091-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#ac5c9c"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/e79ceee6dc24b5546bc5449080d62cfdaaa81091-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          }
+        ],
+        "tag": "#3"
+      },
+      "teamC": {
+        "color": "#493e8b",
+        "label": "Équipe",
+        "speakers": [
           {
             "city": "Nancy",
             "name": "Pr. Peyrin-Biroulet",
@@ -96,48 +214,15 @@
               "hotspot": null
             },
             "role": "Gastro-entérologue"
-          }
-        ],
-        "tag": "#1"
-      },
-      "teamB": {
-        "color": "#ac5c9a",
-        "label": "Équipe",
-        "speakers": [
-          {
-            "city": "Amiens",
-            "name": "Pr. Fumery",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-c6756ca7f471698490026946c3cd6534b58cb132-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#ac5c9c"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c6756ca7f471698490026946c3cd6534b58cb132-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
           },
           {
-            "city": "Neuilly-sur-Seine",
-            "name": "Pr. Bouhnik",
+            "city": "Besançon",
+            "name": "Pr. Vuitton",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-e79ceee6dc24b5546bc5449080d62cfdaaa81091-800x800-png",
+                "_id": "image-87375a5d07e951d25f551408b6cb40c2575a5bcc-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -145,122 +230,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#ac5c9c"
+                      "background": "#c79889"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/e79ceee6dc24b5546bc5449080d62cfdaaa81091-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Lille",
-            "name": "Dr. Nachury",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-4c1da366951f7e252119d46b8cb021477b94f489-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#ac5c9c"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/4c1da366951f7e252119d46b8cb021477b94f489-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          }
-        ],
-        "tag": "#3"
-      },
-      "teamC": {
-        "color": "#493e8b",
-        "label": "Équipe",
-        "speakers": [
-          {
-            "city": "Grenoble",
-            "name": "Pr. Mathieu",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-c4cdedbb099af6d0ade95f0bef723962938f7ff5-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#c79283"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/c4cdedbb099af6d0ade95f0bef723962938f7ff5-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Bordeaux",
-            "name": "Pr. Laharie",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-d7345980a4f5f23956fd6592dadbb49ccc4971d8-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#987265"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/d7345980a4f5f23956fd6592dadbb49ccc4971d8-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Montpellier",
-            "name": "Dr. Altwegg",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-17f5e271ffa67480c1b269d9079bdf705f7d091d-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#b08d72"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/17f5e271ffa67480c1b269d9079bdf705f7d091d-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/87375a5d07e951d25f551408b6cb40c2575a5bcc-800x800.png"
               },
               "crop": null,
               "hotspot": null
