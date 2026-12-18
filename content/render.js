@@ -48,6 +48,24 @@ const linkAttrs = (l) => {
 };
 const cta = (c, cls) => (c?.label && linkHref(c) ? `<a class="chip ${cls}" ${linkAttrs(c)}>${esc(c.label)} <i>↗</i></a>` : '');
 
+/* ---------- Texte enrichi (studio/schemaTypes/primitives/rich-text.ts) ---------- */
+/** Contenu d'un bloc : texte échappé, gras, liens typés (même résolveur que les boutons) */
+function inline(block = {}) {
+  const defs = Object.fromEntries((block.markDefs || []).map((d) => [d._key, d]));
+  return (block.children || []).map((span) => {
+    let html = esc(span.text || '').replace(/\n/g, '<br />');
+    for (const m of span.marks || []) {
+      if (m === 'strong') html = `<strong>${html}</strong>`;
+      else if (defs[m]) { const a = linkAttrs(defs[m]); if (a) html = `<a ${a}>${html}</a>`; }
+    }
+    return html;
+  }).join('');
+}
+/** Blocs -> paragraphes */
+const rich = (blocks = [], cls = '') => (blocks || []).filter((b) => b?._type === 'block').map((b) => `<p${cls ? ` class="${cls}"` : ''}>${inline(b)}</p>`).join('');
+/** Blocs -> une seule ligne de texte (libellé d'une case à cocher) */
+const richInline = (blocks = []) => (blocks || []).filter((b) => b?._type === 'block').map(inline).join('<br />');
+
 /* ---------- Images ---------- */
 const WIDTHS = [320, 480, 640, 800, 1080, 1280, 1600, 1920, 2400];
 /** Dimensions utiles d'une image après recadrage Sanity */
@@ -228,48 +246,42 @@ function concept(s = {}) {
     </section>`;
 }
 
-/* Édition à venir : teaser dans la direction artistique de l'édition annoncée (Figma « P3 · Teaser 2027 — Compte à rebours »).
-   Le logo, le damier et les biseaux sont des éléments graphiques de la maquette (public/assets/teaser-*.svg) ; tout le texte vient du Studio. */
+/* Édition à venir : bandeau condensé dans la direction artistique de l'édition annoncée (Figma « Piste B — Bandeau condensé »).
+   Le compte à rebours est sur fond jaune, l'annonce sur fond noir ; le bouton mène au formulaire d'inscription.
+   Les biseaux et le drapeau sont des éléments graphiques de la maquette (public/assets/teaser-*.svg) ; tout le texte vient du Studio. */
 const MARKERS = ['grey', 'yellow', 'red'];
 /** Bloc biseauté de la maquette : biseau, contenu, biseau retourné */
 const bevel = (color, inner, cls) => `<span class="cover__bevel cover__bevel--${color}${cls ? ` ${cls}` : ''}"><img src="/assets/teaser-slant-${color}.svg" alt="" width="8" height="24" /><span>${inner}</span><img class="cover__flip" src="/assets/teaser-slant-${color}.svg" alt="" width="8" height="24" /></span>`;
-function cover(s = {}) {
-  const days = daysUntil(s.date);
-  const teams = [s.teamA, s.teamB].filter(Boolean);
-  const vs = s.versus ? `<p class="cover__mono cover__mono--dim">${esc(s.versus)}</p>` : '';
-  const infos = (s.infos || []).filter((i) => i?.label && i?.value).slice(0, 3);
-  const c = s.cta;
-  return `<section class="cover container" id="edition-a-venir">
-      <div class="cover__card reveal">
-        <div class="cover__side">
-          <div class="cover__top">
-            <img class="cover__logo" src="/assets/teaser-logo-27.svg" alt="" width="223" height="48" loading="lazy" />
-            ${teams.length ? `<div class="cover__match">
-              ${s.matchLabel ? `<p class="cover__mono cover__mono--dim">${esc(s.matchLabel)}</p>` : ''}
-              ${teams.map((t) => `<p class="cover__team">${esc(t)}</p>`).join(vs)}
-            </div>` : ''}
-          </div>
-          <div class="cover__finish">
-            <div class="cover__damier"><img src="/assets/teaser-damier.svg" alt="" width="1552" height="106" loading="lazy" /></div>
-            <div class="cover__count">
-              ${days != null ? `<p class="cover__mono">${esc(s.countdownLabel)}</p>
-              <p class="cover__days" data-countdown="${esc(s.date)}">${countdownText(days)}</p>` : ''}
-            </div>
-          </div>
-        </div>
-        <div class="cover__main">
-          <div class="cover__content">
-            ${s.pill ? `<p class="cover__tag" data-anim="up">${bevel('grey', '<img src="/assets/teaser-flag.svg" alt="" width="9" height="8" />')}${bevel('yellow', esc(s.pill))}</p>` : ''}
-            <h2 class="cover__title">${lines(s.title)}</h2>
-            ${paras(s.text).map((p) => `<p class="cover__text" data-anim="up">${lines(p)}</p>`).join('')}
-            ${c?.label && linkHref(c) ? `<a class="cover__cta" data-anim="up" ${linkAttrs(c)}><img src="/assets/teaser-cta-slant.svg" alt="" width="27" height="48" /><span>${esc(c.label)}<img src="/assets/teaser-arrow.svg" alt="" width="26" height="26" /></span></a>` : ''}
-          </div>
-          ${infos.length ? `<dl class="cover__infos" data-anim="up">
-            ${infos.map((i) => `<div class="cover__info">
-              <dt class="cover__mono cover__mono--dim"><i class="cover__marker cover__marker--${MARKERS.includes(i.marker) ? i.marker : 'grey'}"></i>${esc(i.label)}</dt>
-              <dd class="cover__value">${esc(i.value)}</dd>
+/** Infos pratiques de l'édition annoncée (lieu, date, horaires), partagées par le bandeau et le formulaire */
+const coverInfos = (s = {}) => (s.infos || []).filter((i) => i?.label && i?.value).slice(0, 3);
+const infoList = (infos, cls) => (infos.length ? `<dl class="${cls}">
+            ${infos.map((i) => `<div class="t-info">
+              <dt class="t-mono t-mono--dim"><i class="t-marker t-marker--${MARKERS.includes(i.marker) ? i.marker : 'grey'}"></i>${esc(i.label)}</dt>
+              <dd class="t-info__value">${esc(i.value)}</dd>
             </div>`).join('\n            ')}
-          </dl>` : ''}
+          </dl>` : '');
+/** Compte à rebours « J-… » : écrit au build, recalculé chaque jour dans le navigateur (src/main.js) */
+const countdown = (s = {}, cls) => {
+  const days = daysUntil(s.date);
+  return days != null ? `<p class="t-mono">${esc(s.countdownLabel)}</p>
+            <p class="${cls}" data-countdown="${esc(s.date)}">${countdownText(days)}</p>` : '';
+};
+function cover(s = {}) {
+  const c = s.cta;
+  return `<section class="cover teaser-da container" id="edition-a-venir">
+      <div class="cover__band reveal">
+        <div class="cover__count">
+          ${countdown(s, 'cover__days')}
+        </div>
+        <div class="cover__checker" aria-hidden="true"></div>
+        <div class="cover__content">
+          ${s.pill ? `<p class="cover__tag" data-anim="up">${bevel('grey', '<img src="/assets/teaser-flag.svg" alt="" width="9" height="8" />')}${bevel('yellow', esc(s.pill))}</p>` : ''}
+          <h2 class="cover__title">${lines(s.title)}</h2>
+          ${paras(s.text).map((p) => `<p class="cover__text" data-anim="up">${lines(p)}</p>`).join('')}
+        </div>
+        <div class="cover__aside">
+          ${infoList(coverInfos(s), 'cover__infos')}
+          ${c?.label && linkHref(c) ? `<a class="cover__cta" ${linkAttrs(c)}><span>${esc(c.label)}</span><img src="/assets/teaser-arrow.svg" alt="" width="24" height="24" /></a>` : ''}
         </div>
       </div>
     </section>`;
@@ -323,28 +335,78 @@ function celltrion(s = {}) {
     </section>`;
 }
 
-function signup(s = {}) {
-  return `<section class="next container" id="inscription">
-      <div class="grid8">
-        <figure class="media next__photo reveal">${picture(s.image, { ratio: 518 / 350, sizes: SZ.three8 })}</figure>
-        <div class="next__panel">
-          <div class="next__inner">
-            <div class="stack stack--24">
-              <div class="stack stack--12">
-                ${pill(s.pill, s.pillKo, 'orange')}
-                <h2 class="h-36">${lines(s.title)}</h2>
-              </div>
-              ${text(s.text)}
+/* Inscription à l'édition (Figma « Section / Inscription édition ») : à gauche, l'affiche de l'édition annoncée
+   (données de la section « Édition à venir ») ; à droite, le formulaire, envoyé à api/subscribe.js (src/main.js).
+   Les champs obligatoires sont fixés ici et dans l'API ; libellés, spécialités, cases et mentions viennent du Studio. */
+function signup(s = {}, cover = {}) {
+  const f = s.fields || {}, k = s.consents || {};
+  const teams = [cover.teamA, cover.teamB].filter(Boolean);
+  const vs = cover.versus ? `<p class="t-mono t-mono--dim">${esc(cover.versus)}</p>` : '';
+  const label = (field, id, required) => `<label class="field__label" for="${id}">${esc(field?.label || '')}${required ? '<span aria-hidden="true">*</span>' : ''}</label>`;
+  const input = (key, { type = 'text', required = false, auto, extra = '', max = 80, hint = '' } = {}) => {
+    const fld = f[key] || {}, id = `su-${key}`;
+    return `<div class="field">
+              ${label(fld, id, required)}
+              <input class="field__input" id="${id}" name="${key}" type="${type}" maxlength="${max}"${auto ? ` autocomplete="${auto}"` : ''}${fld.placeholder ? ` placeholder="${esc(fld.placeholder)}"` : ''}${required ? ' required' : ''}${extra}${hint ? ` aria-describedby="${id}-hint"` : ''} />
+              ${hint ? `<p class="field__hint" id="${id}-hint">${lines(hint)}</p>` : ''}
+            </div>`;
+  };
+  const options = (f.specialties || []).filter(Boolean).map((o) => `<option>${esc(o)}</option>`).join('');
+  const check = (key, blocks, required) => (blocks?.length ? `<label class="check">
+              <input type="checkbox" name="${key}"${required ? ' required' : ''} />
+              <span>${richInline(blocks)}</span>
+            </label>` : '');
+  return `<section class="signup container" id="inscription">
+      <div class="signup__grid">
+        <div class="signup__visual teaser-da reveal">
+          <div class="signup__poster">
+            <div class="signup__top">
+              <img class="signup__logo" src="/assets/teaser-logo-tour-27.svg" alt="" width="240" height="46.452" loading="lazy" />
+              ${teams.length ? `<div class="signup__match">
+                ${cover.matchLabel ? `<p class="t-mono t-mono--dim">${esc(cover.matchLabel)}</p>` : ''}
+                ${teams.map((t) => `<p class="signup__team">${esc(t)}</p>`).join(vs)}
+              </div>` : ''}
             </div>
-            <div class="next__form">
-              <form class="newsletter" id="newsletter" novalidate data-success="${esc(s.success || 'Merci !')}">
-                <input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="${esc(s.placeholder || 'Votre adresse mail')}" aria-label="Adresse mail" required />
-                <input class="newsletter__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-                <button type="submit" class="chip chip--brown">${esc(s.button || 'S’inscrire')}</button>
-              </form>
-              <p class="newsletter__msg" id="nlMsg" role="status"></p>
+            ${infoList(coverInfos(cover), 'signup__infos')}
+          </div>
+          <div class="signup__damier" aria-hidden="true"><img src="/assets/teaser-damier.svg" alt="" width="1552" height="106" loading="lazy" /></div>
+          <div class="signup__count">
+            ${countdown(cover, 'signup__days')}
+          </div>
+        </div>
+        <div class="signup__panel">
+          <div class="signup__head">
+            ${pill(s.pill, s.pillKo, 'lime')}
+            <div class="stack stack--12">
+              <h2 class="h-36">${lines(s.title)}</h2>
+              ${paras(s.text).map((p) => `<p class="body signup__lede">${lines(p)}</p>`).join('')}
             </div>
           </div>
+          <form class="signup__form" id="signupForm" novalidate data-success="${esc(s.success || '')}">
+            <div class="signup__fields">
+              ${input('lastName', { required: true, auto: 'family-name' })}
+              ${input('firstName', { required: true, auto: 'given-name' })}
+              <div class="field">
+                ${label(f.specialty, 'su-specialty', true)}
+                <select class="field__input field__select" id="su-specialty" name="specialty" required>
+                  <option value="" disabled selected>${esc(f.specialty?.placeholder || '')}</option>
+                  ${options}
+                </select>
+              </div>
+              ${input('email', { type: 'email', required: true, auto: 'email', max: 254, extra: ' inputmode="email"' })}
+              ${input('postalCode', { auto: 'postal-code', max: 5, extra: ' inputmode="numeric" pattern="[0-9]{5}"' })}
+              ${input('phone', { type: 'tel', auto: 'tel', max: 20, hint: f.phoneHint })}
+            </div>
+            <div class="signup__checks">
+              ${check('hcp', k.hcp, true)}
+              ${check('terms', k.terms, true)}
+              ${check('optOut', k.optOut, false)}
+            </div>
+            <input class="signup__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="signup__submit">${esc(s.button || '')}<img src="/assets/form-arrow.svg" alt="" width="16" height="16" /></button>
+            <p class="signup__msg" id="signupMsg" role="status"></p>
+          </form>
+          ${s.notice?.length ? `<div class="signup__notice">${rich(s.notice)}</div>` : ''}
         </div>
       </div>
     </section>`;
@@ -517,7 +579,7 @@ export function renderPage(html, content, page = {}) {
     ...shared,
     head: head(settings),
     editions: editionTabs((content.editions || []).filter((e) => data.editions[e.year]), data.current),
-    main: [intro(home.intro), concept(home.concept), cover(home.cover), experience(home.experience), celltrion(home.celltrion), signup(home.signup), gallery(home.gallery), faq(home.faq)].join('\n\n    '),
+    main: [intro(home.intro), concept(home.concept), cover(home.cover), experience(home.experience), celltrion(home.celltrion), gallery(home.gallery), signup(home.signup, home.cover), faq(home.faq)].join('\n\n    '),
     data: `<script type="application/json" id="stage-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
   };
   return html.replace(/<!--@(\w+)-->/g, (m, k) => (k in blocks ? blocks[k] : m));

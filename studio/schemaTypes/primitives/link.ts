@@ -34,6 +34,38 @@ const only = (kind: string) => ({parent}: {parent?: Link}) => parent?.kind !== k
 const requiredFor = (kind: string, label: string) => (value: unknown, ctx: {parent?: unknown}) =>
   (ctx.parent as Link | undefined)?.kind === kind && !value ? `${label} est obligatoire pour ce type de lien` : true
 
+/** Cible d'un lien (sans libellé) : partagée par le bouton et par le lien dans un texte enrichi */
+const targetFields = [
+  defineField({
+    name: 'kind',
+    title: 'Vers',
+    type: 'string',
+    options: {list: KINDS, layout: 'radio'},
+    initialValue: 'section',
+    validation: (rule) => rule.required(),
+  }),
+  defineField({
+    name: 'section', title: 'Section', type: 'string', options: {list: SECTIONS}, hidden: only('section'),
+    validation: (rule) => rule.custom(requiredFor('section', 'La section')),
+  }),
+  defineField({
+    name: 'edition', title: 'Édition', type: 'reference', to: [{type: 'edition'}], hidden: only('edition'),
+    validation: (rule) => rule.custom(requiredFor('edition', 'L’édition')),
+  }),
+  defineField({
+    name: 'legal', title: 'Page légale', type: 'string', options: {list: LEGAL_PAGES}, hidden: only('legal'),
+    validation: (rule) => rule.custom(requiredFor('legal', 'La page')),
+  }),
+  defineField({
+    name: 'url', title: 'Adresse du site', type: 'url', hidden: only('url'),
+    validation: (rule) => rule.uri({scheme: ['https', 'http']}).custom(requiredFor('url', 'L’adresse')),
+  }),
+  defineField({
+    name: 'email', title: 'Adresse e-mail', type: 'string', hidden: only('email'),
+    validation: (rule) => rule.email().custom(requiredFor('email', 'L’adresse e-mail')),
+  }),
+]
+
 export const cta = defineType({
   name: 'cta',
   title: 'Bouton',
@@ -41,34 +73,7 @@ export const cta = defineType({
   icon: LinkIcon,
   fields: [
     defineField({name: 'label', title: 'Libellé', type: 'string', validation: (rule) => rule.required().max(40)}),
-    defineField({
-      name: 'kind',
-      title: 'Vers',
-      type: 'string',
-      options: {list: KINDS, layout: 'radio'},
-      initialValue: 'section',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'section', title: 'Section', type: 'string', options: {list: SECTIONS}, hidden: only('section'),
-      validation: (rule) => rule.custom(requiredFor('section', 'La section')),
-    }),
-    defineField({
-      name: 'edition', title: 'Édition', type: 'reference', to: [{type: 'edition'}], hidden: only('edition'),
-      validation: (rule) => rule.custom(requiredFor('edition', 'L’édition')),
-    }),
-    defineField({
-      name: 'legal', title: 'Page légale', type: 'string', options: {list: LEGAL_PAGES}, hidden: only('legal'),
-      validation: (rule) => rule.custom(requiredFor('legal', 'La page')),
-    }),
-    defineField({
-      name: 'url', title: 'Adresse du site', type: 'url', hidden: only('url'),
-      validation: (rule) => rule.uri({scheme: ['https', 'http']}).custom(requiredFor('url', 'L’adresse')),
-    }),
-    defineField({
-      name: 'email', title: 'Adresse e-mail', type: 'string', hidden: only('email'),
-      validation: (rule) => rule.email().custom(requiredFor('email', 'L’adresse e-mail')),
-    }),
+    ...targetFields,
     // Ancien champ texte libre, converti par la migration « typed-links ». Visible seulement s'il reste rempli.
     defineField({
       name: 'href', title: 'Ancien lien (à remplacer)', type: 'string', readOnly: true,
@@ -77,6 +82,15 @@ export const cta = defineType({
     }),
   ],
   options: {collapsible: false},
+})
+
+/** Lien dans un texte enrichi (annotation) : la même cible que le bouton, le texte sélectionné sert de libellé. */
+export const inlineLink = defineType({
+  name: 'inlineLink',
+  title: 'Lien',
+  type: 'object',
+  icon: LinkIcon,
+  fields: targetFields,
 })
 
 /** Usine : un champ « bouton » configuré, le même partout (ticker, sections, cartes) */

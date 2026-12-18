@@ -1,5 +1,5 @@
 import {createLinkField} from '../primitives/link'
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType, type Rule} from 'sanity'
 import {HomeIcon} from '@sanity/icons/Home'
 import {heading, koLabel, PARAGRAPHS} from '../shared'
 
@@ -41,7 +41,17 @@ export const home = defineType({
     ]),
     section('cover', 'Édition à venir', [
       // Pas d'étiquette en coréen ici : l'étiquette de cette section suit la direction artistique de l'édition annoncée.
-      ...heading({lede: true}).filter((f) => f.name !== 'pillKo'),
+      // Bandeau condensé (Figma « Piste B — Bandeau condensé ») : titre et texte courts pour tenir sur 240 px de haut.
+      // L'affiche des équipes et les infos pratiques servent aussi au visuel du formulaire d'inscription.
+      ...heading({lede: true}).filter((f) => f.name !== 'pillKo').map((f) => {
+        if (f.name === 'title') return {...f, description: 'Deux lignes au plus (un retour à la ligne est conservé sur grand écran).', validation: (rule: Rule) => [
+          rule.required(),
+          rule.max(48).warning('48 caractères maximum conseillés'),
+          rule.custom((v?: string) => (v || '').split('\n').length <= 2 || 'Deux lignes au plus'),
+        ]}
+        if (f.name === 'text') return {...f, validation: (rule: Rule) => rule.max(200).warning('200 caractères maximum conseillés')}
+        return f
+      }),
       createLinkField(),
       defineField({
         name: 'date',
@@ -90,12 +100,48 @@ export const home = defineType({
       defineField({name: 'image', type: 'figure', validation: (rule) => rule.required()}),
       createLinkField(),
     ]),
-    section('signup', 'Prochaine édition / liste d’envoi', [
+    // Formulaire d'inscription à l'édition annoncée (Figma « Section / Inscription édition »). Le visuel de gauche
+    // (affiche, infos pratiques, compte à rebours) reprend la section « Édition à venir » : rien à ressaisir ici.
+    section('signup', 'Inscription à l’édition', [
       ...heading({lede: true}),
-      defineField({name: 'image', type: 'figure'}),
-      defineField({name: 'placeholder', title: 'Texte du champ e-mail', type: 'string', validation: (rule) => rule.max(40)}),
+      defineField({
+        name: 'fields',
+        title: 'Champs du formulaire',
+        type: 'object',
+        description: 'Nom, prénom, spécialité et e-mail sont obligatoires ; code postal et téléphone sont facultatifs.',
+        options: {collapsible: true, collapsed: false},
+        fields: [
+          defineField({name: 'lastName', title: 'Nom', type: 'formField', validation: (rule) => rule.required()}),
+          defineField({name: 'firstName', title: 'Prénom', type: 'formField', validation: (rule) => rule.required()}),
+          defineField({name: 'specialty', title: 'Spécialité', type: 'formField', validation: (rule) => rule.required()}),
+          defineField({
+            name: 'specialties',
+            title: 'Spécialités proposées',
+            type: 'array',
+            of: [defineArrayMember({type: 'string', validation: (rule) => rule.required().max(60)})],
+            description: 'Liste déroulante du champ « Spécialité », dans cet ordre.',
+            validation: (rule) => rule.required().min(2).max(30).unique(),
+          }),
+          defineField({name: 'email', title: 'E-mail', type: 'formField', validation: (rule) => rule.required()}),
+          defineField({name: 'postalCode', title: 'Code postal', type: 'formField', validation: (rule) => rule.required()}),
+          defineField({name: 'phone', title: 'Téléphone (rappel de l’évènement)', type: 'formField', validation: (rule) => rule.required()}),
+          defineField({name: 'phoneHint', title: 'Précision sous le téléphone', type: 'text', rows: 2, description: 'Ex. « En renseignant un numéro de téléphone, j’accepte de recevoir un sms de rappel… »', validation: (rule) => rule.max(160)}),
+        ],
+      }),
+      defineField({
+        name: 'consents',
+        title: 'Cases à cocher',
+        type: 'object',
+        options: {collapsible: true, collapsed: false},
+        fields: [
+          defineField({name: 'hcp', title: 'Déclaration de professionnel de santé (obligatoire)', type: 'richText', validation: (rule) => rule.required().max(1)}),
+          defineField({name: 'terms', title: 'Acceptation des mentions légales (obligatoire)', type: 'richText', description: 'Sélectionner « Mentions légales » puis ajouter un lien vers la page légale.', validation: (rule) => rule.required().max(1)}),
+          defineField({name: 'optOut', title: 'Refus des communications (facultatif)', type: 'richText', validation: (rule) => rule.required().max(1)}),
+        ],
+      }),
       defineField({name: 'button', title: 'Libellé du bouton', type: 'string', validation: (rule) => rule.required().max(40)}),
-      defineField({name: 'success', title: 'Message de confirmation', type: 'string', validation: (rule) => rule.required().max(120)}),
+      defineField({name: 'success', title: 'Message de confirmation', type: 'string', validation: (rule) => rule.required().max(160)}),
+      defineField({name: 'notice', title: 'Mentions sous le formulaire', type: 'richText', description: 'Traitement des données personnelles. Un paragraphe par bloc ; liens vers les pages légales, l’adresse du DPO, la CNIL.', validation: (rule) => rule.max(10)}),
     ]),
     defineField({
       name: 'gallery',

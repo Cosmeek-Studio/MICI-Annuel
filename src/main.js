@@ -226,41 +226,82 @@ items.forEach((it) => {
   });
 });
 
-/* ---------- Newsletter ---------- */
+/* ---------- Formulaire d'inscription ---------- */
 // Envoi à api/subscribe.js (enregistrement dans Sanity + notification). Champ piège « website » et délai de saisie : anti-spam.
-const form = $('#newsletter'), email = $('#email'), msg = $('#nlMsg'), sendBtn = $('button', form);
-const formShown = performance.now();
-const NL_ERRORS = {
-  email: 'Merci de saisir une adresse mail valide.',
-  rate: 'Trop d’essais : merci de réessayer dans quelques minutes.',
-  default: 'L’inscription n’a pas pu être enregistrée. Merci de réessayer.',
-};
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (form.classList.contains('is-sending')) return;
-  const value = email.value.trim();
-  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  email.classList.toggle('is-error', !valid);
-  if (!valid) { msg.textContent = NL_ERRORS.email; email.focus(); return; }
-  form.classList.add('is-sending'); sendBtn.disabled = true; form.setAttribute('aria-busy', 'true');
-  msg.textContent = 'Envoi…';
-  try {
-    const res = await fetch('/api/subscribe', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: value, website: form.elements.website.value, t: Math.round(performance.now() - formShown) }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw Object.assign(new Error(), { code: data.error });
-    msg.textContent = form.dataset.success;
-    form.reset();
-  } catch (err) {
-    email.classList.toggle('is-error', err.code === 'email');
-    msg.textContent = NL_ERRORS[err.code] || NL_ERRORS.default;
-  } finally {
-    form.classList.remove('is-sending'); sendBtn.disabled = false; form.removeAttribute('aria-busy');
-  }
-});
+// Les champs obligatoires et les formats sont vérifiés ici puis, à nouveau, par l'API.
+const form = $('#signupForm');
+if (form) {
+  const msg = $('#signupMsg'), sendBtn = $('button[type="submit"]', form), el = form.elements;
+  const formShown = performance.now();
+  const ERRORS = {
+    fields: 'Merci de compléter les champs signalés.',
+    email: 'Merci de saisir une adresse mail valide.',
+    postalCode: 'Le code postal doit compter 5 chiffres.',
+    phone: 'Merci de saisir un numéro de téléphone valide.',
+    consent: 'Merci de cocher les cases obligatoires.',
+    rate: 'Trop d’essais : merci de réessayer dans quelques minutes.',
+    default: 'L’inscription n’a pas pu être enregistrée. Merci de réessayer.',
+  };
+  const clean = (v) => v.replace(/[\s.\-()]/g, '').replace(/^00/, '+');
+  const CHECKS = {
+    lastName: (v) => !!v.trim(),
+    firstName: (v) => !!v.trim(),
+    specialty: (v) => !!v,
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+    postalCode: (v) => !v.trim() || /^\d{5}$/.test(v.replace(/\s/g, '')),
+    phone: (v) => !v.trim() || /^(?:0[1-9]\d{8}|\+[1-9]\d{7,14})$/.test(clean(v)),
+  };
+  const mark = (name, bad) => { const f = el[name]; if (!f) return; f.classList.toggle('is-error', bad); bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); };
+  const say = (text, kind = '') => { msg.textContent = text; msg.className = `signup__msg${kind ? ` is-${kind}` : ''}`; };
+  /** Champs invalides, dans l'ordre du formulaire */
+  const invalid = () => [
+    ...Object.keys(CHECKS).filter((k) => el[k] && !CHECKS[k](el[k].value)),
+    ...['hcp', 'terms'].filter((k) => el[k] && !el[k].checked),
+  ];
+  const explain = (bad) => {
+    if (bad.some((k) => k !== 'email' && k !== 'postalCode' && k !== 'phone' && k !== 'hcp' && k !== 'terms')) return ERRORS.fields;
+    if (bad.includes('email')) return ERRORS.email;
+    if (bad.includes('postalCode')) return ERRORS.postalCode;
+    if (bad.includes('phone')) return ERRORS.phone;
+    return ERRORS.consent;
+  };
+  // Une erreur signalée disparaît dès que le champ est corrigé
+  form.addEventListener('input', (e) => { if (e.target.classList.contains('is-error')) mark(e.target.name, !(CHECKS[e.target.name]?.(e.target.value) ?? e.target.checked)); });
+  form.addEventListener('change', (e) => { if (e.target.type === 'checkbox' && e.target.checked) mark(e.target.name, false); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.classList.contains('is-sending')) return;
+    const bad = invalid();
+    [...Object.keys(CHECKS), 'hcp', 'terms'].forEach((k) => mark(k, bad.includes(k)));
+    if (bad.length) { say(explain(bad), 'error'); el[bad[0]].focus(); return; }
+    form.classList.add('is-sending'); sendBtn.disabled = true; form.setAttribute('aria-busy', 'true');
+    say('Envoi…');
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          lastName: el.lastName.value, firstName: el.firstName.value, specialty: el.specialty.value, email: el.email.value,
+          postalCode: el.postalCode.value, phone: el.phone.value,
+          hcp: el.hcp.checked, terms: el.terms.checked, optOut: !!el.optOut?.checked,
+          website: el.website.value, t: Math.round(performance.now() - formShown),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw Object.assign(new Error(), { code: data.error, fields: data.fields });
+      form.reset();
+      say(form.dataset.success, 'ok');
+    } catch (err) {
+      if (err.code === 'fields' && err.fields?.length) {
+        err.fields.forEach((k) => mark(k, true));
+        say(explain(err.fields), 'error');
+      } else say(ERRORS[err.code] || ERRORS.default, 'error');
+    } finally {
+      form.classList.remove('is-sending'); sendBtn.disabled = false; form.removeAttribute('aria-busy');
+    }
+  });
+}
 
 /* ---------- Apparitions au scroll ---------- */
 // Titres et textes montent en fondu, dans l'ordre de lecture.
@@ -279,7 +320,7 @@ if (!reduced) {
     flipIO.observe(el);
   });
 }
-$$('main h2, main .pill:not(.pill--filter):not(.pill--flip), main .body, main .card h3, main .loc, main a.chip, .newsletter, .archive__filters, .acc__item, .footer__card, .footer__legal')
+$$('main h2, main .pill:not(.pill--filter):not(.pill--flip), main .body, main .card h3, main .loc, main a.chip, .signup__form, .signup__notice, .archive__filters, .acc__item, .footer__card, .footer__legal')
   .filter((el) => !el.closest('.acc__a'))
   .forEach((el) => { el.dataset.anim = 'up'; });
 
