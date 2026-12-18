@@ -52,7 +52,7 @@ export const edition = defineType({
       type: 'team',
       group: 'teams',
       description:
-        'Seulement pour une édition à trois équipes (2022, 2023). Elle prend le pupitre central du décor « studio » ; le bouton « Résumé de l’édition » reste devant, au sol.',
+        'Seulement pour une édition à trois équipes (2022 à 2024). Elle prend le pupitre central du décor « studio » ; le bouton « Résumé de l’édition » reste devant, au sol.',
       validation: (rule) =>
         rule.custom((team, ctx) => !team || (ctx.document as {set?: string} | undefined)?.set === 'studio' || 'Trois équipes : choisir le décor « Studio » (onglet Plateau 3D)'),
     }),

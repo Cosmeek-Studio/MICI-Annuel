@@ -127,7 +127,7 @@ Reproduction du plateau réel (mur LED, pupitres, écrans sur pied, portiques, c
   - `classic` (2026) : pupitres à moniteur encastré, écrans dessinés en code ;
   - `printed` (2025) : façades imprimées, visuels saisis dans l'édition, champs « Visuels du plateau » ;
   - `studio` (2022 à 2024, plateau de ces années-là) : pupitres gris ouverts avec seulement une télé en façade et des liserés LED, grands écrans sur pied derrière chaque équipe, tours de truss à lampe cuivrée, tubes LED, gril en truss aux projecteurs allumés, sol noir. Mur et grands écrans : visuel « anticorps » dessiné en code, remplacé par les champs « Mur LED », « Écran sur pied — gauche / droite » ; télés des pupitres : « #MICI CHALLENGE / Celltrion », remplacé par le champ « Télés des pupitres ».
-- Édition à trois équipes (2022, 2023) : champ facultatif « Équipe centrale » (`teamC`), accepté seulement avec le décor `studio`. Elle prend le pupitre central (bouton « Les intervenants » au-dessus, liseré LED à sa couleur) ; le bouton « Résumé de l'édition » reste au sol devant et cadre le plateau entier. Sans équipe centrale, rien ne change.
+- Édition à trois équipes (2022 à 2024) : champ facultatif « Équipe centrale » (`teamC`), accepté seulement avec le décor `studio`. Elle prend le pupitre central (bouton « Les intervenants » au-dessus, liseré LED à sa couleur) ; le bouton « Résumé de l'édition » reste au sol devant et cadre le plateau entier. Sans équipe centrale, rien ne change.
 - Repli sur le rendu statique si WebGL est indisponible.
 - Performances :
   - three.js est chargé à part, après la page ;

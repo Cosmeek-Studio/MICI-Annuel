@@ -360,13 +360,13 @@
         "label": "Équipe",
         "speakers": [
           {
-            "city": "Besançon",
-            "name": "Pr. Vuitton",
+            "city": "Bordeaux",
+            "name": "Pr. Laharie",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-be785073bee6e359c699d62930f517bb734b462c-800x800-png",
+                "_id": "image-7a3070db93a074a64e163ec480b0535105371e96-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -374,11 +374,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#58aeae"
+                      "background": "#424d54"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/be785073bee6e359c699d62930f517bb734b462c-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7a3070db93a074a64e163ec480b0535105371e96-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -386,13 +386,13 @@
             "role": "Gastro-entérologue"
           },
           {
-            "city": "Saint-Etienne",
-            "name": "Pr. Roblin",
+            "city": "Grenoble",
+            "name": "Pr. Mathieu",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-84aff5ca9dd914c6a95fec245583ea34fd20295f-800x800-png",
+                "_id": "image-0e0c64cad27f8ee84a3eadbf49ff3459c3e32060-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -400,11 +400,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#253842"
+                      "background": "#ab685e"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/84aff5ca9dd914c6a95fec245583ea34fd20295f-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/0e0c64cad27f8ee84a3eadbf49ff3459c3e32060-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -412,13 +412,13 @@
             "role": "Gastro-entérologue"
           },
           {
-            "city": "Nancy",
-            "name": "Pr. Peyrin-Biroulet",
+            "city": "Clermont-Ferrand",
+            "name": "Pr. Buisson",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-d6dfb36bdc0b4e1d3e0de4430115590fd7736038-800x800-png",
+                "_id": "image-3036b79f51f00bbf35901dc5043c253fcd19c16f-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -426,16 +426,16 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#53b4b3"
+                      "background": "#c59b8b"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/d6dfb36bdc0b4e1d3e0de4430115590fd7736038-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/3036b79f51f00bbf35901dc5043c253fcd19c16f-800x800.png"
               },
               "crop": null,
               "hotspot": null
             },
-            "role": "Gastro-entérologue et hépatologue"
+            "role": "Gastro-entérologue"
           }
         ],
         "tag": "#1"
@@ -530,13 +530,13 @@
         "label": "Équipe",
         "speakers": [
           {
-            "city": "Bordeaux",
-            "name": "Pr. Laharie",
+            "city": "Saint-Etienne",
+            "name": "Pr. Roblin",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-7a3070db93a074a64e163ec480b0535105371e96-800x800-png",
+                "_id": "image-84aff5ca9dd914c6a95fec245583ea34fd20295f-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -544,11 +544,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#424d54"
+                      "background": "#253842"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7a3070db93a074a64e163ec480b0535105371e96-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/84aff5ca9dd914c6a95fec245583ea34fd20295f-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -556,13 +556,13 @@
             "role": "Gastro-entérologue"
           },
           {
-            "city": "Grenoble",
-            "name": "Pr. Mathieu",
+            "city": "Nancy",
+            "name": "Pr. Peyrin-Biroulet",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-0e0c64cad27f8ee84a3eadbf49ff3459c3e32060-800x800-png",
+                "_id": "image-d6dfb36bdc0b4e1d3e0de4430115590fd7736038-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -570,25 +570,25 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#ab685e"
+                      "background": "#53b4b3"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/0e0c64cad27f8ee84a3eadbf49ff3459c3e32060-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/d6dfb36bdc0b4e1d3e0de4430115590fd7736038-800x800.png"
               },
               "crop": null,
               "hotspot": null
             },
-            "role": "Gastro-entérologue"
+            "role": "Gastro-entérologue et hépatologue"
           },
           {
-            "city": "Clermont-Ferrand",
-            "name": "Pr. Buisson",
+            "city": "Besançon",
+            "name": "Pr. Vuitton",
             "photo": {
               "_type": "figure",
               "alt": null,
               "asset": {
-                "_id": "image-3036b79f51f00bbf35901dc5043c253fcd19c16f-800x800-png",
+                "_id": "image-be785073bee6e359c699d62930f517bb734b462c-800x800-png",
                 "metadata": {
                   "dimensions": {
                     "height": 800,
@@ -596,11 +596,11 @@
                   },
                   "palette": {
                     "dominant": {
-                      "background": "#c59b8b"
+                      "background": "#58aeae"
                     }
                   }
                 },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/3036b79f51f00bbf35901dc5043c253fcd19c16f-800x800.png"
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/be785073bee6e359c699d62930f517bb734b462c-800x800.png"
               },
               "crop": null,
               "hotspot": null
