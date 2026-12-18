@@ -9,5 +9,5 @@ export function daysUntil(iso, now = new Date()) {
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 864e5);
 }
 
-/** « J-197 » ; « J-0 » le jour même et après. */
+/** « J-179 » ; « J-0 » le jour même et après. */
 export const countdownText = (n) => `J-${Math.max(0, n)}`;

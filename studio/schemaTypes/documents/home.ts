@@ -67,7 +67,7 @@ export const home = defineType({
           title: 'Info',
           fields: [
             defineField({name: 'label', title: 'Libellé', type: 'string', description: 'Ex. « Date »', validation: (rule) => rule.required().max(16)}),
-            defineField({name: 'value', title: 'Valeur', type: 'string', description: 'Ex. « 30.06.2027 »', validation: (rule) => rule.required().max(16)}),
+            defineField({name: 'value', title: 'Valeur', type: 'string', description: 'Ex. « 15.06.2027 »', validation: (rule) => rule.required().max(16)}),
             defineField({
               name: 'marker',
               title: 'Couleur du repère',

@@ -20,7 +20,7 @@ export default defineMigration({
         at('cover.title', set('Rendez-vous\nsur la ligne\nde départ.')),
         at('cover.text', set('9 experts des MICI, 4 duels, une audience de professionnels de santé connectée partout en France. Inscrivez-vous pour prendre le départ avec nous.')),
         at('cover.cta', set({_type: 'cta', label: 'Je m’inscris', kind: 'section', section: 'inscription'})),
-        at('cover.date', set('2027-06-30')),
+        at('cover.date', set('2027-06-15')),
         at('cover.countdownLabel', set('Jours avant le départ')),
         at('cover.matchLabel', set('Au départ')),
         at('cover.teamA', set('Équipe verte grimpeur')),
@@ -28,7 +28,7 @@ export default defineMigration({
         at('cover.teamB', set('Équipe rouge sprinteur')),
         at('cover.infos', set([
           info('lieu', 'Lieu', 'En ligne', 'grey'),
-          info('date', 'Date', '30.06.2027', 'yellow'),
+          info('date', 'Date', '15.06.2027', 'yellow'),
           info('horaires', 'Horaires', '19h30 – 21h00', 'red'),
         ])),
       ]
