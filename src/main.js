@@ -60,14 +60,21 @@ import('./stage3d.js').then(({ createStage }) => {
 });
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// texte posé sur la couleur d'une équipe : blanc sur une couleur sombre (violet foncé…), encre sinon
+function inkOn(hex) {
+  const h = hex.replace('#', ''), f = h.length === 3 ? [...h].map((c) => c + c) : h.match(/../g);
+  const [r, g, b] = f.map((v) => { const c = parseInt(v, 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.2 ? '#fff' : '';
+}
 function teamHTML(ed, team) {
-  const head = `<span class="pill" style="background:${team.color}">${esc(team.label)} ${esc(team.tag)}</span>
+  const ink = inkOn(team.color), fg = ink ? `;color:${ink}` : '';
+  const head = `<span class="pill" style="background:${team.color}${fg}">${esc(team.label)} ${esc(team.tag)}</span>
     <h3>Les intervenants</h3>`;
   if (!team.speakers.length) return `${head}<p class="body">La composition de cette équipe sera bientôt en ligne.</p>`;
   // Une ligne par intervenant : vignette carrée (portrait aux couleurs de l'édition, à défaut initiales), nom, spécialité, ville.
   const thumb = (s) => s.photo
     ? `<img class="speakers__photo" src="${esc(s.photo)}" alt="" width="86" height="86" loading="lazy" decoding="async" />`
-    : `<span class="speakers__photo speakers__photo--initials" style="background:${team.color}" aria-hidden="true">${esc(s.name.replace(/^(Pr|Dr)\.?\s+/i, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span>`;
+    : `<span class="speakers__photo speakers__photo--initials" style="background:${team.color}${fg}" aria-hidden="true">${esc(s.name.replace(/^(Pr|Dr)\.?\s+/i, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span>`;
   return `${head}
     <ul class="speakers">${team.speakers.map((s) => `<li>${thumb(s)}<div><b>${esc(s.name)}</b>${s.role ? `<span>${esc(s.role)}</span>` : ''}${s.city ? `<small>${esc(s.city)}</small>` : ''}</div></li>`).join('')}</ul>`;
 }

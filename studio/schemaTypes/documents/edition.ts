@@ -48,13 +48,11 @@ export const edition = defineType({
     defineField({name: 'teamB', title: 'Équipe de droite', type: 'team', group: 'teams', validation: (rule) => rule.required()}),
     defineField({
       name: 'teamC',
-      title: 'Équipe centrale (facultative)',
+      title: 'Équipe centrale ou modération (facultative)',
       type: 'team',
       group: 'teams',
       description:
-        'Seulement pour une édition à trois équipes (2022 à 2024). Elle prend le pupitre central du décor « studio » ; le bouton « Résumé de l’édition » reste devant, au sol.',
-      validation: (rule) =>
-        rule.custom((team, ctx) => !team || (ctx.document as {set?: string} | undefined)?.set === 'studio' || 'Trois équipes : choisir le décor « Studio » (onglet Plateau 3D)'),
+        'Troisième équipe (2022 à 2024) ou modérateur (2025, 2026 : nom « Modération »). Elle prend le pupitre central, avec le bouton « Les intervenants » au-dessus ; le bouton « Résumé de l’édition » reste devant, au sol. Sans intervenant, elle est ignorée.',
     }),
     defineField({
       name: 'teaserUrl',

@@ -16,7 +16,7 @@
       "set": "studio",
       "summary": "Résumé de l’édition 2022 à renseigner.",
       "teamA": {
-        "color": "#2f7674",
+        "color": "#493e8b",
         "label": "Équipe",
         "speakers": [
           {
@@ -160,7 +160,7 @@
         "tag": "#3"
       },
       "teamC": {
-        "color": "#493e8b",
+        "color": "#2f7674",
         "label": "Équipe",
         "speakers": [
           {
@@ -330,7 +330,7 @@
       "set": "studio",
       "summary": "Résumé de l’édition 2023 à renseigner.",
       "teamA": {
-        "color": "#53b6b3",
+        "color": "#442994",
         "label": "Équipe",
         "speakers": [
           {
@@ -500,7 +500,7 @@
         "tag": "#3"
       },
       "teamC": {
-        "color": "#442994",
+        "color": "#53b6b3",
         "label": "Équipe",
         "speakers": [
           {
@@ -1584,7 +1584,39 @@
         ],
         "tag": "#2.2"
       },
-      "teamC": null,
+      "teamC": {
+        "color": "#bfff4d",
+        "label": "Modération",
+        "speakers": [
+          {
+            "city": "Nancy",
+            "name": "Pr. Peyrin-Biroulet",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-6a9d25e0305c999391dee066ceedddc80b029b00-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#b37c6c"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/6a9d25e0305c999391dee066ceedddc80b029b00-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue et hépatologue"
+          }
+        ],
+        "tag": ""
+      },
       "teaserFile": null,
       "teaserPoster": null,
       "teaserUrl": "https://www.dropbox.com/scl/fi/skhoyck59uz3uod2y0dl9/5.3CELLTRION-_-BEST-OF-MICI26_1080p.mp4?rlkey=59ei7ub1t30xpjd8vhw6qpolj&raw=1",

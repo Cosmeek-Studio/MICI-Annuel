@@ -550,9 +550,9 @@ function stageData(content) {
     editions[e.year] = {
       year: e.year, theme: e.theme || '', lectern: e.lectern?.length ? e.lectern : [e.theme || ''], date: e.date || String(e.year), time: e.time || '',
       teamA: team(e.teamA), teamB: team(e.teamB),
-      // troisième équipe (2022 à 2024) : pupitre central du décor « studio ». Sans intervenant, ou sur un autre décor,
-      // elle est ignorée et le pupitre central garde le résumé de l'édition.
-      ...(e.teamC?.speakers?.length && e.set === 'studio' ? { teamC: team(e.teamC) } : {}),
+      // équipe centrale : troisième équipe (2022 à 2024) ou modération (2025, 2026). Elle prend le pupitre central ;
+      // sans intervenant, elle est ignorée et le pupitre central garde le résumé de l'édition.
+      ...(e.teamC?.speakers?.length ? { teamC: team(e.teamC) } : {}),
       teaser: videoSrc(e.teaserUrl || e.teaserFile), poster: e.teaserPoster?.asset ? imgUrl(e.teaserPoster, 1600) : '', summary: e.summary || '',
       debates: (e.debates || []).map((d) => ({ q: d.question, a: d.conclusion || '' })),
       set: e.set || 'classic', leds: { right: e.ledsRight || 'A' }, art,
