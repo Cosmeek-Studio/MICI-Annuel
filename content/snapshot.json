@@ -661,11 +661,56 @@
       "year": 2023
     },
     {
-      "date": "2024",
-      "debates": null,
+      "date": "6 juin 2024",
+      "debates": [
+        {
+          "conclusion": null,
+          "question": "Faut-il diagnostiquer vite et toujours commencer par le traitement le plus efficace pour accélérer la prise en charge ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Faut-il aller plus vite vers la résection ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Une approche holistique est-elle obligatoire dans la prise en charge des MICI ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Une approche multidisciplinaire est-elle un levier essentiel pour aller plus haut dans la prise en charge des MICI ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Combiner ou optimiser : quelle est la meilleure stratégie dans les MICI ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Objectifs STRIDE II & SPIRIT : est-ce réalisable en pratique dans la prise en charge des MICI ?"
+        }
+      ],
       "deskA": null,
       "deskB": null,
-      "deskTV": null,
+      "deskTV": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-7f4c5ef5f480d31debce6b74188b01b09b0b18a7-1024x576-png",
+          "metadata": {
+            "dimensions": {
+              "height": 576,
+              "width": 1024
+            },
+            "palette": {
+              "dominant": {
+                "background": "#56452f"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7f4c5ef5f480d31debce6b74188b01b09b0b18a7-1024x576.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
       "deskTVA": null,
       "deskTVB": null,
       "deskTVC": null,
@@ -677,11 +722,37 @@
       "ledsRight": "A",
       "monitor": null,
       "set": "studio",
-      "summary": "Résumé de l’édition 2024 à renseigner.",
+      "summary": "Pour l’édition 2024, le MICI Challenge a pris des airs olympiques : les débats se sont joués en trois manches, « Citius », « Altius » et « Fortius ».\n\nPlus vite, avec la rapidité du diagnostic et la place de la résection ; plus haut, avec les approches holistique et multidisciplinaire ; plus fort, avec le choix entre combiner et optimiser les traitements, et les objectifs STRIDE II et SPIRIT mis à l’épreuve de la pratique.",
       "teamA": {
         "color": "#a78bfa",
         "label": "Équipe",
         "speakers": [
+          {
+            "city": "Clermont-Ferrand",
+            "name": "Pr. Buisson",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-b450f1e84e8e231cc252f60992a71bde4afdb0e2-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#6e539f"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b450f1e84e8e231cc252f60992a71bde4afdb0e2-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
           {
             "city": "Bordeaux",
             "name": "Pr. Laharie",
@@ -702,32 +773,6 @@
                   }
                 },
                 "url": "https://cdn.sanity.io/images/1lwqjv2v/production/8efeb25ee8b993763fa146926146b550c99dabf7-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Besançon",
-            "name": "Pr. Vuitton",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-0483f7020738bdfa484a303c6d25266f98bdb720-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#462d60"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/0483f7020738bdfa484a303c6d25266f98bdb720-800x800.png"
               },
               "crop": null,
               "hotspot": null
@@ -759,32 +804,6 @@
               "hotspot": null
             },
             "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Clermont-Ferrand",
-            "name": "Pr. Buisson",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-b450f1e84e8e231cc252f60992a71bde4afdb0e2-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#6e539f"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b450f1e84e8e231cc252f60992a71bde4afdb0e2-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
           }
         ],
         "tag": "#1"
@@ -793,58 +812,6 @@
         "color": "#ff9958",
         "label": "Équipe",
         "speakers": [
-          {
-            "city": "Neuilly-sur-Seine",
-            "name": "Pr. Bouhnik",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-b55b8184b64652b9a8c3ba5d55256f0119c8723a-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#3d275e"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b55b8184b64652b9a8c3ba5d55256f0119c8723a-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
-          {
-            "city": "Saint-Etienne",
-            "name": "Pr. Roblin",
-            "photo": {
-              "_type": "figure",
-              "alt": null,
-              "asset": {
-                "_id": "image-940ba2239457b4abecb9d39e3e00a9b5735c6c90-800x800-png",
-                "metadata": {
-                  "dimensions": {
-                    "height": 800,
-                    "width": 800
-                  },
-                  "palette": {
-                    "dominant": {
-                      "background": "#30206b"
-                    }
-                  }
-                },
-                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/940ba2239457b4abecb9d39e3e00a9b5735c6c90-800x800.png"
-              },
-              "crop": null,
-              "hotspot": null
-            },
-            "role": "Gastro-entérologue"
-          },
           {
             "city": "Amiens",
             "name": "Pr. Fumery",
@@ -896,11 +863,121 @@
               "hotspot": null
             },
             "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Neuilly-sur-Seine",
+            "name": "Pr. Bouhnik",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-b55b8184b64652b9a8c3ba5d55256f0119c8723a-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#3d275e"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/b55b8184b64652b9a8c3ba5d55256f0119c8723a-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          }
+        ],
+        "tag": "#3"
+      },
+      "teamC": {
+        "color": "#5ec8e5",
+        "label": "Équipe",
+        "speakers": [
+          {
+            "city": "Besançon",
+            "name": "Pr. Vuitton",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-0483f7020738bdfa484a303c6d25266f98bdb720-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#462d60"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/0483f7020738bdfa484a303c6d25266f98bdb720-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Saint-Etienne",
+            "name": "Pr. Roblin",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-940ba2239457b4abecb9d39e3e00a9b5735c6c90-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#30206b"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/940ba2239457b4abecb9d39e3e00a9b5735c6c90-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue"
+          },
+          {
+            "city": "Nancy",
+            "name": "Pr. Peyrin-Biroulet",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-a682340efd1012fdc47ef264dfb0283ae3e11934-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#cec3de"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a682340efd1012fdc47ef264dfb0283ae3e11934-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue et hépatologue"
           }
         ],
         "tag": "#2"
       },
-      "teamC": null,
       "teaserFile": null,
       "teaserPoster": null,
       "teaserUrl": null,
@@ -972,8 +1049,25 @@
       "year": 2024
     },
     {
-      "date": "2025",
-      "debates": null,
+      "date": "5 juin 2025",
+      "debates": [
+        {
+          "conclusion": null,
+          "question": "Est-ce que les nouveaux traitements peuvent remplacer les anciens ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Est-ce que les nouvelles technologies peuvent remplacer l’endoscopie ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Est-ce que les nouvelles stratégies de suivi vont remplacer les anciennes ?"
+        },
+        {
+          "conclusion": null,
+          "question": "Est-ce qu’un gastroentérologue seul peut faire aussi bien qu’une équipe médicale pluridisciplinaire ?"
+        }
+      ],
       "deskA": {
         "_type": "image",
         "alt": null,
@@ -1068,7 +1162,7 @@
         "hotspot": null
       },
       "set": "printed",
-      "summary": "Résumé de l’édition 2025 à renseigner.",
+      "summary": "Pour l’édition 2025, le MICI Challenge a confronté la tradition et la modernité : à chaque question, la nouveauté face à ce qui a fait ses preuves.\n\nNouveaux traitements, nouvelles technologies face à l’endoscopie, nouvelles stratégies de suivi, puis le gastroentérologue seul face à l’équipe pluridisciplinaire : quatre débats sur ce que l’innovation change vraiment dans la prise en charge des MICI.",
       "teamA": {
         "color": "#ff8066",
         "label": "Tradition",
@@ -1291,7 +1385,39 @@
         ],
         "tag": ""
       },
-      "teamC": null,
+      "teamC": {
+        "color": "#bfff4d",
+        "label": "Modération",
+        "speakers": [
+          {
+            "city": "Nancy",
+            "name": "Pr. Peyrin-Biroulet",
+            "photo": {
+              "_type": "figure",
+              "alt": null,
+              "asset": {
+                "_id": "image-1ad6522ecb73476fb5a030cd32133be0fbf778df-800x800-png",
+                "metadata": {
+                  "dimensions": {
+                    "height": 800,
+                    "width": 800
+                  },
+                  "palette": {
+                    "dominant": {
+                      "background": "#b07d70"
+                    }
+                  }
+                },
+                "url": "https://cdn.sanity.io/images/1lwqjv2v/production/1ad6522ecb73476fb5a030cd32133be0fbf778df-800x800.png"
+              },
+              "crop": null,
+              "hotspot": null
+            },
+            "role": "Gastro-entérologue et hépatologue"
+          }
+        ],
+        "tag": ""
+      },
       "teaserFile": null,
       "teaserPoster": null,
       "teaserUrl": null,
