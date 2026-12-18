@@ -3181,17 +3181,6 @@
         "url": null
       },
       {
-        "_key": "faq",
-        "editionYear": null,
-        "email": null,
-        "href": null,
-        "kind": "section",
-        "label": "FAQ",
-        "legal": null,
-        "section": "faq",
-        "url": null
-      },
-      {
         "_key": "inscription",
         "editionYear": null,
         "email": null,
@@ -3200,6 +3189,17 @@
         "label": "INSCRIPTION",
         "legal": null,
         "section": "inscription",
+        "url": null
+      },
+      {
+        "_key": "faq",
+        "editionYear": null,
+        "email": null,
+        "href": null,
+        "kind": "section",
+        "label": "FAQ",
+        "legal": null,
+        "section": "faq",
         "url": null
       }
     ],

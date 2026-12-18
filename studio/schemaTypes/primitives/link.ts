@@ -4,15 +4,15 @@ import {LinkIcon} from '@sanity/icons/Link'
 // Lien typé : une seule primitive pour tous les boutons du site, un seul résolveur côté rendu (content/render.js, linkHref).
 // Pas d'adresse saisie en texte libre pour un lien interne : l'éditeur choisit une section, une édition ou une page légale.
 
-/** Sections de la page d'accueil, avec leur ancre (identifiants posés par content/render.js et index.html) */
+/** Sections de la page d'accueil, dans l'ordre de la page, avec leur ancre (identifiants posés par content/render.js et index.html) */
 export const SECTIONS = [
   {title: 'Plateau 3D (haut de page)', value: 'stage'},
   {title: 'Introduction', value: 'intro'},
   {title: 'Le concept', value: 'concept'},
   {title: 'Édition à venir', value: 'edition-a-venir'},
   {title: 'L’initiative Celltrion', value: 'celltrion'},
-  {title: 'Inscription', value: 'inscription'},
   {title: 'Galerie', value: 'archive'},
+  {title: 'Inscription', value: 'inscription'},
   {title: 'Foire aux questions', value: 'faq'},
   {title: 'Pied de page', value: 'footer'},
 ]

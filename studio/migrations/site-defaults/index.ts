@@ -16,8 +16,8 @@ export default defineMigration({
         at('nav', setIfMissing([
           navItem('concept', 'LE CONCEPT', 'concept'),
           navItem('celltrion', 'L’initiative Celltrion', 'celltrion'),
-          navItem('faq', 'FAQ', 'faq'),
           navItem('inscription', 'INSCRIPTION', 'inscription'),
+          navItem('faq', 'FAQ', 'faq'),
         ])),
         at('notFound', setIfMissing({
           title: 'Cette page n’existe pas.',

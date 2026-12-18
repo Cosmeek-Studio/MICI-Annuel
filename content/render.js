@@ -148,8 +148,10 @@ function head(settings = {}) {
 }
 
 // Navigation : Réglages → Navigation. Valeurs d'avant la migration « site-defaults », tant qu'elle n'a pas été lancée.
-const NAV_BEFORE_MIGRATION = [['LE CONCEPT', 'concept'], ['L’initiative Celltrion', 'celltrion'], ['FAQ', 'faq'], ['INSCRIPTION', 'inscription']]
+const NAV_BEFORE_MIGRATION = [['LE CONCEPT', 'concept'], ['L’initiative Celltrion', 'celltrion'], ['INSCRIPTION', 'inscription'], ['FAQ', 'faq']]
   .map(([label, section]) => ({ label, kind: 'section', section }));
+/** Lien du menu vers le formulaire d'inscription : seul bouton gardé sur mobile, où qu'il soit dans le menu */
+const isSignup = (l) => l.kind === 'section' && l.section === 'inscription';
 function nav(settings = {}) {
   const items = settings.nav?.length ? settings.nav : NAV_BEFORE_MIGRATION;
   const logo = PAGE.legal || PAGE.notFound
@@ -158,7 +160,7 @@ function nav(settings = {}) {
   return `<nav class="nav" id="nav">
     ${logo}<img src="/assets/df82b.svg" alt="" width="121.6" height="25.2042" /></a>
     <div class="nav__right">
-      ${items.filter((l) => l.label && linkHref(l)).map((l) => `<a class="chip chip--nav" ${linkAttrs(l)}>${esc(l.label)}</a>`).join('\n      ')}
+      ${items.filter((l) => l.label && linkHref(l)).map((l) => `<a class="chip chip--nav${isSignup(l) ? ' nav__cta' : ''}" ${linkAttrs(l)}>${esc(l.label)}</a>`).join('\n      ')}
     </div>
   </nav>`;
 }
