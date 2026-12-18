@@ -1749,7 +1749,7 @@
       "teamA": "Équipe grimpeurs",
       "teamB": "Équipe sprinteurs",
       "text": "9 experts des MICI, 4 duels, une audience de professionnels de santé connectée partout en France. Inscrivez-vous pour prendre le départ avec nous.",
-      "title": "Rendez-vous\nsur la ligne\nde départ.",
+      "title": "Rendez-vous sur\nla ligne de départ.",
       "versus": "v.s."
     },
     "currentEdition": 2026,
@@ -2883,34 +2883,268 @@
       "title": "Les idées se rencontrent.\nLes points de vue se challengent."
     },
     "signup": {
-      "button": "S’inscrire à la liste d’envoi",
-      "image": {
-        "_type": "figure",
-        "alt": null,
-        "asset": {
-          "_id": "image-f7aecf896b1207c2d28d156198b2a16f5036f526-1024x683-webp",
-          "metadata": {
-            "dimensions": {
-              "height": 683,
-              "width": 1024
-            },
-            "palette": {
-              "dominant": {
-                "background": "#7061a8"
+      "button": "Je m’inscris",
+      "consents": {
+        "hcp": [
+          {
+            "_key": "k1",
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Je suis un professionnel de santé et je déclare sur l’honneur être un professionnel de santé en exercice, en cas de fausse déclaration, Celltrion Healthcare France SAS ne pourra en aucun cas être tenu responsable."
               }
-            }
-          },
-          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/f7aecf896b1207c2d28d156198b2a16f5036f526-1024x683.webp"
-        },
-        "crop": null,
-        "hotspot": null
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ],
+        "optOut": [
+          {
+            "_key": "k8",
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Je m’oppose à recevoir toute communication électronique de la part de CELLTRION HEALTHCARE France."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ],
+        "terms": [
+          {
+            "_key": "k6",
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "J’ai lu et j’accepte les "
+              },
+              {
+                "_type": "span",
+                "marks": [
+                  "k3"
+                ],
+                "text": "Mentions légales"
+              },
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "."
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "k3",
+                "_type": "inlineLink",
+                "editionYear": null,
+                "email": null,
+                "kind": "legal",
+                "legal": "mentions-legales",
+                "section": null,
+                "url": null
+              }
+            ],
+            "style": "normal"
+          }
+        ]
       },
-      "pill": "Prochaine édition",
-      "pillKo": "다음 에디션",
-      "placeholder": "Insérez votre adresse mail",
-      "success": "Merci ! Vous serez averti du lancement de la prochaine édition.",
-      "text": "Le MICI Challenge est organisé tous les ans, et la prochaine édition est déjà en cours de préparation. Afin d’être sûr de ne pas la manquer, inscrivez vous à notre liste d’envoi afin d’être averti du lancement du prochain MICI Challenge.",
-      "title": "Ne manquez pas la prochaine édition du MICI Challenge."
+      "fields": {
+        "email": {
+          "label": "Email",
+          "placeholder": "nom@exemple.fr"
+        },
+        "firstName": {
+          "label": "Prénom",
+          "placeholder": "Votre prénom"
+        },
+        "lastName": {
+          "label": "Nom",
+          "placeholder": "Votre nom"
+        },
+        "phone": {
+          "label": "Rappel de l’évènement",
+          "placeholder": "Numéro de téléphone"
+        },
+        "phoneHint": "En renseignant un numéro de téléphone, j’accepte de recevoir un sms de rappel avant l’évènement.",
+        "postalCode": {
+          "label": "Code postal",
+          "placeholder": "Code postal"
+        },
+        "specialties": [
+          "Gastro-entérologue",
+          "Chirurgien digestif",
+          "Médecin généraliste",
+          "Interne",
+          "Infirmier(ère)",
+          "Pharmacien(ne)",
+          "Diététicien(ne)",
+          "Autre"
+        ],
+        "specialty": {
+          "label": "Spécialité",
+          "placeholder": "Sélectionnez votre spécialité"
+        }
+      },
+      "notice": [
+        {
+          "_key": "ka",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Vos données font l’objet d’un traitement sous la responsabilité de CELLTRION HEALTHCARE France, destiné à vous faire bénéficier d’une inscription et accès adéquats, sur le fondement d’une obligation contractuelle. Aucune inscription ne peut intervenir sans remplir les champs marqués d’un astérisque."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "kc",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Par ailleurs, et sauf opposition de votre part comme prévue ci-dessous, CELLTRION HEALTHCARE France pourra, sur la base de son intérêt légitime, également utiliser vos données à des fins de communication et vous tenir informés de ses actualités en rapport avec votre domaine d’activité professionnel."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ke",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Vos données sont conservées 3 ans à partir de votre dernière prise de contact (clique dans un email par exemple). CELLTRION HEALTHCARE France est seul destinataire de vos informations, à l’exclusion ses sous-traitants techniques."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "kj",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Vous disposez du droit de demander, à l’adresse "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "kg"
+              ],
+              "text": "dpo.cthc.fr@celltrionhc.com"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ", l’accès, la rectification, la portabilité et/ou l’effacement de vos données à caractère personnel, ainsi que de limiter le traitement de ces dernières, de vous opposer à leur traitement, de ne pas faire l’objet d’une décision automatisée et du droit de définir le sort de vos données post-mortem."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "kg",
+              "_type": "inlineLink",
+              "editionYear": null,
+              "email": "dpo.cthc.fr@celltrionhc.com",
+              "kind": "email",
+              "legal": null,
+              "section": null,
+              "url": null
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "ko",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Vous disposez également du droit d’introduire une réclamation auprès de la "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "kl"
+              ],
+              "text": "CNIL"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "kl",
+              "_type": "inlineLink",
+              "editionYear": null,
+              "email": null,
+              "kind": "url",
+              "legal": null,
+              "section": null,
+              "url": "https://www.cnil.fr/"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "kt",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Pour en savoir plus, nous vous laissons de consulter notre "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "kq"
+              ],
+              "text": "Politique de confidentialité"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "kq",
+              "_type": "inlineLink",
+              "editionYear": null,
+              "email": null,
+              "kind": "legal",
+              "legal": "politique-de-confidentialite",
+              "section": null,
+              "url": null
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "pill": "Inscriptions ouvertes · Édition 2027",
+      "pillKo": null,
+      "success": "Merci ! Votre inscription est enregistrée. Rendez-vous sur la ligne de départ.",
+      "text": "Le MICI Challenge est réservé aux professionnels de santé. Remplissez le formulaire ci-dessous pour prendre le départ avec nous le 15 juin 2027.",
+      "title": "Réservez votre place pour\nle MICI Challenge 2027."
     }
   },
   "settings": {
