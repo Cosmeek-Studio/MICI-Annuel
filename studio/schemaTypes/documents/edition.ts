@@ -120,6 +120,9 @@ export const edition = defineType({
     art('deskB', 'Façade pupitre droit', 'Décor « façades imprimées », 2048 px de large maximum'),
     art('lecternArt', 'Façade du pupitre central', 'Décor « façades imprimées »'),
     art('deskTV', 'Télés des pupitres', 'Décor « studio », 16:9, 1024 × 576 (par défaut : « #MICI CHALLENGE / Celltrion »)'),
+    art('deskTVA', 'Télé du pupitre gauche', 'Décor « studio », 16:9, 1024 × 576. Remplace « Télés des pupitres » sur ce pupitre (ex. visuel aux couleurs de l’équipe).'),
+    art('deskTVB', 'Télé du pupitre droit', 'Décor « studio », 16:9, 1024 × 576. Remplace « Télés des pupitres » sur ce pupitre.'),
+    art('deskTVC', 'Télé du pupitre central', 'Décor « studio », 16:9, 1024 × 576. Remplace « Télés des pupitres » sur ce pupitre.'),
   ],
   orderings: [{title: 'Année', name: 'year', by: [{field: 'year', direction: 'desc'}]}],
   preview: {

@@ -273,9 +273,10 @@ export function paintStudioScreen(c, ed, side) {
   const A = side === 'A';
   antibody(c.getContext('2d'), c.width, c.height, { seed: A ? 13 : 29, cx: A ? 0.4 : 0.6, cy: 0.6, size: 0.46, rot: A ? -0.5 : 0.45 });
 }
-/* Télés en façade des pupitres : « #MICI CHALLENGE / Celltrion » sur fond bleu */
-export function paintStudioDeskTV(c, ed) {
-  const im = artImage(ed.art?.deskTV); if (im) { cover(c, im); return; }
+/* Télé en façade d'un pupitre (side : 'A', 'B' ou 'C') : visuel de ce pupitre (art.deskTVA…), sinon visuel commun
+   (art.deskTV), sinon « #MICI CHALLENGE / Celltrion » sur fond bleu */
+export function paintStudioDeskTV(c, ed, side) {
+  const im = artImage(ed.art?.['deskTV' + side]) || artImage(ed.art?.deskTV); if (im) { cover(c, im); return; }
   const x = c.getContext('2d'), W = c.width, H = c.height, u = W / 1024;
   const g = x.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, '#2a45d0'); g.addColorStop(0.55, '#1631ad'); g.addColorStop(1, '#0d1f80');
   x.fillStyle = g; x.fillRect(0, 0, W, H);

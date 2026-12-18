@@ -6,6 +6,9 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "Le",
         "lancement"
@@ -320,6 +323,9 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "Le premier",
         "débat"
@@ -589,8 +595,48 @@
       "teaserUrl": null,
       "theme": "Le premier débat",
       "time": "En replay",
-      "tvA": null,
-      "tvB": null,
+      "tvA": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-7b728d706df53c6f041992778055baecb66ec0e3-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#c4bdda"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/7b728d706df53c6f041992778055baecb66ec0e3-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "tvB": {
+        "_type": "image",
+        "alt": null,
+        "asset": {
+          "_id": "image-a9a49dfb348a764340008767e97df9605ac63e80-1920x1080-png",
+          "metadata": {
+            "dimensions": {
+              "height": 1080,
+              "width": 1920
+            },
+            "palette": {
+              "dominant": {
+                "background": "#dec0dc"
+              }
+            }
+          },
+          "url": "https://cdn.sanity.io/images/1lwqjv2v/production/a9a49dfb348a764340008767e97df9605ac63e80-1920x1080.png"
+        },
+        "crop": null,
+        "hotspot": null
+      },
       "wall": {
         "_type": "image",
         "alt": null,
@@ -620,6 +666,9 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "L’édition",
         "sportive"
@@ -968,6 +1017,9 @@
         "hotspot": null
       },
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "Tradition",
         "× modernité"
@@ -1333,6 +1385,9 @@
       "deskA": null,
       "deskB": null,
       "deskTV": null,
+      "deskTVA": null,
+      "deskTVB": null,
+      "deskTVC": null,
       "lectern": [
         "Quand l’IA",
         "fait débat"

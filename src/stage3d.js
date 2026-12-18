@@ -418,7 +418,8 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   // pupitres gris ouverts (pieds latéraux, télé en façade, liserés LED), grands écrans derrière chaque équipe,
   // tours de truss à lampe cuivrée, tubes LED sur pied, gril en truss aux projecteurs allumés, sol noir
   only(NEW, ...pipes);
-  T.deskTV = mkTex(1024, 576);
+  // une télé par pupitre : visuel propre (art.deskTVA/B/C), sinon visuel commun (art.deskTV), sinon dessiné
+  for (const s of 'ABC') T['deskTV' + s] = mkTex(1024, 576);
   Object.assign(M, {
     desk: new THREE.MeshPhysicalMaterial({ color: '#b3b5bb', roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.3 }),
     truss: new THREE.MeshStandardMaterial({ color: '#d2d4da', roughness: 0.3, metalness: 0.85 }),
@@ -434,7 +435,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     return detail(g);
   };
   /* Pupitre ouvert : socle lumineux, deux pieds pleins, plateau à chant LED, télé en façade */
-  function studioDesk(L, ledPair, action, grp, { hex = false } = {}) {
+  function studioDesk(L, ledPair, action, grp, side, { hex = false } = {}) {
     const g = new THREE.Group(), H = 1.06, D = 0.62, legT = 0.09, topT = 0.06, plH = 0.05, tvW = 1.22, tvH = tvW * 9 / 16;
     // socle au sol, liseré LED sur son pourtour
     const PW = L + 0.3, PD = D + (hex ? 0.75 : 0.32), pz = hex ? 0.2 : 0.04;
@@ -455,7 +456,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     const ty = plH + 0.2 + tvH / 2, tz = D / 2 - 0.08;
     g.add(mesh(new THREE.BoxGeometry(tvW + 0.035, tvH + 0.035, 0.05), M.bezel, 0, ty, tz));
     g.add(mesh(new THREE.BoxGeometry(0.06, ty - plH, 0.04), M.black, 0, plH + (ty - plH) / 2, tz - 0.05));
-    const monMat = glass(T.deskTV.t), mon = mesh(new THREE.PlaneGeometry(tvW, tvH), monMat, 0, ty, tz + 0.026); g.add(mon);
+    const monMat = glass(T['deskTV' + side].t), mon = mesh(new THREE.PlaneGeometry(tvW, tvH), monMat, 0, ty, tz + 0.026); g.add(mon);
     // sur le plateau : feuilles, tablette
     g.add(detail(mesh(new THREE.BoxGeometry(0.3, 0.004, 0.21), M.paper, L * 0.18, H + 0.003, 0.05)), detail(mesh(new THREE.BoxGeometry(0.24, 0.008, 0.17), M.bezel, -L * 0.2, H + 0.005, 0.04)));
     // tabourets hauts derrière le pupitre
@@ -520,10 +521,10 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
   for (const x of [-4.6, 4.6]) { const b = mesh(trussGeo(6.5, 0.29, 0.018), M.truss, x, 4.92, -3.6); b.rotation.x = Math.PI / 2; rig.add(b); }
   // lumière violette du gril (hors calque DETAIL : même nombre de lumières pour la caméra et le reflet du sol)
   const purple = new THREE.PointLight('#8f5cff', 7, 7, 2); purple.position.set(0, 4.3, -0.9); world.add(only('studio', purple));
-  const studioDeskA = place(studioDesk(2.7, led.SA, 'teamA', 'deskA'), -3.15, 0.65, 0.95);
-  const studioDeskB = place(studioDesk(2.7, led.SB, 'teamB', 'deskB'), 3.15, 0.65, -0.95);
+  const studioDeskA = place(studioDesk(2.7, led.SA, 'teamA', 'deskA', 'A'), -3.15, 0.65, 0.95);
+  const studioDeskB = place(studioDesk(2.7, led.SB, 'teamB', 'deskB', 'B'), 3.15, 0.65, -0.95);
   // pupitre central : résumé de l'édition, ou équipe centrale quand l'édition en a une (voir centre)
-  const studioDeskC = place(studioDesk(2.4, led.SC, 'deskC', 'lectern', { hex: true }), 0, -2.45, 0);
+  const studioDeskC = place(studioDesk(2.4, led.SC, 'deskC', 'lectern', 'C', { hex: true }), 0, -2.45, 0);
   const scrA = place(studioScreen('A'), -4.75, -0.5, 0.92), scrB = place(studioScreen('B'), 4.75, -0.5, -0.92);
   only('studio',
     studioDeskA, studioDeskB, studioDeskC, scrA, scrB, detail(rig),
@@ -579,7 +580,7 @@ export function createStage(canvas, { edition: startEdition, onReady, onHotspots
     const setName = ed.set || 'classic';
     // seuls les écrans du décor affiché sont repeints et renvoyés au GPU
     const painted = ['wall', 'tvA', 'tvB'], studio = setName === 'studio';
-    if (studio) { paintStudioWall(T.wall.c, ed); paintStudioScreen(T.tvA.c, ed, 'A'); paintStudioScreen(T.tvB.c, ed, 'B'); paintStudioDeskTV(T.deskTV.c, ed); painted.push('deskTV'); }
+    if (studio) { paintStudioWall(T.wall.c, ed); paintStudioScreen(T.tvA.c, ed, 'A'); paintStudioScreen(T.tvB.c, ed, 'B'); for (const s of 'ABC') { paintStudioDeskTV(T['deskTV' + s].c, ed, s); painted.push('deskTV' + s); } }
     else { paintWall(T.wall.c, ed); paintTeamTV(T.tvA.c, ed, 'A'); paintTeamTV(T.tvB.c, ed, 'B'); paintDeskMonitor(T.monitor.c, ed); painted.push('monitor'); }
     if (setName === 'classic') { paintDeskPanel(T.deskA.c, ed, 'A'); paintDeskPanel(T.deskB.c, ed, 'B'); paintLectern(T.lectern.c, ed); painted.push('deskA', 'deskB', 'lectern'); }
     for (const k of painted) T[k].t.needsUpdate = true;

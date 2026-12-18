@@ -39,6 +39,6 @@ export const QUERY = /* groq */ `{
     "teaserFile": teaserFile.asset->url, teaserPoster{${IMG}},
     debates[]{ question, conclusion },
     teamA{${TEAM}}, teamB{${TEAM}}, teamC{${TEAM}},
-    wall{${IMG}}, tvA{${IMG}}, tvB{${IMG}}, monitor{${IMG}}, deskA{${IMG}}, deskB{${IMG}}, lecternArt{${IMG}}, deskTV{${IMG}}
+    wall{${IMG}}, tvA{${IMG}}, tvB{${IMG}}, monitor{${IMG}}, deskA{${IMG}}, deskB{${IMG}}, lecternArt{${IMG}}, deskTV{${IMG}}, deskTVA{${IMG}}, deskTVB{${IMG}}, deskTVC{${IMG}}
   }
 }`;

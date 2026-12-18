@@ -519,7 +519,7 @@ function footer(s = {}) {
 }
 
 /* ---------- Données du plateau 3D (lues par src/stage/editions.js) ---------- */
-const ART = { wall: 2048, tvA: 1024, tvB: 1024, monitor: 1024, deskA: 2048, deskB: 2048, lecternArt: 1536, deskTV: 1024 };
+const ART = { wall: 2048, tvA: 1024, tvB: 1024, monitor: 1024, deskA: 2048, deskB: 2048, lecternArt: 1536, deskTV: 1024, deskTVA: 1024, deskTVB: 1024, deskTVC: 1024 };
 // Lien vidéo saisi dans le Studio -> adresse lisible par le lecteur ou par une iframe.
 // Dropbox : lien de partage -> fichier brut ; YouTube / Vimeo : page -> lecteur intégré.
 function videoSrc(url) {
